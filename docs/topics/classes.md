@@ -1,12 +1,15 @@
 [//]: # (title: Classes)
 
 > Before creating classes, consider using a [data class](data-classes.md) if the purpose is to store data.
-> Alternatively, think about extending an existing class with an [extension](extensions.md), rather than creating a new one from scratch.
+> Data classes provide a [`copy()` function](data-classes.md#copying) that creates a modified copy of an instance instead
+> of changing the original. Alternatively, think about extending an existing class with an [extension](extensions.md),
+> rather than creating a new one from scratch.
 >
 {style="tip"}
 
-Like other object-oriented languages, Kotlin uses _classes_ to encapsulate data (properties) and behavior (functions)
-for reusable, structured code.
+Like other object-oriented languages, Kotlin uses _classes_ to encapsulate data (properties) and behavior (member functions)
+for reusable, structured code. Both [properties and member functions](#member-functions-and-state) can work together
+to hold and change an object's data.
 
 Classes are blueprints or templates for objects, which you 
 create via [constructors](#constructors-and-initializer-blocks). 
@@ -131,6 +134,85 @@ fun main() {
 For information about creating instances of nested, inner, and anonymous inner classes,
 see the [Nested classes](nested-classes.md) section.
 
+## Member functions and state
+
+A class stores its data in [properties](properties.md) and defines its behavior in
+[member functions](functions.md#member-functions). Together they form the instance's _state_:
+the current values that the object holds.
+
+Properties declared with `var` are mutable, so member functions can read and update them.
+Each instance keeps its own state, so changing one instance doesn't affect the others:
+
+```kotlin
+// Class with a mutable balance property
+class BankAccount(val owner: String, var balance: Int = 0) {
+    // Member function that updates the state
+    fun deposit(amount: Int) {
+        balance += amount
+    }
+
+    // Member function that updates the state only if it's valid,
+    // and reports whether the update succeeded
+    fun withdraw(amount: Int): Boolean {
+        if (amount > balance) return false
+        balance -= amount
+        return true
+    }
+
+    // Member function that reads the state
+    fun describe(): String = "$owner has $balance coins"
+}
+
+fun main() {
+    val alice = BankAccount("Alice")
+    val bob = BankAccount("Bob", balance = 50)
+
+    // Updates the state of the alice instance
+    alice.deposit(100)
+    println(alice.describe())
+    // Alice has 100 coins
+
+    // The failed withdrawal leaves the state unchanged
+    println(alice.withdraw(500))
+    // false
+    println(alice.describe())
+    // Alice has 100 coins
+
+    // The successful withdrawal updates the state
+    println(alice.withdraw(30))
+    // true
+    println(alice.describe())
+    // Alice has 70 coins
+
+    // The bob instance keeps its own independent state
+    println(bob.describe())
+    // Bob has 50 coins
+}
+```
+{kotlin-runnable="true" id="class-member-functions-state"}
+
+Because `val` properties are read-only, member functions can't reassign them.
+Use `val` for data that must stay the same for the lifetime of the instance, such as `owner`
+in the example above, and `var` for data that changes:
+
+```kotlin
+class BankAccount(val owner: String, var balance: Int = 0) {
+    fun rename(newOwner: String) {
+        // owner = newOwner // Error: val cannot be reassigned
+        balance = 0 // OK: balance is a var
+    }
+}
+```
+
+> Calling a member function on an instance assigned to a `val` variable can still change
+> that instance's state. `val` makes the _variable_ read-only, not the object it points to.
+>
+{style="note"}
+
+To control how a property is read or written, for example to reject invalid values, define a
+[custom getter or setter](properties.md#custom-getters-and-setters). To keep state hidden from outside the class,
+mark the property as `private` and expose member functions instead. For more information, see [Visibility modifiers](visibility-modifiers.md).
+
 ## Constructors and initializer blocks
 
 When you create a class instance, you call one of its constructors. A class in Kotlin can have a 
@@ -141,30 +223,32 @@ You declare it in the class header.
 A secondary constructor provides additional initialization logic. 
 You declare it in the class body.
 
-Both primary and secondary constructors are optional, but a class must have at least one constructor.
+Both primary and secondary constructors are optional. A class that doesn't declare any constructors still has an 
+implicit primary constructor with no parameters. For more information, see [Classes without constructors](#classes-without-constructors).
 
 ### Primary constructor
 
 The primary constructor sets up the initial state of an instance when [it's created](#creating-instances).
+Primary constructors can't contain any code; they only declare parameters.
 
 To declare a primary constructor, place it in the class header after the class name:
 
 ```kotlin
-class Person constructor(name: String) { /*...*/ }
+class Person constructor(name: String) { /* Class body */ }
 ```
 
 If the primary constructor doesn't have any [annotations](annotations.md) or [visibility modifiers](visibility-modifiers.md#constructors), 
 you can omit the `constructor` keyword:
 
 ```kotlin
-class Person(name: String) { /*...*/ }
+class Person(name: String) { /* Class body */ }
 ```
 
 The primary constructor can declare parameters as properties. Use the `val` keyword before the argument name to declare a read-only property 
 and the `var` keyword for a mutable property:
 
 ```kotlin
-class Person(val name: String, var age: Int) { /*...*/ }
+class Person(val name: String, var age: Int) { /* Class body */ }
 ```
 
 These constructor parameter properties are stored as part of the instance and are accessible from outside the class.
@@ -193,7 +277,7 @@ class PersonWithAssignment(name: String) {
 ```
 
 Properties declared in the primary constructor are accessible by
-[member functions](functions.md) of the class:
+[member functions](functions.md#member-functions) of the class:
 
 ```kotlin
 // Class with a primary constructor declaring properties
@@ -202,13 +286,30 @@ class Person(val name: String, var age: Int) {
     fun introduce(): String {
         return "Hi, I'm $name and I'm $age years old."
     }
+
+    // Member function updating a class property
+    fun celebrateBirthday() {
+        age++
+    }
+}
+
+fun main() {
+    val person = Person("Alice", 29)
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 29 years old.
+
+    // Updates the age property of the instance
+    person.celebrateBirthday()
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 30 years old.
 }
 ```
+{kotlin-runnable="true" id="class-member-function-properties"}
 
 You can also assign default values to properties in the primary constructor:
 
 ```kotlin
-class Person(val name: String = "John", var age: Int = 30) { /*...*/ }
+class Person(val name: String = "John", var age: Int = 30) { /* Class body */ }
 ```
 
 If no value is passed to the constructor during [instance creation](#creating-instances), 
@@ -259,8 +360,11 @@ class Person(
     val name: String,
     val lastName: String,
     var age: Int,
-) { /*...*/ }
+) { /* Class body */ }
 ```
+
+If you'd like to execute initialization code during instance creation, use [initializer blocks](#initializer-blocks) inside
+the class body.
 
 ### Initializer blocks
 
@@ -370,8 +474,9 @@ fun main() {
 >
 {style="tip"}
 
-In the code above, the secondary constructor delegates to the primary constructor via the `this` keyword, 
-passing `name` and the `age` value converted to an integer.
+In the code above, the secondary constructor delegates to the primary constructor via the [`this` keyword](this-expressions.md), 
+passing `name` and the `age` value converted to an integer. `this` refers to the current instance, so `this.age` accesses
+the `age` property of the instance being created.
 
 In Kotlin, secondary constructors must delegate to the primary constructor. This delegation ensures that all primary 
 constructor initialization logic is executed before any secondary constructor logic runs. 
@@ -439,7 +544,7 @@ fun main() {
     // Creates an instance of the Person class
     Person(1)
     // 1. First initializer block runs
-    // 2. Person 1 created
+    // 2. Person 1 is created
 }
 ```
 {kotlin-runnable="true" id="class-delegation-sequence"}
@@ -541,8 +646,17 @@ class Student(
     age: Int,
     val school: String
 ) : Person(name, age) {
+    // Mutable property that holds the subclass's own state
+    var credits: Int = 0
+
+    // Member function that updates the state
+    fun enroll(course: String, courseCredits: Int) {
+        credits += courseCredits
+        println("$name enrolled in $course.")
+    }
+
     override fun introduce() {
-        println("I am $name, $age years old, and I study at $school.")
+        println("I am $name, $age years old, and I study at $school with $credits credits.")
     }
 }
 
@@ -556,7 +670,17 @@ fun main() {
     
     // Calls the overridden abstract member
     student.introduce()
-    // I am Alice, 20 years old, and I study at Engineering University.
+    // I am Alice, 20 years old, and I study at Engineering University with 0 credits.
+
+    // Updates the state of the instance
+    student.enroll("Thermodynamics", 5)
+    // Alice enrolled in Thermodynamics.
+    student.enroll("Linear Algebra", 3)
+    // Alice enrolled in Linear Algebra.
+
+    // Reports the updated state
+    student.introduce()
+    // I am Alice, 20 years old, and I study at Engineering University with 8 credits.
 }
 ```
 {kotlin-runnable="true" id="abstract-class"}
