@@ -9,6 +9,7 @@
     "dependencies": {
         "@babel/core": "7.29.13",
         "@babel/register": "7.29.13",
+        "@chenglou/pretext": "1.0.0",
         "@jetbrains/babel-preset-jetbrains": "2.4.0",
         "@jetbrains/kotlin-web-site-ui": "4.14.11",
         "@react-hook/resize-observer": "1.2.6",
