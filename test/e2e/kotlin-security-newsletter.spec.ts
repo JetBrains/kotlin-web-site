@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => {
     });
 });
 
-test.describe.only('Kotlin Security Newsletter', () => {
+test.describe('Kotlin Security Newsletter', () => {
     test('opens directly with newsletter content and public security resources', async ({ page }) => {
         await page.goto(SIGNUP_PATH);
         const main = page.getByRole('main');
