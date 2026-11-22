@@ -78,6 +78,7 @@
         "validator": "13.15.35",
         "@webteam/article": "4.2.11",
         "@webteam/chart-core-v3": "1.8.14",
+        "@webteam/data-services": "~0.26.4",
         "@webteam/forms": "0.23.3",
         "@webteam/horizontal-barchart": "3.0.17",
         "@webteam/layout": "4.0.3",
