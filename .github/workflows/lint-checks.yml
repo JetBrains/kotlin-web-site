@@ -1,0 +1,72 @@
+name: Lint checks
+
+on:
+  pull_request:
+    paths:
+      - 'blocks/**'
+      - 'components/**'
+      - 'pages/**'
+      - 'hooks/**'
+      - 'utils/**'
+      - 'public/**'
+      - 'test/**'
+      - 'scripts/**'
+      - 'playwright.config.ts'
+      - 'next.config.js'
+      - 'tsconfig.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.mjs'
+      - '.nvmrc'
+      - 'docker-compose-e2e.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WEBTEAM_UI_NPM_TOKEN: ${{ secrets.WEBTEAM_UI_NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WEBTEAM_UI_NPM_TOKEN: ${{ secrets.WEBTEAM_UI_NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # next-env.d.ts and .next/types are gitignored generated files; without
+      # them a fresh checkout produces ~100 false TS2307 asset-import errors.
+      - name: Generate Next.js types
+        run: npx next typegen
+
+      - name: Typecheck
+        run: npm run typecheck

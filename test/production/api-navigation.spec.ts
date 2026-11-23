@@ -1,6 +1,9 @@
 import { expect, Page, test } from '@playwright/test';
+import { skipIn } from '../utils';
 
 test.describe('Api navigation', () => {
+    skipIn(['nextjs'], 'API references (Dokka) are not part of the Next.js build');
+
     test.beforeEach(async ({ page }) => {
         await page.goto('/');
         const navbar = page.locator('[data-test="header"]');

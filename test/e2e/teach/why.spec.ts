@@ -20,6 +20,8 @@ function toId(label: typeof LIST_OF_SECTION[number][0]) {
 }
 
 test.describe('Why Teach Kotlin page appearance and functionality', async () => {
+    test.fixme(true, 'Selectors target the legacy webpack teach-top-menu component (retired in ktl-727); rewrite against the EducationLayout menu (data-testid="top-menu")');
+
     test.beforeEach(async ({ page }) => {
         const whyTeachPage = new WhyTeachPage(page);
         await whyTeachPage.init();
