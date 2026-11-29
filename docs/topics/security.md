@@ -20,6 +20,6 @@ Language releases (2._x_._0_) and the following tooling releases (2._x_._20_) be
 To learn more about how we handle security vulnerabilities in the standard library for the JVM, see [Standard library security support](releases.md#standard-library-security-support).
 
 We always want to hear about any security issues you find. To report vulnerabilities that you discover in Kotlin,
-post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.org). 
+post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.com). 
 
 For more information on how our responsible disclosure process works, see the [JetBrains Coordinated Disclosure Policy](https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/).

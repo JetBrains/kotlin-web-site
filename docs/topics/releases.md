@@ -159,7 +159,7 @@ The following table lists all Kotlin releases and their support windows:
 </table>
 
 > We always want to hear about any security issues you find. To report problems that you discover in Kotlin,
-> post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.org).
+> post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.com).
 > 
 {style="tip"}
 
