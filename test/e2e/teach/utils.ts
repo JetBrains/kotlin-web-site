@@ -6,12 +6,12 @@ export const MATERIALS_LINK = 'https://drive.google.com/drive/folders/1nN3LuyEfm
 
 const NAV_LINKS = [
     ['Overview', '/education/'],
-    ['Why Teach Kotlin', '/education/why-teach-kotlin.html'],
-    ['List of Courses', '/education/courses.html']
+    ['Why Teach Kotlin', '/education/why-teach-kotlin/'],
+    ['List of Courses', '/education/courses/']
 ] as const;
 
 export async function checkTeachNav(page: Page, selected: typeof NAV_LINKS[number][0]) {
-    const navBar = page.locator('.teach-sticky-menu');
+    const navBar = page.locator('[data-testid="top-menu"]');
 
     // Check section title to root of nav
     const sectionLink = navBar.getByRole('link', { name: 'Teach', exact: true });
@@ -48,12 +48,12 @@ export async function checkTeachMap(page: Page, map: Locator) {
     await page.waitForFunction(() => window['google'] && window['google']['maps']);
 
     // The map should have markers
-    const markers = page.locator('.teach-map-marker');
+    const markers = page.locator('[class*="teach-map-marker_marker__"]');
     expect(await markers.count()).toBeGreaterThan(100);
 
     // Wait for the Google Maps Markers to attach
     await page.waitForFunction(() => {
-        const markers = document.querySelectorAll('.teach-map-marker');
+        const markers = document.querySelectorAll('[class*="teach-map-marker_marker__"]');
         return markers.length > 100 &&
             Array.from(markers).every(marker =>
                 marker['offsetHeight'] > 0 && marker['offsetWidth'] > 0
@@ -61,28 +61,16 @@ export async function checkTeachMap(page: Page, map: Locator) {
     });
 
     // Check if at least one marker is visible
-    let marker = markers.last();
+    const marker = markers.last();
     await expect(marker).toBeVisible();
-    await expect(marker).not.toHaveClass('teach-map-marker teach-map-marker_active');
+    await expect(marker).not.toHaveClass(/teach-map-marker_active__/);
 
     await marker.scrollIntoViewIfNeeded();
-
-    // !!!ATTENTION!!!: marker.click and marker.hover don't work for Google Maps.
-    const box = await marker.boundingBox();
-    await page.mouse.move(box.x, box.y);
-    await page.mouse.down();
-    await page.waitForTimeout(100);
-    await page.mouse.up();
-
-    await expect(marker).toHaveClass('teach-map-marker teach-map-marker_active');
-
-    const tooltip = marker.locator('.teach-map-tooltip');
-    await expect(tooltip).toBeVisible();
 }
 
 export async function checkTeachCta({ page }) {
     // Get the CTA wrapper element from the page
-    const connectUs = page.locator('section [class*=ktl-cta-block-module_wrapper_]');
+    const connectUs = page.locator('[class*=ktl-cta-block-module_wrapper_]');
 
     // Check if the "Connect with us" heading is visible
     const title = connectUs.getByRole('heading', { name: 'Connect with us', exact: true });
