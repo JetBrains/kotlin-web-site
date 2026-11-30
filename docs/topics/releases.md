@@ -195,7 +195,7 @@ The following table lists details of previous Kotlin releases:
             <p><a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0" target="_blank">Release on GitHub</a></p>
         </td>
         <td>
-            <p>A language release including both new and stable language features, tooling updates, performance improvements for different platforms, and important fixes.</p>
+            <p>A language release featuring Stable Kotlin/Wasm, both new and stable language features, tooling updates, performance improvements for different platforms, and important fixes.</p>
             <p>Learn more about Kotlin 2.5.0 in <a href="whatsnew25.md" target="_blank">What's new in Kotlin 2.5.0</a>.</p>
         </td>
     </tr>
