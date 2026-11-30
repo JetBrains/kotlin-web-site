@@ -137,7 +137,7 @@ Most tools that work around the limitations of Objective-C interop have an equiv
         <p>Remove the plugin and the <code>skie {}</code> block. Swift export covers the main SKIE features natively: sealed hierarchies become Swift <code>enum</code> types with the <code>sealedType()</code> function, suspending functions become <code>async</code> functions, and flows become <code>AsyncSequence</code>.</p>
     </def>
     <def title="KMP-NativeCoroutines">
-        <p>Remove the Gradle plugin, the KSP processor, and the <code>@NativeCoroutines</code>, <code>@NativeCoroutinesState</code>, <code>@NativeCoroutineScope</code>, and <code>@NativeCoroutinesIgnore</code> annotations. Remove the Swift packages after you migrate the call sites.</p>
+        <p>Keep the Gradle plugin, the KSP processor, and its annotations in their Swift export compatibility mode during the migration. This keeps the existing Swift call sites working and produces a much smaller diff. You can clean them up later once the call sites use the generated Swift export API directly.</p>
     </def>
     <def title="XCFramework and Swift package distribution">
         <p>Replace custom XCFramework publishing, KMMBridge, or the <code>multiplatform-swiftpackage</code> plugin with the <code>swiftPackageIntegration()</code> function in the <code>swift {}</code> block, which is the built-in Swift package integration.</p>
@@ -194,7 +194,8 @@ For every application or extension target that linked the Kotlin framework:
    | `OTHER_LDFLAGS`                 | Remove the `-framework <baseName>` flag. The generated library is autolinked. Add system libraries only if linking fails, for example `-lsqlite3`.                                                  |
    | `FRAMEWORK_SEARCH_PATHS`        | Remove the path to the `build/xcode-frameworks` directory of your Kotlin module.                                                                                                                    |
 
-3. Remove the Swift packages of KMP-NativeCoroutines and SKIE once nothing in the project uses them.
+3. Remove the SKIE Swift package once nothing in the project uses it. You can keep the KMP-NativeCoroutines package
+   while the project uses its Swift export compatibility mode and remove it later only after the corresponding cleanup.
 
 The build output lands in the `BUILT_PRODUCTS_DIR` directory: the `lib<Module>.a` static library, one `.swiftmodule` file
 per exported module, and the `KotlinRuntime`, `KotlinRuntimeSupport`, and `KotlinCoroutineSupport` modules.
@@ -246,9 +247,11 @@ Then update the Xcode project:
        .target(name: "App", dependencies: [.product(name: "SharedLibrary", package: "Shared")])
    ]
    ```
+
 3. Update the deployment target and `OTHER_LDFLAGS` build settings as described for the
-   [direct integration](#migrate-to-the-direct-integration), and remove the Swift packages of KMP-NativeCoroutines
-   and SKIE once nothing in the project uses them.
+   [direct integration](#migrate-to-the-direct-integration).
+4. Remove the SKIE Swift package once nothing in the project uses it. You can keep the KMP-NativeCoroutines package
+   while the project uses its Swift export compatibility mode and remove it later only after the corresponding cleanup.
 
 The two integrations are configured independently, so if you keep both, repeat the per-dependency `configure()`
 overrides in the `swiftPackageIntegration {}` block as well.
@@ -266,7 +269,12 @@ Gradle build file. Use them to name exported modules; otherwise Swift export der
 module name from the Gradle coordinates.
 
 Swift export exports every public declaration of the exported modules, plus the parts of dependencies reachable
-from them. Like Objective-C interop, it doesn't prune declarations that Swift never references. A large public API
+from them. Direct `api` dependencies are exported in full. For common libraries such as `kotlinx.coroutines`,
+SQLDelight, Koin, and `kotlinx.serialization`, a full export often fails to build or is very slow, so don't make
+them direct `api` dependencies of the module consumed by Swift. Start with a thin umbrella module that exposes only
+the app-facing API and keeps library types out of its public signatures.
+
+Like Objective-C interop, Swift export doesn't prune declarations that Swift never references. A large public API
 surface leads to slow builds, a lot of generated code, and a confusing Swift API, so it's worth shrinking it:
 
 * Make the code that Swift never calls `internal`: dependency injection modules, HTTP clients, repository
@@ -276,10 +284,24 @@ surface leads to slow builds, a lot of generated code, and a confusing Swift API
 * Consider keeping third-party library types out of public signatures. Expose an interface with a top-level factory function
   and keep the implementation `internal`, use `internal` constructors, and return `Unit` or your own types from
   Swift-facing entry points.
+* Keep the umbrella module thin: prefer `implementation` for common libraries and expose your own interfaces,
+  factory functions, data types, and `StateFlow` or `Flow` properties instead of library types. If the app needs
+  a dependency type, import that generated dependency module explicitly in Swift.
 * Mark dependencies that are only used internally as `implementation`, not `api`. If their types still leak into
   the exported public API, hide the dependency with
   `xcodeIntegration { configure(libs.example, SwiftExportVisibility.HIDDEN) }`. Hidden modules are translated as
   shallow declarations, so they neither break the build nor pollute the Swift API.
+
+### Use Kotlin classes from Swift
+
+Final Kotlin classes are generated as final Swift classes; `open` and `abstract` classes are also
+supported: they are generated as Swift `open` classes and can be subclassed in Swift. A Swift class that implements
+a Kotlin interface or subclasses a Kotlin class must inherit from `KotlinBase`, directly or through the generated
+Kotlin class. Because the generated `<Module>.swift` file imports `KotlinRuntime` without `@_exported`, add an
+explicit `import KotlinRuntime` to every Swift file that names `KotlinBase` directly.
+
+Override every `open` Kotlin member that Swift should customize. In particular, missing overrides of abstract
+members can compile successfully but fail at runtime, so exercise every Swift subclass during verification.
 
 ### Adjust unsupported constructs
 
@@ -316,7 +338,7 @@ such as coroutines and sealed hierarchies.
 
 | Objective-C interop                     | Swift export                                                                                                                                                                |
 |-----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `import shared`                         | `import Shared` for declarations from the umbrella module. Each exported Gradle module has its own Swift module name, so import the module that owns the declaration you use. KotlinRuntime and KotlinCoroutineSupport are re-exported automatically. |
+| `import shared`                         | `import Shared` for declarations from the umbrella module. Each exported Gradle module has its own Swift module name, so import the module that owns the declaration you use. Add `import KotlinRuntime` to files that use `KotlinBase`. Rruntime modules are imported by the generated module but are not re-exported to your Swift files |
 | `Item` for any package                  | `Item` only for declarations in `rootPackage`; otherwise `remote.Item` or `ExportedKotlinPackages.com.example.shared.remote.Item`                                           |
 | `PlatformKt.platformName()`             | `platformName()` in the root package, or `packageName.platformName()` otherwise                                                                                              |
 | `UiStateSuccess`                        | `UiState.Success`, as nested types stay nested                                                                                                                              |
@@ -340,8 +362,10 @@ such as coroutines and sealed hierarchies.
 
 ### Coroutines
 
-Suspending functions no longer have completion handler variants, and you don't need the helpers from SKIE or
-KMP-NativeCoroutines:
+Suspending functions no longer have completion handler variants. The generated Swift export API supports them
+directly, without SKIE helpers. If you keep KMP-NativeCoroutines in its Swift export compatibility mode, existing
+KMP-NativeCoroutines call sites can continue to work during migration; migrate them to the direct form below
+incrementally:
 
 ```swift
 // Before, with the Objective-C completion handler
@@ -363,7 +387,8 @@ Task {
 ```
 
 Flows become `AsyncSequence` instances with a typed element, and the current value of a `StateFlow` is available
-through the `value` property:
+through the `value` property. As with suspending functions, migrate KMP-NativeCoroutines flow call sites to these
+direct forms incrementally:
 
 ```swift
 // Before, with the Objective-C collector
@@ -423,13 +448,13 @@ runtime, so compiling the project isn't enough. To verify the migration:
 |----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Task 'embedSwiftExportForXcode' not found`                                            | Add `xcodeIntegration()` to the `export { swift {} }` block of the module.                                                |
 | The build fails because the `swiftExport {}` and `export { swift {} }` blocks conflict | Remove the deprecated `swiftExport {}` block.                                                                             |
-| `Swift Export needs IPHONEOS_DEPLOYMENT_TARGET to be 18.0 or newer`                    | Raise the deployment target of the Xcode target.                                                                          |
+| `Swift export needs IPHONEOS_DEPLOYMENT_TARGET to be 18.0 or newer`                    | Raise the deployment target of the Xcode target.                                                                          |
 | Two exported modules resolve to the same Swift module name                             | Rename one of them with `configure(dependency) { moduleName = "..." }`.                                                   |
 | The compilation of the generated Kotlin bridges fails in your own module               | A declaration uses an unsupported construct. Adjust the Kotlin signature or hide the declaration. Help us fix such cases by reportig them to [YouTrack](https://kotl.in/issue). |
 | The build fails inside the generated code of a dependency                              | Hide the dependency with `configure(dependency, SwiftExportVisibility.HIDDEN)` and expose only the wrappers your Swift code needs from your own module.  |
 | A declaration is missing from the generated Swift code or is marked as unavailable     | Check the Kotlin signature against the [limitations](native-swift-export.md#current-limitations) and adjust it.          |
 | A function of your module fails at runtime with a fatal error                          | The declaration mentions a type from a hidden dependency. Replace it with a wrapper that doesn't expose that type.        |
-| The Swift export worker runs out of memory                                             | Shrink the exported API surface, or raise the memory limit with the `kotlin.swift-export.jvmArgs=-Xmx4g` Gradle property. |
+| The Swift export worker runs out of memory                                             | Shrink the exported API surface, or raise the memory limit with the `kotlin.native.swiftExportWorkerJvmArgs=-Xmx4g` Gradle property. The default worker heap is `-Xmx1g`. |
 | The Swift package export fails because the Apple targets export different module sets  | Align the exported modules across all Apple targets, as a Swift package has a single module set.                          |
 
 ## What's next
