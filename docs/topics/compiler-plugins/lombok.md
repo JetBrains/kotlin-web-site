@@ -5,7 +5,7 @@ The Kotlin Lombok compiler plugin allows the generation and use of Java's Lombok
 in the same mixed Java/Kotlin module. Besides Java code, the plugin also processes supported
 annotations applied to Kotlin classes.
 
-The Kotlin Lombok compiler plugin cannot replace the [Lombok](https://projectlombok.org/) library, but the plugin helps
+The Kotlin Lombok compiler plugin can't replace the [Lombok](https://projectlombok.org/) library, but the plugin helps
 it work in mixed Java/Kotlin projects. You still need to [configure the Lombok library](#configure-lombok)
 as usual when using this plugin.
 
@@ -13,21 +13,21 @@ as usual when using this plugin.
 
 The sets of annotations supported in Java and Kotlin are different:
 
-| Kotlin | Java |
-| -------------------------------------------------------------------------------------| ------------------------------------------------------------------------|
-| [`@EqualsAndHashCode`](#equals-and-hash-codes) | `@EqualsAndHashCode` |
-| [`@ToString`](#string-representations) | `@ToString`|
-| [`@NoArgsConstructor`](#constructors) | `@NoArgsConstructor`, `@RequiredArgsConstructor`, `@AllArgsConstructor` |
-| [`@Slf4j`, `@Log`, and other annotations from the `lombok.extern` package](#loggers) | `@Slf4j`, `@Log`, and other annotations from the `lombok.extern` package |
-| `@Data` | `@Data`|
-| | `@Getter`, `@Setter`|
-| | `@Builder`, `@SuperBuilder`|
-| | `@Accessors` from the `lombok.experimental` package |
-| | `@With` |
-| | `@Value` |
+| Java                                                                     | Kotlin                                                                               |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `@EqualsAndHashCode`                                                     | [`@EqualsAndHashCode`](#equals-and-hash-codes)                                       |
+| `@ToString`                                                              | [`@ToString`](#string-representations)                                               |
+| `@NoArgsConstructor`, `@RequiredArgsConstructor`, `@AllArgsConstructor`  | [`@NoArgsConstructor`](#constructors)                                                |
+| `@Slf4j`, `@Log`, and other annotations from the `lombok.extern` package | [`@Slf4j`, `@Log`, and other annotations from the `lombok.extern` package](#loggers) |
+| `@Data`                                                                  | `@Data`                                                                              |
+| `@Getter`, `@Setter`                                                     |                                                                                      |
+| `@Builder`, `@SuperBuilder`                                              |                                                                                      |
+| `@Accessors` from the `lombok.experimental` package                      |                                                                                      |
+| `@With`                                                                  |                                                                                      |
+| `@Value`                                                                 |                                                                                      |
 
 If you apply an annotation that the plugin supports only on Java classes to a Kotlin class, the compiler reports
-a warning, and the plugin generates no declarations for it.
+a warning and the plugin generates no declarations for it.
 
 ## Apply the plugin
 
@@ -151,19 +151,19 @@ to your `lombok.config`:
 
 ## Configure Lombok
 
-The plugin reads the [`lombok.config` file](https://projectlombok.org/features/configuration) so that Kotlin code sees
-the same declarations that Lombok generates for Java code. The plugin supports the configuration keys that affect these
-declarations, as well as the keys that report the usage of Lombok annotations.
+The plugin reads the [`lombok.config` file](https://projectlombok.org/features/configuration) and uses it to make the
+declarations that Lombok generates for Java code available to Kotlin code. The plugin supports the configuration keys
+that affect these declarations, as well as the keys that report the usage of Lombok annotations.
 
-For example, adding the `lombok.fieldDefaults.defaultPrivate` key to `lombok.config` makes every field without an explicit
+For example, add the `lombok.fieldDefaults.defaultPrivate` key to `lombok.config` to make every field without an explicit
 visibility modifier `private`:
 
 ```none
 lombok.fieldDefaults.defaultPrivate = true
 ```
 
-With this key, Lombok applies private visibility to every field, so Kotlin code uses the generated accessors instead of
-accessing the field directly:
+With this key, the Lombok plugin applies private visibility to every field, so Kotlin code uses the generated
+accessors instead of accessing the field directly:
 
 ```java
 // MessageDto.java
@@ -193,11 +193,11 @@ Kotlin has no static members, the plugin generates them in the companion object 
 > If the annotated class already contains a nested class named `Companion`, the plugin can't generate the companion
 > object. In this case, the compiler reports a warning.
 > 
-{type="note"}
+{style="note"}
 
 ### Loggers
 
-The Lombok plugin supports logger annotations from the `lombok.extern` package, namely:
+The Lombok plugin supports the following logger annotations from the `lombok.extern` package:
 
 * `@Slf4j`
 * `@Log`
@@ -232,10 +232,10 @@ import lombok.extern.java.Log
 class Message
 ```
 
-The logger annotations also accept the [`access` argument](#access-levels) that defines the visibility of the generated property.
+The logger annotations accept the [`access` argument](#access-levels) that defines the visibility of the generated property.
 
-If the annotated class already declares a property with the same name as the generated logger, the compiler reports a warning.
-You also can't apply the logger annotations to a companion object.
+If the annotated class has a property with the same name as the generated logger, the compiler reports a warning.
+You can't apply the logger annotations to a companion object.
 
 The plugin also supports the [Lombok configuration keys](#configure-lombok) that configure the generated property:
 
@@ -360,7 +360,7 @@ fun main() {
 }
 ```
 
-The generated function also skips the properties whose names start with `$`, just like Lombok in Java. To use such properties:
+The generated function also skips the properties whose names start with `$`, just like Lombok in Java. To include such properties:
 
 * Mark them with the `@ToString.Include` annotaiton.
 * Set the `onlyExplicitlyIncluded` argument of the annotation to `true` to use only the properties with `@ToString.Include`.
@@ -392,8 +392,8 @@ fun main() {
 }
 ```
 
-The generated functions compare properties of an array type by content, just like Lombok in Java does. For this
-reason, `@EqualsAndHashCode` is also useful on a data class, where the `equals()` function compares arrays only by
+The generated functions compare properties of an array type by content, just like Lombok in Java does. This makes
+`@EqualsAndHashCode` useful on a data class, where the `equals()` function compares arrays only by
 reference:
 
 ```kotlin
@@ -408,7 +408,7 @@ fun main() {
 ```
 
 Like Lombok in Java, the plugin generates a `canEqual()` function next to `equals()` and `hashCode()` for every class
-annotated with `@EqualsAndHashCode` that a subclass can extend or that already has a supertype, namely:
+annotated with `@EqualsAndHashCode` that a subclass can extend or that already has a supertype:
 
 * `open`, `abstract`, and `sealed` classes.
 * Classes with a supertype other than `Any`.
