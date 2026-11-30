@@ -27,10 +27,9 @@
         </toc-element>
     </toc-element>
     <toc-element toc-title="What's new in Kotlin">
-        <toc-element toc-title="Kotlin 2.5.0-RC2" topic="whatsnew-eap.md"/>
-        <toc-element toc-title="Kotlin 2.4.20" accepts-web-file-names="whatsnew.html" topic="whatsnew2420.md"/>
-        <toc-element toc-title="Kotlin 2.4.0" topic="whatsnew24.md"/>
-        <toc-element toc-title="Compatibility guide" accepts-web-file-names="compatibility-guide.html" topic="compatibility-guide-24.md"/>
+        <toc-element toc-title="Kotlin 2.5.0-RC2" hidden="true" topic="whatsnew-eap.md"/>
+        <toc-element toc-title="Kotlin 2.5.0" accepts-web-file-names="whatsnew.html" topic="whatsnew25.md"/>
+        <toc-element toc-title="Compatibility guide" accepts-web-file-names="compatibility-guide.html" topic="compatibility-guide-25.md"/>
     </toc-element>
     <toc-element toc-title="Language guide">
         <toc-element toc-title="Basic syntax">
@@ -364,6 +363,11 @@
         <toc-element hidden="true" topic="components-stability-pre-1.4.md"/>
         <toc-element accepts-web-file-names="plugin-releases.html" topic="releases.md"/>
         <toc-element toc-title="Earlier Kotlin releases">
+            <toc-element toc-title="Kotlin 2.4.x">
+                <toc-element toc-title="Kotlin 2.4.20" topic="whatsnew2420.md"/>
+                <toc-element toc-title="Kotlin 2.4.0" topic="whatsnew24.md"/>
+                <toc-element toc-title="Compatibility guide" topic="compatibility-guide-24.md"/>
+            </toc-element>
             <toc-element toc-title="Kotlin 2.3.x">
                 <toc-element toc-title="Kotlin 2.3.20" topic="whatsnew2320.md"/>
                 <toc-element toc-title="Kotlin 2.3.0" topic="whatsnew23.md"/>
