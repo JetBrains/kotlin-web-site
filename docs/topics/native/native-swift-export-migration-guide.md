@@ -12,7 +12,7 @@ from the Objective-C framework to Swift export:
    `export { swift {} }` block.
 2. [Switch the Xcode project](#update-the-xcode-project) to the direct integration or the Swift package integration.
 3. [Prepare the exported Kotlin API](#prepare-the-kotlin-api) to control which public declarations and dependencies Swift export exposes.
-4. [Rewrite the Swift code](#update-the-swift-code) since almost every Kotlin declaration are different in Swift.
+4. [Rewrite the Swift code](#update-the-swift-code) since almost every Kotlin declaration is different in Swift.
 
 > Explore the [public sample project](https://github.com/Kotlin/swift-export-sample) with Swift export already set up.
 >
@@ -25,7 +25,7 @@ interoperability through Objective-C. Check all of them before you start the mig
 
 | Requirement            | Details                                                                                                                                                                                                                                                                                                                                                          |
 |------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Kotlin                 | 2.5.0 or later. Earlier versions only have the deprecated `swiftExport {}` DSL. Compiler plugins and KSP processors must have versions compatible with that Kotlin version.                                                                                                                                                                        |
+| Kotlin                 | 2.5.0 or later. Compiler plugins and KSP processors must have versions compatible with that Kotlin version. Earlier versions have the deprecated `swiftExport {}` DSL.                                                                                                                                                                        |
 | Build tools            | Gradle 8.14 or later, and Android Gradle plugin 8.8.2 or later if your project includes an Android target.                                                                                                                                                                                                                                                       |
 | Deployment target      | iOS 18.0, macOS 15.0, tvOS 18.0, or watchOS 11.0 and later. The generated concurrency support relies on newer Apple runtime APIs, and the build fails with a lower deployment target.                                                                                                                                                                            |
 | Xcode                  | Xcode 16 or later, with `ENABLE_USER_SCRIPT_SANDBOXING` set to `NO`.                                                                                                                                                                                                                                                                                             |
@@ -121,7 +121,7 @@ When you rewrite the build file, keep in mind the following differences:
   `export<BuildType>SwiftPackage` tasks for the Swift package integration. Without one of them, no integration
   task is registered. You can declare both if different consumers need different outputs.
 * Never combine the `export { swift {} }` block with the deprecated `swiftExport {}` block, as it's a build error.
-  In the old DSL, `flattenPackage` corresponds to `rootPackage`.
+  `rootPackage` corresponds to `flattenPackage` used in the old DSL.
 * Compiler arguments belong to the regular `compilerOptions {}` block. The `-Xexport-kdoc` argument isn't needed,
   as KDoc comments are exported by default.
 
@@ -142,9 +142,11 @@ Most tools that work around the limitations of Objective-C interop have an equiv
     <def title="XCFramework and Swift package distribution">
         <p>Replace custom XCFramework publishing, KMMBridge, or the <code>multiplatform-swiftpackage</code> plugin with the <code>swiftPackageIntegration()</code> function in the <code>swift {}</code> block, which is the built-in Swift package integration.</p>
     </def>
+    <def title="Leftover Gradle properties">
+        <p>Remove properties such as <code>kotlin.native.cocoapods.*</code> and SKIE-specific ones.</p>
+    </def>
 </deflist>
 
-Also remove the leftover Gradle properties, such as `kotlin.native.cocoapods.*` and SKIE-specific ones.
 Coroutine support in Swift export is enabled automatically when `kotlinx.coroutines` is in the dependency graph.
 
 ## Update the Xcode project
@@ -208,7 +210,7 @@ per exported module, and the `KotlinRuntime`, `KotlinRuntimeSupport`, and `Kotli
 ### Migrate to the Swift package integration
 
 Swift export can produce a local Swift package instead of relying on a build phase.
-Add the `swiftPackageIntegration()` function to the `swift {}` block:
+Add the `swiftPackageIntegration()` call to the `swift {}` block:
 
 ```kotlin
 export {
@@ -260,11 +262,11 @@ overrides in the `swiftPackageIntegration {}` block as well.
 > deletes unknown files in that subdirectory, so don't keep anything of your own there, and exclude it from
 > version control. All Apple targets must export the same set of modules.
 >
-{style="note"}
+{style="warning"}
 
 ## Prepare the Kotlin API
 
-Each exported Gradle project can define its own `export { swift {} }` block to set `moduleName` and `rootPackage` in the
+Each exported Gradle project can define its own `export.swift {}` block to set `moduleName` and `rootPackage` in the
 Gradle build file. Use them to name exported modules; otherwise Swift export derives a long
 module name from the Gradle coordinates.
 
@@ -292,6 +294,11 @@ surface leads to slow builds, a lot of generated code, and a confusing Swift API
   `xcodeIntegration { configure(libs.example, SwiftExportVisibility.HIDDEN) }`. Hidden modules are translated as
   shallow declarations, so they neither break the build nor pollute the Swift API.
 
+> Visibility changes in an exported Kotlin module affect every platform that consumes that module. After changing
+> visibility, rebuild the other Kotlin Multiplatform targets, such as Android or JVM, as well as the Apple targets.
+>
+{style="note"}
+
 ### Use Kotlin classes from Swift
 
 Final Kotlin classes are generated as final Swift classes; `open` and `abstract` classes are also
@@ -313,11 +320,11 @@ Swift code or break the build. Update your Kotlin code:
 | `MutableList`, `MutableSet`, and `MutableMap` parameters | Mutable collection types are not supported | Use read-only `List`, `Set`, and `Map` parameters |
 | Custom types that inherit from `List`, `Set`, or `Map` | The generated bridge compiles, but Swift cannot instantiate the type | Expose a wrapper type or use a read-only collection supertype |
 | Parameters typed with a generic class with a concrete type argument, like `Box<String>`                                           | The function isn't exported                                     | Take the upper bound or a star projection, or introduce a non-generic wrapper type                |
-| Generic classes, interfaces, and sealed hierarchies in the Swift-facing API                                                       | Type arguments are erased, so Swift code is full of casts       | Expose non-generic wrappers mapped in Kotlin, like `ProfileState` or `ProfileRepository`          |
+| Generic classes, interfaces, and sealed hierarchies in the Swift-facing API                                                       | Type arguments are erased, so Swift code is full of casts       | Expose non-generic wrappers mapped in Kotlin, such as a sealed `ProfileState` hierarchy or a `ProfileRepository` interface          |
 | Default argument values                                                                                                           | Not exported                                                    | Add explicit overloads or secondary constructors for the Swift call shapes                        |
 | `inline fun` with a `reified` type parameter                                                                                      | Not exported                                                    | Add a variant with a `KClass` parameter                                                           |
 | `protected` members                                                                                                               | Not visible in Swift, including Swift subclasses                | Make them public or add a public accessor                                                         |
-| Declarations named like members of `NSObject`, such as `hash` or `description`                                                    | Dropped from the export because Swift resolves them to inherited `NSObject` members ([KT-90497](https://youtrack.jetbrains.com/issue/KT-90497)) | Rename them in Kotlin or use `@ObjCName(swiftName = "...")`                                       |
+| Declarations named like members of [NSObject](https://developer.apple.com/documentation/objectivec/nsobject-swift.class), such as `hash` or `description` | Dropped from the export because Swift resolves them to inherited `NSObject` members ([KT-90497](https://youtrack.jetbrains.com/issue/KT-90497)) | Rename them in Kotlin or use `@ObjCName(swiftName = "...")`                                       |
 | Declarations named like Swift and SwiftUI types, such as `Shape`, `Color`, or `Result`                                            | Ambiguous in Swift files that also import SwiftUI or Foundation | Rename them in Kotlin, or qualify the name in Swift with the module name                          |
 | Exceptions thrown from non-suspending functions                                                                                   | Terminate the app when they reach Swift                         | Annotate the function with `@Throws`                                                              |
 
@@ -338,8 +345,8 @@ such as coroutines and sealed hierarchies.
 
 | Objective-C interop                     | Swift export                                                                                                                                                                |
 |-----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `import shared`                         | `import Shared` for declarations from the umbrella module. Each exported Gradle module has its own Swift module name, so import the module that owns the declaration you use. Add `import KotlinRuntime` to files that use `KotlinBase`. Rruntime modules are imported by the generated module but are not re-exported to your Swift files |
-| `Item` for any package                  | `Item` only for declarations in `rootPackage`; otherwise `remote.Item` or `ExportedKotlinPackages.com.example.shared.remote.Item`                                           |
+| `import shared`                         | `import Shared` for declarations from the umbrella module. Each exported Gradle module has its own Swift module name, so import the module that owns the declaration you use. Add `import KotlinRuntime` to files that use `KotlinBase`. Runtime modules are imported by the generated module but are not re-exported to your Swift files |
+| `Item` for any package                  | `Item` only for declarations in `rootPackage`; otherwise `packageName.Declaration` or `ExportedKotlinPackages.packageName.Declaration`                                           |
 | `PlatformKt.platformName()`             | `platformName()` in the root package, or `packageName.platformName()` otherwise                                                                                              |
 | `UiStateSuccess`                        | `UiState.Success`, as nested types stay nested                                                                                                                              |
 | `doInit()`, `doCopy()`, `doSomething()` | The original Kotlin names: `init()`, `copy()`, `something()`                                                                                                                |
@@ -354,18 +361,17 @@ such as coroutines and sealed hierarchies.
 | `KotlinUnit()`, `KotlinNothing`                                | `()`, `Never`                                                                                           |
 | `NSString`, `NSNumber`, `NSArray`, and `NSDictionary` wrappers | Plain Swift values                                                                                      |
 | `MyEnum.entryOne`, `.name`, `.ordinal`, `values()`             | `MyEnum.ENTRY_ONE` with the exact Kotlin name, `.description`, `.rawValue`, `allCases`                  |
-| `Box<NSString>(value:)`, `Repository<User>`                    | `Box(value:)`, `Repository`, with an `as!` cast when reading erased values                              |
+| `Box<NSString>(value:)`, `Repository<User>`                    | The generated `Box(value:)` and `Repository` types are non-generic, with an `as!` cast when reading erased values                              |
 | `f(param_: 2.0)` for overloads                                 | `f(param: 2.0 as Float)` with the real parameter label                                                  |
 | `a.plus(other: b)`, `a.get(index: i)`                          | `a + b`, `a[i]`                                                                                         |
 | `receiver.extensionFunction()` for any package                 | `receiver.extensionFunction()` for root-package extensions, `pkg.extensionFunction(receiver)` otherwise |
-| `catch let error as NSError`                                   | `catch let error as MyKotlinException`, as `kotlin.Throwable` conforms to `Swift.Error`                 |
+| `catch let error as NSError`                                   | `catch let error as MyKotlinException`, because `kotlin.Throwable` conforms to `Swift.Error`                 |
 
 ### Coroutines
 
 Suspending functions no longer have completion handler variants. The generated Swift export API supports them
 directly, without SKIE helpers. If you keep KMP-NativeCoroutines in its Swift export compatibility mode, existing
-KMP-NativeCoroutines call sites can continue to work during migration; migrate them to the direct form below
-incrementally:
+KMP-NativeCoroutines call sites can continue to work during migration. Migrate them to the direct form incrementally:
 
 ```swift
 // Before, with the Objective-C completion handler
@@ -395,10 +401,10 @@ direct forms incrementally:
 try await repository.numbers().collect(collector: NumberCollector())
 
 // Before, with SKIE
-for await value in repository.numbers() { /* ... */ }
+for await value in repository.numbers() { print(value) }
 
 // After
-for try await value in repository.numbers().asAsyncSequence() { /* ... */ }
+for try await value in repository.numbers().asAsyncSequence() { print(value) }
 
 let current = viewModel.state.value
 ```
@@ -450,7 +456,7 @@ runtime, so compiling the project isn't enough. To verify the migration:
 | The build fails because the `swiftExport {}` and `export { swift {} }` blocks conflict | Remove the deprecated `swiftExport {}` block.                                                                             |
 | `Swift export needs IPHONEOS_DEPLOYMENT_TARGET to be 18.0 or newer`                    | Raise the deployment target of the Xcode target.                                                                          |
 | Two exported modules resolve to the same Swift module name                             | Rename one of them with `configure(dependency) { moduleName = "..." }`.                                                   |
-| The compilation of the generated Kotlin bridges fails in your own module               | A declaration uses an unsupported construct. Adjust the Kotlin signature or hide the declaration. Help us fix such cases by reportig them to [YouTrack](https://kotl.in/issue). |
+| The compilation of the generated Kotlin bridges fails in your own module               | A declaration uses an unsupported construct. Adjust the Kotlin signature or hide the declaration. Help us fix such cases by reporting them to [YouTrack](https://kotl.in/issue). |
 | The build fails inside the generated code of a dependency                              | Hide the dependency with `configure(dependency, SwiftExportVisibility.HIDDEN)` and expose only the wrappers your Swift code needs from your own module.  |
 | A declaration is missing from the generated Swift code or is marked as unavailable     | Check the Kotlin signature against the [limitations](native-swift-export.md#current-limitations) and adjust it.          |
 | A function of your module fails at runtime with a fatal error                          | The declaration mentions a type from a hidden dependency. Replace it with a wrapper that doesn't expose that type.        |
