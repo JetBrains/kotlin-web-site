@@ -471,10 +471,9 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: The `StringBuilder.append(obj: Any?)` extension function is deprecated. Use the `StringBuilder.append(value: Any?)
-> member function instead.
-> This change affects only calls that specify the parameter name explicitly, such as `.append(obj = value)`,
-> because calls without a named argument already resolve to the member function.
+> **Short summary**: The `StringBuilder.append(obj: Any?)` extension function is deprecated. Use the `StringBuilder.append(value: Any?)`
+> member function instead. This change affects only calls that specify the parameter name explicitly, such as
+> `.append(obj = value)`, because calls without a named argument already resolve to the member function.
 > To migrate, remove the parameter name from the call.
 >
 > **Deprecation cycle**:
