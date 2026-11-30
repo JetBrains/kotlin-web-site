@@ -370,7 +370,7 @@ such as coroutines and sealed hierarchies.
 ### Coroutines
 
 Suspending functions no longer have completion handler variants. The generated Swift export API supports them
-directly, without SKIE helpers. If you keep KMP-NativeCoroutines in its Swift export compatibility mode, existing
+directly, without third-party enhancers. If you keep KMP-NativeCoroutines in its Swift export compatibility mode, existing
 KMP-NativeCoroutines call sites can continue to work during migration. Migrate them to the direct form incrementally:
 
 ```swift
