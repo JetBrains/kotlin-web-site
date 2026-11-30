@@ -289,6 +289,12 @@
 - section: Asia
   anchorId: asia
   groups:
+- name: Kotlin Pune : KUG Pune
+  country: India
+  url: https://www.linkedin.com/company/kotlinpune/
+  position:
+    lat: 18.4989690
+    lng: 73.7738079
   - name: Kotlin User Group Jaipur
     country: India
     url: https://ultra-recorder-9bc.notion.site/Kotlin-User-Group-Jaipur-21430446d5ff80a2930cf6511e31e837
