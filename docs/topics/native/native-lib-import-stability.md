@@ -322,8 +322,8 @@ Swift library into a Kotlin project:
 </tab>
 <tab title="Swift export">
 
-Swift classes can inherit directly from the Kotlin runtime's `KotlinBase` class, so you don't need to declare an extra
-Kotlin superclass only to enable inheritance from Swift.
+Swift export lets a Swift class implement a Kotlin interface directly. The Swift class inherits from the Kotlin runtime's
+`KotlinBase` class, for example for the CryptoKit library:
 
 1. On the Kotlin side, declare an interface and a function that accepts it:
 

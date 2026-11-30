@@ -93,8 +93,8 @@ See examples in the Swift export sample:
 ### Interfaces
 
 Kotlin interfaces are exported as Swift protocols. Use an existential such as `any Repository` when you need a value
-whose concrete type can vary. To implement an exported Kotlin interface in Swift, inherit from `KotlinBase` as well as
-conforming to the protocol. Swift structs and enums cannot conform to Kotlin interfaces.
+whose concrete type can vary. To implement an exported Kotlin interface in Swift, inherit from `KotlinBase` and
+conform to the protocol. Swift structs and enums cannot conform to Kotlin interfaces.
 
 ```kotlin
 // Kotlin
@@ -395,7 +395,7 @@ For extension functions declared outside the root package, the receiver becomes 
 [Extensions](#extensions) for the root-package mapping.
 
 Swift export does not apply Kotlin default argument values on the Swift side. You must pass every argument, including
-arguments with a default value: omitting such an argument does not compile. To call a function with fewer arguments,
+arguments with a default value: code that omits such an argument does not compile. To call a function with fewer arguments,
 provide a Kotlin overload. Overloads keep their Kotlin name and labels, so you may need to disambiguate a numeric
 literal with a Swift type cast:
 
@@ -413,9 +413,25 @@ choose(value: 2 as Int32)
 choose(value: "Kotlin")
 ```
 
-Value class parameters use the exported wrapper type rather than the underlying value. For example, pass
-`ValueClassExample(t: 40)` when a Kotlin function expects that value class. Factory functions named after their return
-type have a lowercased Swift name.
+Kotlin value classes are exported as wrapper classes rather than being erased to their underlying value. For example,
+given the following Kotlin declaration, Swift code calls the factory with a `String` and receives an `Email` wrapper:
+
+```kotlin
+// Kotlin
+value class Email(val value: String) {
+    val domain: String get() = value.substringAfter('@')
+}
+
+fun email(value: String): Email = Email(value)
+```
+
+```swift
+// Swift
+let address = email(value: "kotlin@jetbrains.com")
+print(address.domain)
+```
+
+When a Kotlin function expects an `Email`, pass the `Email` wrapper from Swift, not the raw `String`.
 
 Kotlin lambda parameters are exported as `@escaping` Swift closures. You can pass a closure inline or use
 trailing-closure syntax; a function that returns a function type returns a Swift closure. Receiver lambdas receive their
@@ -499,7 +515,7 @@ namespace, like top-level functions.
 
 > Member properties named `description`, `debugDescription`, `hash`, or `hashValue` are omitted to avoid conflicts
 > with members inherited from `NSObject`. Note that Swift export emits no warning, and Swift code that accesses these
-> names still compiles but calls the inherited `NSObject` member. TO work around that, rename the Kotlin property or use
+> names still compiles but calls the inherited `NSObject` member. To work around that, rename the Kotlin property or use
 > `@ObjCName(swiftName = "...")` to export it under a different Swift name.
 >
 {style="note"}
@@ -550,16 +566,19 @@ Kotlin classes, on platform classes such as `String`, and on companion objects. 
 of them through the package namespace as static functions or getters.
 
 ```kotlin
-// Kotlin
-// In the root package or rootPackage
+// Kotlin, in the rootPackage
 fun String.shout(): String = uppercase()
+```
 
-// In another package
+```kotlin
+// Kotlin, in the com.example.extensions package
+package com.example.extensions
+
 fun String.whisper(): String = lowercase()
 ```
 
 ```swift
-// Swift
+// Swift, the "com.example" rootPackage
 let loud = "hello".shout()
 let quiet = extensions.whisper("HELLO")
 ```
@@ -572,15 +591,14 @@ See examples in the Swift export sample:
 
 ### Annotations
 
-| Kotlin annotation or visibility | Swift export |
-| -------------------------------| --------------------------------------------------------------------------------------------------------------------------------|
+| Kotlin annotation | Swift export |
+| ----------------------------| --------------------------------------------------------------------------------------------------------------------------------|
 | `@ObjCName(name, swiftName)` | Renames exported declarations; `swiftName` takes precedence. |
 | `@HiddenFromObjC` | Hides declarations from Swift export; references to them can become unavailable stubs. |
 | `@ShouldRefineInSwift` | Ignored; the declaration is exported under its normal name and is not refined in Swift. |
 | `@Deprecated` | `WARNING` adds a deprecation attribute, `ERROR` makes the declaration unavailable, and `HIDDEN` omits it. |
 | `@RequiresOptIn` | Exports public opt-in APIs with `@_spi(Marker)`; import with `@_spi(Marker) import Shared`. Non-public markers are not exported. |
 | `@Throws` | Adds Swift `throws` for [error handling](#error-handling). |
-| Visibility | Only public API is available from Swift. `protected`, `internal`, and `private` declarations are not reachable. |
 
 See examples in the Swift export sample:
 
@@ -588,12 +606,17 @@ See examples in the Swift export sample:
 |---|---|---|
 | Annotations and KDoc | [Kotlin side](https://github.com/Kotlin/swift-export-sample/blob/master/shared/src/commonMain/kotlin/com/github/jetbrains/swiftexport/Annotations.kt) | [Swift side](https://github.com/Kotlin/swift-export-sample/blob/master/appleApp/appleApp/Features/AnnotationsView.swift) |
 
+### Visibility
+
+Only public declarations are part of the exported Swift API. Kotlin `internal` and `private` declarations are not
+available to Swift. Kotlin `protected` members are also not visible from Swift, including from Swift subclasses.
+
 ## Types
 
 ### Primitive types and strings
 
-Swift export maps Kotlin primitive types to their Swift counterparts. Kotlin `Int` maps to `Int32`, not Swift `Int`.
-Convert a Swift `Int` value to `Int32` before passing it to a Kotlin function. Kotlin `Char` maps to
+Kotlin primitive types are mapped to their Swift counterparts. Kotlin `Int` maps to `Int32`, not Swift `Int`.
+Convert a Swift `Int` value to `Int32` before passing it to a Kotlin function called from Swift. Kotlin `Char` maps to
 `Unicode.UTF16.CodeUnit`, not Swift `Character`. Unsigned Kotlin types keep their unsigned Swift counterparts.
 
 | Kotlin | Swift |
@@ -630,7 +653,7 @@ See examples in the Swift export sample:
 ### Nullability
 
 Kotlin nullable types map directly to Swift optionals. Swift export does not box nullable primitives in wrapper types:
-`Int?` becomes `Int32?`, and a nullable protocol value can be written as `(any Repo)?`.
+`Int?` is represented as the Swift optional `Int32?`, and a nullable protocol value can be written as `(any Repo)?`:
 
 ```kotlin
 // Kotlin
@@ -641,6 +664,9 @@ fun accept(value: Int?): String? = value?.toString()
 // Swift
 let result: String? = accept(value: Optional<Int32>.some(42))
 ```
+
+In this example, explicit `Optional<Int32>.some(42)` syntax shows the exact value crossing the boundary; in
+ordinary Swift code, you can use `42` where the optional type is inferred.
 
 See an example in the Swift export sample:
 
@@ -664,9 +690,11 @@ boundary:
 For example, `List<Int>` becomes `[Int32]`. A `Map<Any, V>` uses `AnyHashable` keys. Kotlin `Array<T>` and primitive
 arrays map to opaque `ExportedKotlinPackages.kotlin.Array` types that you cannot construct from Swift.
 
-`MutableList`, `MutableSet`, and `MutableMap` are not supported. Types that inherit from `List`, `Set`, or `Map` are
-ignored during the export ([KT-80416](https://youtrack.jetbrains.com/issue/KT-80416)) and cannot be instantiated on the
-Swift side ([KT-80417](https://youtrack.jetbrains.com/issue/KT-80417)).
+> `MutableList`, `MutableSet`, and `MutableMap` are not supported. Types that inherit from `List`, `Set`, or `Map` are
+> ignored during the export ([KT-80416](https://youtrack.jetbrains.com/issue/KT-80416)) and cannot be instantiated on the
+> Swift side ([KT-80417](https://youtrack.jetbrains.com/issue/KT-80417)).
+>
+{style="warning"}
 
 See examples in the Swift export sample:
 
