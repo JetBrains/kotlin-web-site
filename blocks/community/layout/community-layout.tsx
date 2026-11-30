@@ -24,6 +24,10 @@ const TOP_MENU_ITEMS = [
     {
         url: '/community/user-groups/',
         title: 'Kotlin User Groups'
+    },
+    {
+        url: '/community/ambassadors/',
+        title: 'Ambassadors'
     }
 ];
 

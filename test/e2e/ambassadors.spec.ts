@@ -51,6 +51,31 @@ test.describe('Kotlin Ambassadors page', () => {
         }
     });
 
+    test('marks the ambassadors item active in the community top menu', async ({ page }) => {
+        const menu = page.getByTestId('top-menu');
+
+        await expect(menu.getByText('Ambassadors')).toBeVisible();
+
+        // The active item is rendered as plain text, not a link.
+        await expect(menu.getByRole('link', { name: 'Ambassadors' })).toHaveCount(0);
+    });
+
+    test('lists the ambassadors page in the community top menu on other community pages', async ({ page }) => {
+        await page.goto('/community/');
+
+        const menu = page.getByTestId('top-menu');
+        const link = page.getByRole('link', { name: 'Ambassadors' });
+
+        // Below 1130px (the top-menu component's breakpoint) the menu collapses into a
+        // dropdown, and its items render in a body portal only after the dropdown opens.
+        if (page.viewportSize()!.width <= 1130) {
+            await menu.getByRole('button').click();
+        }
+
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', '/community/ambassadors/');
+    });
+
     test('hero shows the program title and six benefit cards', async ({ page }) => {
         await expect(page.getByTestId('ambassadors-hero-title')).toHaveText('Kotlin Ambassadors Program');
         await expect(page.getByTestId('ambassadors-benefit-card')).toHaveCount(6);
