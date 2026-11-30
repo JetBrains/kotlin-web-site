@@ -193,6 +193,7 @@ are marked accordingly; they don't change for a tooling release (X.Y.20).
 ### Update `releases.md`
 
 * Update the `tl;dr` block, the **Upcoming releases** and **Release details** sections.
+* In the `tl;dr` block, comment out the text and link about bug fix details.
 * Ask for the public dates to update the **Upcoming releases** section.
 * The standard library security support table lives in `releases.md`. Locate it there, then ask the writer how to update it.
 
@@ -206,7 +207,7 @@ are marked accordingly; they don't change for a tooling release (X.Y.20).
 
 ### Maven pages
 
-* In `maven-compile-package.md#attributes-specific-to-jvm`, add new entries for `languageVersion` and `apiVersion`
+* In `maven-kotlin-compiler.md#attributes-specific-to-jvm`, add new entries for `languageVersion` and `apiVersion`
   (language release X.Y.0 only). Ask if the oldest version might be removed in this release.
 
 ### Other pages
