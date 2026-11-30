@@ -1,4 +1,4 @@
-[//]: # (title: Set up Swift export for your project)
+[//]: # (title: Set up Swift export in your project)
 <primary-label ref="beta"/>
 
 To set up Swift export, use the `export { swift {} }` DSL of your build file. It describes how the module is exported
@@ -239,6 +239,38 @@ Known issues with Swift package generation:
 * If SwiftUI previews crash with the generated package, try **Editor | Canvas | Use Legacy Previews Execution**
   or make the package product dynamic (see [KT-91412](https://youtrack.jetbrains.com/issue/KT-91412)).
 
+## Current limitations
+
+Known issues general to Swift export:
+
+* The Swift export DSL has no API for passing compiler arguments, including arguments for link tasks. Set the options
+  you need at the _module level_ in the `compilerOptions {}` block instead. If your project
+  requires passing compiler arguments through the Swift export DSL, describe your use case in [YouTrack](https://kotl.in/issue).
+* When using declarations that require opt-in, add an explicit `optIn` compiler option to the Gradle build file in the
+  exporting module. For example, for the `kotlinx.datetime` library:
+
+  ```kotlin
+  export {
+      swift {
+          moduleName = "Shared"
+
+          xcodeIntegration {
+              configure("org.jetbrains.kotlinx:kotlinx-datetime:%dateTimeVersion%") {
+                  moduleName = "KotlinDateTime"
+                  rootPackage = "kotlinx.datetime"
+              }
+          }
+      }
+  }
+
+  // Add a separate opt-in block at the module level
+  compilerOptions {
+      optIn.add("kotlin.time.ExperimentalTime")
+  }
+  ```
+
 ## What's next
 
-Learn more about [iOS integration methods](https://kotlinlang.org/docs/multiplatform/multiplatform-ios-integration-overview.html).
+* [See how Kotlin declarations are mapped to Swift](native-swift-export-mappings.md)
+* [Migrate from Objective-C interop to Swift export](native-swift-export-migration-guide.md)
+* [Learn more about iOS integration methods](https://kotlinlang.org/docs/multiplatform/multiplatform-ios-integration-overview.html)
