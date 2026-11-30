@@ -533,13 +533,13 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Short summary**: The `shrunkClasspathSnapshot` configuration parameter in `JvmSnapshotBasedIncrementalCompilationConfiguration`
 > is deprecated. The shrunk classpath snapshot is an internal incremental compilation cache, so the compiler now creates
 > and manages it automatically under the incremental compiler metadata `workingDirectory`.
-> To migrate, use the automatically managed snapshot file instead of passing a value to `shrunkClasspathSnapshot` by
-> using the `snapshotBasedIcConfigurationBuilder` or `snapshotBasedIcConfiguration` overload that doesn't accept `shrunkClasspathSnapshot`.
+> To migrate, use the automatically managed snapshot file instead of passing a value to the `shrunkClasspathSnapshot` property by
+> using the `snapshotBasedIcConfigurationBuilder()` or `.snapshotBasedIcConfiguration()` overload that doesn't accept `shrunkClasspathSnapshot`.
 >
 > **Deprecation cycle**:
 >
 > - 2.4.0: report a warning when using `shrunkClasspathSnapshot`
-> - 2.5.0: raise the warning to an error; code that provides or accesses the `shrunkClasspathSnapshot` no longer compiles.
+> - 2.5.0: raise the warning to an error; code that provides or accesses the `shrunkClasspathSnapshot` no longer compiles
 
 ### Remove redundant ABI validation Gradle DSL elements
 

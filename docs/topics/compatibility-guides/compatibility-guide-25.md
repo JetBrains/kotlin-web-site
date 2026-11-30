@@ -54,9 +54,6 @@ perspective (for example, from Java) is out of the scope of this document.
 > or inside a flexible type, such as the `T!` type inferred from a Java call.
 > Previously, the compiler didn't check these types, which made it possible to accidentally violate variance restrictions.
 >
-> To temporarily use the previous behavior, add the `-XXLanguage:-ReportTypeVarianceConflictsInDnnAndFlexible` compiler
-> option.
->
 > **Deprecation cycle**:
 >
 > - 2.5.0: report an error for type variance conflicts in definitely non-nullable and flexible types
@@ -348,7 +345,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > - 2.4.20: report a deprecation warning for such companion object accesses
 > - 2.5.0: report deprecation and opt-in errors
 
-### Remove language version 2.0 and 2.1
+### Drop support for `-language-version=2.0` and `-language-version=2.1`
 
 > **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86132)
 >
@@ -356,13 +353,13 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: Kotlin 2.5.0 introduces language version 2.5 and removes support for language versions 2.0 and 2.1.
+> **Short summary**: Kotlin 2.5.0 removes support for the `-language-version=2.0` and `-language-version=2.1` compiler options.
 >
 > **Deprecation cycle**:
 >
 > - 2.5.0: report an error
 
-### Deprecate language version 2.2
+### Drop support for `-language-version=2.2`
 >
 > **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86131)
 >
@@ -370,7 +367,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: Kotlin 2.5.0 introduces language version 2.5 and starts the deprecation cycle for the language version 2.2.
+> **Short summary**: Kotlin 2.5.0 starts the deprecation cycle for the `-language-version=2.2` compiler option.
 >
 > **Deprecation cycle**:
 >
@@ -402,10 +399,10 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: behavioral
 >
-> **Short summary**: The `-generate-worker-test-runner` (or `-trw`) Kotlin/Native compiler option, which ran
-> `kotlin.test` tests on a separate worker thread instead of the main thread, is deprecated.
-> Remove the option to run tests on the main thread by default, or use the `Worker` API directly if your tests
-> require execution on a separate thread.
+> **Short summary**: The `-generate-worker-test-runner` (or `-trw`) Kotlin/Native compiler option, which runs
+> `kotlin.test` tests on a separate worker thread instead of the main thread, is deprecated. To migrate, remove the
+> option and rely on the default main-thread test runner, or use the obsolete `Worker` API directly
+> if your tests require execution on a separate thread.
 >
 > **Deprecation cycle**:
 >
@@ -476,13 +473,13 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Short summary**: The `StringBuilder.append(obj: Any?)` extension function is deprecated. Use the `StringBuilder.append(value: Any?)
 > member function instead.
-> This change affects only calls that specify the parameter name explicitly, such as `append(obj = value)`,
+> This change affects only calls that specify the parameter name explicitly, such as `.append(obj = value)`,
 > because calls without a named argument already resolve to the member function.
 > To migrate, remove the parameter name from the call.
 >
 > **Deprecation cycle**:
 >
-> - 1.3.70: report a warning
+> - 1.3.70: report a warning when using the `StringBuilder.append(obj: Any?)` extension function
 > - 2.5.0: raise the warning to an error
 
 ## Tools
@@ -705,9 +702,10 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source, behavioral
 >
-> **Short summary**: Calling the `contains()` function on Build tools API compiler argument classes, such as `JvmCompilerArguments`,
-> is deprecated. In newer Build tools API versions, all compiler arguments have default values, so this function always
-> returns `true`, and checking whether an argument is present is meaningless. To migrate, remove calls to this function.
+> **Short summary**: Calling the `contains()` function on [Build tools API](build-tools-api.md) compiler argument classes,
+> such as `JvmCompilerArguments`, is deprecated. Since Kotlin 2.3.20, all compiler arguments have default values, so
+> this function always returns `true`, and checking whether an argument is present is redundant.
+> To migrate, remove calls to this function.
 >
 > **Deprecation cycle**:
 >
@@ -762,7 +760,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source, behavioral
 >
 > **Short summary**: The experimental `JvmSnapshotBasedIncrementalCompilationConfiguration.MONOTONOUS_INCREMENTAL_COMPILE_SET_EXPANSION`
-> option is deprecated. Use `BaseIncrementalCompilationConfiguration.MONOTONOUS_INCREMENTAL_COMPILE_SET_EXPANSION` instead.
+> option is deprecated and removed. Use `BaseIncrementalCompilationConfiguration.MONOTONOUS_INCREMENTAL_COMPILE_SET_EXPANSION` instead.
 >
 > **Deprecation cycle**:
 >
@@ -777,7 +775,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: The `applyArgumentStrings()` function in the [Build tools API](build-tools-api.md) is deprecated because
+> **Short summary**: The `applyArgumentStrings()` function in the Build tools API is deprecated because
 > its behavior is unsafe and unintuitive: it silently resets previously set values to their defaults.
 > Use the new `applyCommandLineArguments()` function instead. It only sets the values that you specify explicitly and
 > doesn't affect other options.
