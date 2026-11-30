@@ -573,7 +573,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Component**: Gradle
 >
-> **Incompatible change type**: binary
+> **Incompatible change type**: source
 >
 > **Short summary**: The `implementationMetadataConfigurationName` property in the `KotlinSourceSet` interface is deprecated.
 >
