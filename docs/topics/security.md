@@ -37,7 +37,7 @@ CVEs associated with this Protobuf version.
 Two of these CVEs affect Kotlin. Both require attacker-controlled classes on the classpath and can slow down metadata parsing,
 resulting in a denial of service.
 
-Other commonly reported Protobuf CVEs affect code that Kotlin does not use or have already been fixed in Kotlin's fork.
+Other commonly reported Protobuf CVEs affect code that Kotlin doesn't use or have already been fixed in Kotlin's fork.
 
 ### Which Protobuf CVEs currently affect Kotlin?
 
@@ -51,16 +51,16 @@ Neither vulnerability leads to data corruption, remote code execution, or other 
 
 **Workaround:** Avoid using untrusted classes as dependencies.
 
-### Which reported Protobuf CVEs do not currently affect Kotlin?
+### Which reported Protobuf CVEs don't currently affect Kotlin?
 
 * [CVE-2024-7254](https://nvd.nist.gov/vuln/detail/CVE-2024-7254) was fixed in Kotlin's Protobuf fork in Kotlin 2.3 (see [KT-80597](https://youtrack.jetbrains.com/issue/KT-80597)).
   Security scanners may still report this CVE for the fixed copy. Some artifacts still depend on an older version of 
   `kotlin-reflect` that is affected. See [Are there any other known problems?](#are-there-any-other-known-problems).
-* [CVE-2022-3509](https://nvd.nist.gov/vuln/detail/CVE-2022-3509) does not affect Kotlin because Kotlin does not use the affected text-format parser.
-* [CVE-2021-22569](https://nvd.nist.gov/vuln/detail/CVE-2021-22569) and [CVE-2021-22570](https://nvd.nist.gov/vuln/detail/CVE-2021-22570)
-  do not affect Kotlin. The `kotlin-compiler` and `kotlin-compiler-embeddable` artifacts bundle the full `protobuf-java`
-  library for tests only. Compiler code cannot reach it.
-* [CVE-2015-5237](https://nvd.nist.gov/vuln/detail/CVE-2015-5237) affects only C++ code and therefore does not affect Kotlin.
+* [CVE-2022-3509](https://nvd.nist.gov/vuln/detail/CVE-2022-3509) doesn't affect Kotlin because Kotlin doesn't use the affected text-format parser.
+* [CVE-2021-22569](https://nvd.nist.gov/vuln/detail/CVE-2021-22569) doesn't affect Kotlin.
+  The `kotlin-compiler` and `kotlin-compiler-embeddable` artifacts bundle the full `protobuf-java`
+  library for tests only. Compiler code can't reach it.
+* [CVE-2015-5237](https://nvd.nist.gov/vuln/detail/CVE-2015-5237) and [CVE-2021-22570](https://nvd.nist.gov/vuln/detail/CVE-2021-22570) affect only C++ code and therefore don't affect Kotlin.
 
 ### Why can't Kotlin update Protobuf to a newer version?
 
@@ -85,7 +85,7 @@ The following artifacts bundle Kotlin's modified fork of `protobuf-javalite` 2.6
 * `kotlin-klib-commonizer-embeddable`
 
 The `kotlin-compiler` and `kotlin-compiler-embeddable` artifacts also bundle the full `protobuf-java` library for tests.
-Compiler code cannot reach this library. Production code uses only `protobuf-javalite`.
+Compiler code can't reach this library. Production code uses only `protobuf-javalite`.
 
 ### Are there any other known problems?
 
