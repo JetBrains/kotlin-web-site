@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { LtsPage } from '../page/lts-page';
 import { testSelector } from '../utils';
-import { CONTACT_TEAM_URL, LTS_URL, NEWSLETTER_URL, PUBLIC_SUPPORT_URL } from '../../blocks/lts/constants';
+import { CONTACT_TEAM_URL, LTS_URL, PUBLIC_SUPPORT_URL } from '../../blocks/lts/constants';
 
 const FORMS_SERVICE_URL = 'https://forms-service.jetbrains.com/feedback';
 const EMAIL_VALIDATION_PATH = '/services/rest/validation/v1/checkEmail';
@@ -42,7 +42,7 @@ for (const viewport of [
             test.skip(viewport.width === 390, 'Mobile shows the burger menu and the compact logo instead');
 
             const navbar = lts.page.locator(testSelector('header'));
-            for (const pageUrl of [LTS_URL, CONTACT_TEAM_URL, NEWSLETTER_URL]) {
+            for (const pageUrl of [LTS_URL, CONTACT_TEAM_URL]) {
                 await lts.page.goto(pageUrl);
                 await navbar.getByText('Solutions').click();
                 await expect(navbar.getByText('Kotlin LTS')).toBeVisible();
@@ -128,7 +128,7 @@ for (const viewport of [
             expect(contrast).toBeGreaterThanOrEqual(4.5);
         });
 
-        test('routes every Contact team action to the same inquiry and keeps newsletter signup separate', async ({
+        test('routes every Contact team action to the same inquiry', async ({
             page,
         }) => {
             const contacts = page.getByRole('link', { name: 'Contact team', exact: true });
@@ -139,10 +139,6 @@ for (const viewport of [
             await expect(included).toHaveAttribute('href', '#coverage');
             await included.click();
             await expect(lts.coverage.getByRole('heading', { level: 2 })).toBeInViewport();
-            await expect(lts.newsletter.getByRole('link', { name: 'Track Kotlin security fixes' })).toHaveAttribute(
-                'href',
-                NEWSLETTER_URL
-            );
             await lts.cta.getByRole('link', { name: 'Contact team', exact: true }).click();
             await expect(page).toHaveURL(new RegExp(`${CONTACT_TEAM_URL}$`));
             await expect(page.getByRole('heading', { level: 1 })).toHaveText('Discuss a paid subscription');
@@ -406,64 +402,14 @@ for (const viewport of [
             expect(unexpectedRequests).toEqual([]);
         });
 
-        test('registers newsletter consent and submits the Kotlin Security Newsletter signup', async ({ page }) => {
-            const requests: string[] = [];
-            const emailAddress = 'lts-preview-test@example.com';
-            let marketoAttempts = 0;
-            const headers = {
-                'access-control-allow-origin': '*',
-                'access-control-allow-methods': 'POST, OPTIONS',
-                'access-control-allow-headers': 'content-type',
-            };
-            await page.route(/https:\/\/(account\.jetbrains\.com\/services\/acceptAgreement|forms-service\.jetbrains\.com\/marketo)$/, async (route) => {
-                const request = route.request();
-                if (request.method() === 'OPTIONS') {
-                    await route.fulfill({ status: 204, headers });
-                    return;
-                }
+        test('opens the Kotlin Security Newsletter signup from the LTS banner', async ({ page }) => {
+            const link = lts.newsletter.getByRole('link', { name: 'Track Kotlin security fixes' });
 
-                const url = new URL(request.url());
-                requests.push(url.pathname);
-                expect(request.method()).toBe('POST');
-                if (url.pathname === '/services/acceptAgreement') {
-                    const consent = new URLSearchParams(request.postData() ?? '');
-                    expect(consent.get('type')).toBe('mkt.general.jb-intention');
-                    expect(consent.get('email')).toBe(emailAddress);
-                    expect(url.search).toBe('');
-                    await route.fulfill({ status: 200, headers, json: {} });
-                } else {
-                    expect(url.pathname).toBe('/marketo');
-                    expect(request.postDataJSON()).toMatchObject({
-                        formid: '10127',
-                        Email: emailAddress,
-                        kotlinSecurityNewsletter: true,
-                    });
-                    marketoAttempts += 1;
-                    await route.fulfill({ status: marketoAttempts === 1 ? 503 : 200, headers, json: {} });
-                }
-            });
-
-            await lts.newsletter.getByRole('link', { name: 'Track Kotlin security fixes' }).click();
-            await expect(page).toHaveURL(new RegExp(`${NEWSLETTER_URL}$`));
-            const form = page.getByRole('form', { name: 'Security newsletter signup' });
-            const email = form.getByRole('textbox', { name: 'Email' });
-            const submit = form.getByRole('button', { name: 'Submit' });
-            await submit.click();
-            await expect(email).toBeFocused();
-            await email.fill('invalid-email');
-            await submit.click();
-            expect(requests).toEqual([]);
-
-            await email.fill(emailAddress);
-            await submit.click();
-            await expect(form.getByRole('alert')).toContainText('Please try again');
-            await expect(email).toHaveValue(emailAddress);
-            expect(requests).toEqual(['/services/acceptAgreement', '/marketo']);
-            await submit.click();
-            await expect(form.getByRole('status')).toContainText('Thanks for signing up');
-            await expect(submit).toBeDisabled();
-            expect(requests).toEqual(['/services/acceptAgreement', '/marketo', '/services/acceptAgreement', '/marketo']);
-            expect(await lts.expectNoOverflow()).toBe(true);
+            await expect(link).toHaveAttribute('href', '/security-newsletter/');
+            await link.click();
+            await expect(page).toHaveURL('/security-newsletter/');
+            await expect(page.getByRole('heading', { level: 1, name: 'Kotlin Security Newsletter' })).toBeVisible();
+            await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
         });
 
         test('section navigation reveals the process and closes the mobile menu', async ({ page }) => {
@@ -597,16 +543,14 @@ test('keeps the landing page cards and FAQ answers available without JavaScript'
     await context.close();
 });
 
-test('keeps both LTS forms disabled without JavaScript', async ({
+test('keeps the LTS contact form disabled without JavaScript', async ({
     browser,
     baseURL,
 }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     const page = await context.newPage();
-    for (const path of [CONTACT_TEAM_URL, NEWSLETTER_URL]) {
-        await page.goto(path);
-        await expect(page.getByRole('main').getByRole('textbox').first()).toBeDisabled();
-        await expect(page.getByRole('main').getByRole('button', { name: /Send|Submit/ })).toBeDisabled();
-    }
+    await page.goto(CONTACT_TEAM_URL);
+    await expect(page.getByRole('main').getByRole('textbox').first()).toBeDisabled();
+    await expect(page.getByRole('main').getByRole('button', { name: /Send|Submit/ })).toBeDisabled();
     await context.close();
 });

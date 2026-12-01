@@ -866,3 +866,6 @@
     - /docs/set-operations.html
     - docs/collection-plus-minus.html
   to: /docs/collection-combine.html
+
+- from: /lts/newsletter/
+  to: /security-newsletter/
