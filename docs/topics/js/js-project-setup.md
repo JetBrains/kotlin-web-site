@@ -791,7 +791,7 @@ kotlin {
 }
 ```
 
-Alternatively, you can use the `kotlin.js.nodeJsToolchainMode=download` property in your `gradle.properties` file to
+Alternatively, if you use the `kotlin.js.nodeJsToolchainMode=download` property in your `gradle.properties` file, Gradle will automatically
 register the default Node.js toolchain service.
 
 To download Node.js from a custom mirror, configure the `downloadBaseUrl` property:
