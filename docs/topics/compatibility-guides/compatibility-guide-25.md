@@ -736,7 +736,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: behavioral
 >
 > **Short summary**: The Build tools API no longer allows passing some Kotlin compiler arguments through the `applyArgumentStrings()`
-> function. The same restriction applies to `applyCommandLineArguments()`, which replaces `applyArgumentStrings()`.
+> function. The same restriction applies to the `applyCommandLineArguments()` function, which replaces `applyArgumentStrings()`.
 > These arguments either conflict with the configuration that the Build tools API manages itself or represent
 > functionality that the Build tools API doesn't support:
 >
