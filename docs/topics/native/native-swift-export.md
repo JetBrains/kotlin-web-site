@@ -9,14 +9,14 @@ Swift export streamlines multiplatform development for Apple targets. For exampl
 top-level functions, sealed hierarchies, or `kotlinx.coroutines` flows, Swift export generates an idiomatic Swift API
 with clean, project-specific imports, removing the confusing Objective-C underscores and mangled names.
 
-Here are the main Swift export features:
+Here are the main features of Swift export:
 
 * **Multi-module support**. Each Gradle project is exported as a separate Swift module, simplifying function calls.
 * **Sealed hierarchies**. Swift export generates a `sealedType()` function for each sealed type, enabling exhaustive
   `switch` statements in Swift.
 * **Package support**. Kotlin packages are explicitly preserved during export, avoiding naming conflicts in the
   generated Swift code.
-* **SwiftPM support**. Swift Export allows generating Swift packages to be consumed by iOS projects.
+* **SwiftPM support**. Swift export can generate Swift packages to be consumed by iOS projects.
 * **Type aliases**. Kotlin type aliases are exported and preserved in Swift, improving readability.
 * **Enhanced nullability for primitives**. Unlike Objective-C interop, which required boxing types like `Int?` into
   wrapper classes like `KotlinInt` to preserve nullability, Swift export converts nullability information directly.
@@ -34,17 +34,17 @@ Here are the main Swift export features:
 
 Swift export compiles your Kotlin code and generates a Swift API for the exported module. It resolves the export graph,
 generates Swift declarations for the module and its dependencies, and produces a Swift package or a static library that
-Xcode consumes. Each exported Gradle module becomes its own Swift module. Unlike Objective-C interop, Swift export does
+Xcode consumes. Each exported Gradle module becomes a Swift module. Unlike Objective-C interop, Swift export does
 not expose Kotlin through an Objective-C framework. The generated API maps Kotlin declarations directly to Swift instead
 of routing them through an Objective-C header.
 
 Choose Swift export when:
 
-* You want separate Swift modules for each exported Gradle module.
+* You want a separate Swift module for each exported Gradle module.
 * You want a native Swift API rather than an Objective-C framework.
 * You need direct support for modern Swift concurrency, `AsyncSequence`, and cross-language inheritance.
-* You can meet the minimum requirements, including Kotlin 2.5.0 or later, Xcode 16 or later, and the required Apple
-  deployment targets (18.0 for iOS and tvOS, 15.0 for macOS, and 11.0 for watchOS).
+* You can meet the minimum requirements, including Kotlin 2.5.0 or later, Xcode 16 or later, and Apple deployment
+  targets (iOS and tvOS 18.0 or later, macOS 15.0 or later, and watchOS 11.0 or later).
 
 Keep Objective-C interop when:
 
@@ -72,8 +72,8 @@ target, as that would embed two Kotlin runtimes. If your project has several App
 </panels>
 
 For more details on how Kotlin concepts are mapped to Swift, see [Mappings between Kotlin and Swift](native-swift-export-mappings.md).
-You might also find the [`swift-export-sample`](https://github.com/Kotlin/swift-export-sample) project useful. It's a
-runnable Kotlin Multiplatform sample with Swift code already set up, showcasing each mapping.
+Check out the [`swift-export-sample`](https://github.com/Kotlin/swift-export-sample) project as a runnable sample of
+Swift export configuration and Kotlin-to-Swift mappings.
 
 ## Leave feedback
 
