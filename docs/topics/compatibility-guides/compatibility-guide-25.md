@@ -345,7 +345,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > - 2.4.20: report a deprecation warning for such companion object accesses
 > - 2.5.0: report deprecation and opt-in errors
 
-### Drop support for `-language-version=2.0` and `-language-version=2.1`
+### Drop support for `-language-version=2.0`
 
 > **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86132)
 >
@@ -353,15 +353,31 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: Kotlin 2.5.0 removes support for the `-language-version=2.0` and `-language-version=2.1` compiler options.
+> **Short summary**: Kotlin 2.5.0 removes support for the `-language-version=2.0` compiler option.
 >
 > **Deprecation cycle**:
 >
-> - 2.5.0: report an error
+> - 2.3.0: report a warning when using `-language-version` with version 2.0
+> - 2.5.0: raise the warning to an error
+
+### Drop support for `-language-version=2.1`
+
+> **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86132)
+>
+> **Component**: Core language
+>
+> **Incompatible change type**: source
+>
+> **Short summary**: Kotlin 2.5.0 removes support for the `-language-version=2.1` compiler option.
+>
+> **Deprecation cycle**:
+>
+> - 2.4.0: report a warning when using `-language-version` with version 2.1
+> - 2.5.0: raise the warning to an error
 
 ### Drop support for `-language-version=2.2`
 >
-> **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86131)
+> **Issue**: [KT-86131](https://youtrack.jetbrains.com/issue/KT-86131)
 >
 > **Component**: Core language
 >
@@ -371,7 +387,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Deprecation cycle**:
 >
-> - 2.5.0: report a warning
+> - 2.5.0: report a warning when using `-language-version` with version 2.2
 
 ### Enforce read-only collection types for Java declarations annotated with `@Unmodifiable` and `@UnmodifiableView`
 
