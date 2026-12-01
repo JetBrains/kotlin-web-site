@@ -313,7 +313,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > - 2.3.0: introduce a diagnostic that detects when the `kotlin-dsl` plugin is used with an incompatible language or API version of the compiler
 
-### Deprecate `kotlin-android` plugin for AGP versions 9.0.0 and later
+### Deprecate `kotlin-android` plugin
 
 > **Issue**: [KT-81199](https://youtrack.jetbrains.com/issue/KT-81199), [KT-88622](https://youtrack.jetbrains.com/issue/KT-88622)
 >
@@ -331,7 +331,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Deprecation cycle**:
 >
 > - 2.3.0: report a warning when the `kotlin-android` plugin is used with AGP versions 9.0.0 or later, and both the `android.builtInKotlin` and `android.newDsl=false` Gradle properties are set to `false`
-> - 2.5.0: report the deprecation warnings for all AGP versions
+> - 2.5.0: report warnings for all AGP versions
 
 ### Deprecate `testApi` configuration
 
@@ -794,7 +794,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source, binary, behavioral
 >
 > **Short summary**: The `CleanableStore` interface, the `CleanDataTask` class, and the `DownloadableFile` class are
-> deprecated since they are no longer used.
+> deprecated because they are no longer used.
 >
 > As a result, the following Gradle tasks are also removed: `yarnKotlinClean`, `binaryenKotlinClean`, `d8KotlinClean`,
 > `wasmtimeKotlinClean`, and `nodeKotlinClean`.

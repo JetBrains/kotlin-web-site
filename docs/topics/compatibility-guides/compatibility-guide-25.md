@@ -50,15 +50,15 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: The compiler now reports a variance conflict error when a type parameter is used in a position that
-> conflicts with its declared variance inside a [definitely non-nullable type](generics.md#definitely-non-nullable-types), such as `T & Any`,
-> or inside a flexible type, such as the `T!` type inferred from a Java call.
+> conflicts with its declared variance inside a [definitely non-nullable type](generics.md#definitely-non-nullable-types), such as `T & Any`.
+> The compiler also reports this error for variance conflicts inside flexible types, such as the `T!` type inferred from a Java call.
 > Previously, the compiler didn't check these types, which made it possible to accidentally violate variance restrictions.
 >
 > **Deprecation cycle**:
 >
 > - 2.5.0: report an error for type variance conflicts in definitely non-nullable and flexible types
 
-### Report conflicting inherited implementations of functions named `toString`, `equals`, or `hashCode`
+### Report conflicting inherited implementations of functions named `toString()`, `equals()`, or `hashCode()`
 
 > **Issue**: [KTLC-415](https://youtrack.jetbrains.com/issue/KTLC-415)
 >
@@ -68,7 +68,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Short summary**: When a class inherits the same function from a common superinterface through several delegated
 > interfaces, the compiler reports an error because the class has more than one implementation of that function.
-> Previously, the compiler didn't report this error for functions named `toString`, `equals`, or `hashCode` that also
+> Previously, the compiler didn't report this error for functions named `toString()`, `equals()`, or `hashCode()` that also
 > have an extension receiver or context parameters, because it treated them as the corresponding functions of `Any`.
 > To migrate, override the function explicitly in the class.
 >
@@ -88,15 +88,15 @@ perspective (for example, from Java) is out of the scope of this document.
 > to a non-nullable type when the other operand had a type parameter type with nullable upper bounds or a flexible type
 > from Java. These smart casts were unsound and could lead to a `NullPointerException` at runtime.
 >
-> Kotlin now considers that such operands can be `null`: type parameters are treated as non-nullable only if they have
-> a non-nullable upper bound, and flexible types are treated as nullable. As a result, code that relied on these smart casts
-> no longer compiles. To migrate, add an explicit null check, or annotate the relevant Java declarations with `@NotNull`.
+> Type parameters are now treated as non-nullable only if they have a non-nullable upper bound, and flexible types are
+> treated as nullable. As a result, code that relied on these smart casts no longer compiles. To migrate, add an explicit
+> null check, or annotate the relevant Java declarations with `@NotNull`.
 >
 > **Deprecation cycle**:
 >
 > - 2.5.0: disable the unsound smart casts
 
-### Report repeated annotations on expressions after expect and actual annotation resolution
+### Report repeated annotations on expressions after `expect` and `actual` annotation resolution
 
 > **Issue**: [KTLC-409](https://youtrack.jetbrains.com/issue/KTLC-409)
 >
@@ -106,12 +106,12 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Short summary**: In multiplatform projects, the compiler now reports a `REPEATED_ANNOTATION` error when two annotations
 > on the same expression resolve to the same non-repeatable annotation class on a platform. For example, this happens
-> when an `expect annotation class` is actualized by a typealias to another annotation class that's already applied to
+> when an `expect annotation class` is actualized by a `typealias` declaration to another annotation class that's already applied to
 > the same expression.
 >
 > **Deprecation cycle**:
 >
-> - 2.5.0: report an error for annotations on expressions that become repeated after expect and actual annotation resolution
+> - 2.5.0: report an error for annotations on expressions that become repeated after `expect` and `actual` annotation resolution
 
 ### Change the type of class literals for unbounded reified type parameters
 
@@ -123,13 +123,13 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Short summary**: For a reified type parameter `T` without a non-nullable upper bound, the type of the `T::class`
 > expression changes from `KClass<T>` to `KClass<T & Any>`. The previous type violated the upper bound of the `KClass`
-> type parameter. Accordingly, the signature of the [`.java`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/java.html) 
-> extension property changes to `KClass<T & Any>.java: Class<T>`.
+> type parameter. The signature of the [`.java`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/java.html)
+> extension property also changes to `KClass<T & Any>.java: Class<T>`.
 >
-> The behavior of `T::class` doesn't change, but in rare cases the new types can lead to type mismatches or select a
-> different overload. For example, when you assign `T::class.java` to a variable without an explicit type, the variable
-> type becomes `Class<T & Any>` instead of `Class<T>`. To migrate, specify the expected type explicitly, such as
-> `val c: Class<T> = T::class.java`, or specify the type arguments of the called function explicitly.
+> The behavior of `T::class` doesn't change, but in rare cases, the new types can lead to type mismatches or cause the
+> compiler to select a different overload. For example, when you assign `T::class.java` to a variable without an explicit
+> type, the variable type becomes `Class<T & Any>` instead of `Class<T>`. To migrate, specify the expected type explicitly,
+> such as `val c: Class<T> = T::class.java`, or specify the type arguments of the called function explicitly.
 >
 > **Deprecation cycle**:
 >
@@ -144,7 +144,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source, binary
 >
 > **Short summary**: Kotlin fixes type inference for expressions with the [not-null assertion operator `!!`](null-safety.md#not-null-assertion-operator)
-> whose type is an intersection type with an upper bound. Previously, the compiler lost the upper bound, so for
+> whose type is an intersection type with an upper bound. Previously, the compiler didn't preserve the upper bound, so for
 > `fun <T : Number> select(vararg t: T): T?`, the type of `select(1.0, 1L)!!` was approximated to `Any` instead of `Number`.
 >
 > As a result, declarations without an explicit type can get a more precise type. This can lead to type mismatches in
@@ -181,10 +181,10 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: behavioral
 >
-> **Short summary**: When the compiler evaluates a constant expression to NaN, for example, in an initializer of a
+> **Short summary**: When the compiler evaluates a constant expression to `NaN`, for example, in an initializer of a
 > `const val` property or in an annotation argument, it now always produces the standard `Float.NaN` or `Double.NaN`
-> bit pattern. Previously, the bit pattern of such NaN values depended on the platform where the code was compiled.
-> This change only affects code that relies on the exact bit pattern of NaN values, for example, through the `toRawBits()`
+> bit pattern. Previously, the bit pattern of such `NaN` values depended on the platform where the code was compiled.
+> This change only affects code that relies on the exact bit pattern of `NaN` values, for example, through the `.toRawBits()`
 > function.
 >
 > To use the previous behavior, add the `-Xdo-not-normalize-nan-values-in-const-context` compiler option.
@@ -224,7 +224,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Short summary**: The compiler now reports `UPPER_BOUND_VIOLATED` errors for types in `as` and `is` type operators and
 > in type parameter bounds, including `where` clauses. Previously, the compiler didn't report these violations, which
-> could lead to ill-formed types and runtime exceptions such as `ClassCastException`. For example, for
+> could lead to invalid types and runtime exceptions such as `ClassCastException`. For example, for
 > `interface Consumer<T : Consumer<T>>`, the `Impl() as Consumer<Any>` cast now results in an error because `Any` isn't
 > a subtype of `Consumer<Any>`.
 >
@@ -337,7 +337,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > opt-in errors if the companion object is deprecated or requires opt-in.
 > 
 > Previously, the compiler didn't report these errors when such access happened in a property delegate, such as `val x by C`,
-> in the left-hand side of an augmented assignment, such as `C += ""`, or in the left-hand side of some callable references.
+> in the left-hand side of an augmented assignment, such as `C += ""`, or in the left-hand side of some callable references,
 > such as `C::foo`.
 >
 > **Deprecation cycle**:
@@ -349,7 +349,7 @@ perspective (for example, from Java) is out of the scope of this document.
 
 > **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86132)
 >
-> **Component**: Core language
+> **Component**: Compiler
 >
 > **Incompatible change type**: source
 >
@@ -364,7 +364,7 @@ perspective (for example, from Java) is out of the scope of this document.
 
 > **Issue**: [KT-86132](https://youtrack.jetbrains.com/issue/KT-86132)
 >
-> **Component**: Core language
+> **Component**: Compiler
 >
 > **Incompatible change type**: source
 >
@@ -379,7 +379,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Issue**: [KT-86131](https://youtrack.jetbrains.com/issue/KT-86131)
 >
-> **Component**: Core language
+> **Component**: Compiler
 >
 > **Incompatible change type**: source
 >
@@ -499,7 +499,7 @@ perspective (for example, from Java) is out of the scope of this document.
 
 ## Tools
 
-### Raising the minimum required runtime JDK version to JDK 17 or later
+### Raise the minimum required runtime JDK version to JDK 17 or later
 
 > **Issue**: [KT-88173](https://youtrack.jetbrains.com/issue/KT-88173)
 >
@@ -514,14 +514,14 @@ perspective (for example, from Java) is out of the scope of this document.
 > * Gradle: Set the `org.gradle.java.home` property (via `-Dorg.gradle.java.home` or `gradle.properties`), set `JAVA_HOME`,
 >   or add JDK 17 to your `PATH`. Note that `jvmToolchain()` only configures `-jdk-home` and the default `-jvm-target`,
 >   not the JDK used to run the Gradle daemon.
-> * Maven: Set `JAVA_HOME` or add JDK 17 to your `PATH`. Note that `jdkToolchain` and `maven-toolchains-plugin` do not
+> * Maven: Set `JAVA_HOME` or add JDK 17 to your `PATH`. Note that `jdkToolchain` and `maven-toolchains-plugin` don't
 >   change the runtime JDK used by the Maven process.
 > * Command line (`kotlinc`): Set `JAVA_HOME` or add JDK 17 to your `PATH`.
 >
-> Upgrading the runtime JDK does not affect the generated bytecode version (`jvmTarget` / `-jvm-target`) or compilation
+> Upgrading the runtime JDK doesn't affect the generated bytecode version (`jvmTarget` / `-jvm-target`) or compilation
 > classpath (`-jdk-home`).
 >
-> Running the compiler on a JDK earlier than 17 now results in a compilation error.Temporarily, you can suppress the
+> Running the compiler on a JDK earlier than 17 now results in a compilation error. Temporarily, you can suppress the
 > error by passing the `-Xallow-pre-17-runtime-jdk` compiler option in `compilerOptions.freeCompilerArgs`
 > for Gradle, `<args>` for Maven, or directly to `kotlinc`.
 >
@@ -557,7 +557,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: As part of the Kotlin/Wasm stabilization, the Kotlin Gradle plugin declarations related to the `wasmJs`
-> target are no longer marked with the `@ExperimentalWasmDsl` annotation. You don't need to opt in to use them.
+> target are no longer marked with the `@ExperimentalWasmDsl` annotation. You no longer need to opt in to use them.
 >
 > **Deprecation cycle**:
 >
@@ -571,7 +571,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: behavioral
 >
-> **Short summary**: The Kotlin Gradle plugin now reports an error and fails the build when it is loaded multiple times
+> **Short summary**: The Kotlin Gradle plugin now reports an error and fails the build when it's loaded multiple times
 > across subprojects or classloaders in a build.
 >
 > To avoid the error, ensure the plugin is loaded once in a common parent classloader, for example, by declaring the
@@ -595,7 +595,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Deprecation cycle**:
 >
-> - 1.8.20: report a warning
+> - 1.8.20: report a warning when using the `implementationMetadataConfigurationName` property
 > - 2.2.0: raise the warning to an error
 > - 2.3.0: hide the property
 > - 2.5.0: remove the property
@@ -612,7 +612,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Deprecation cycle**:
 >
-> - 2.0.0: report a warning
+> - 2.0.0: report a warning when using the `wasm()` target
 > - 2.2.0: raise the warning to an error
 > - 2.5.0: remove the `wasm()` target functions
 
@@ -630,7 +630,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Deprecation cycle**:
 >
-> - 2.0.0: report a warning
+> - 2.0.0: report a warning when using the `NodeJsRootExtension` properties
 > - 2.2.0: raise the warning to an error
 > - 2.5.0: remove the deprecated properties
 
@@ -642,7 +642,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: Several Binaryen-related declarations in the Kotlin Gradle plugin are deprecated, namely:
+> **Short summary**: The following Binaryen-related declarations in the Kotlin Gradle plugin are deprecated:
 >
 > * `inputFileProperty`
 > * `outputFileName`
@@ -653,7 +653,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Deprecation cycle**:
 >
-> - 2.0.0: report a warning
+> - 2.0.0: report a warning when using Binaryen declarations
 > - 2.2.0: raise the warning to an error
 > - 2.5.0: remove the deprecated declarations
 
@@ -666,7 +666,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: The public `KotlinJsIrTarget(project: Project, platformType: KotlinPlatformType, isMpp: Boolean)`
-> constructor is deprecated. You don't need to create instances of `KotlinJsIrTarget` manually because the Kotlin Gradle
+> constructor is deprecated. You don't need to create instances of `KotlinJsIrTarget` because the Kotlin Gradle
 > plugin creates them internally.
 >
 > **Deprecation cycle**:
@@ -683,8 +683,8 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: The `resolveRootProject()` function overload with the unused `services: ServiceRegistry` parameter
-> in the `NpmApiExecution` interface is deprecated. To migrate, use the alternative suggested by the deprecation's
-> `ReplaceWith` argument: the `resolveRootProject(logger, nodeJs, packageManagerEnvironment, cliArgs)` overload.
+> in the `NpmApiExecution` interface is deprecated. To migrate, use the `resolveRootProject(logger, nodeJs, packageManagerEnvironment, cliArgs)`
+> overload suggested by the deprecation's `ReplaceWith` argument.
 >
 > **Deprecation cycle**:
 >
@@ -700,9 +700,9 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: behavioral
 >
 > **Short summary**: The Kotlin Gradle plugin continues migrating to the [Build tools API](build-tools-api.md) and drops
-> older ways of invoking the Kotlin compiler. Now Kotlin/JVM compilations always run through the Build tools API.
-> This change shouldn't affect your builds. However, the `kotlin.compiler.runViaBuildToolsApi` Gradle property no longer
-> has any effect, so you can remove it from your `gradle.properties` file.
+> older ways of invoking the Kotlin compiler. The Kotlin Gradle plugin now runs all Kotlin/JVM compilations through the
+> Build tools API. The `kotlin.compiler.runViaBuildToolsApi` Gradle property no longer has any effect, so you can
+> remove it from your `gradle.properties` file. This change shouldn't otherwise affect your builds.
 >
 > **Deprecation cycle**:
 >

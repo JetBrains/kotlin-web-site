@@ -452,7 +452,7 @@ perspective (for example, from Java) is out of the scope of this document.
 >
 > **Incompatible change type**: source
 >
-> **Short summary**: The `sourceSets` property in the `KotlinAndroidExtension` interface and the `KotlinAndroidProjectExtension` is deprecated.
+> **Short summary**: The `sourceSets` property is deprecated in the `KotlinAndroidExtension` interface and the `KotlinAndroidProjectExtension` class.
 > To migrate, configure source sets through the Android Gradle plugin's `android { sourceSets { ... } }` block instead.
 > The `sourceSets {}` function in `KotlinAndroidProjectExtension` is also deprecated with the `ERROR` level.
 > To migrate, use [built-in Kotlin in the Android Gradle plugin](https://developer.android.com/build/migrate-to-built-in-kotlin).
@@ -584,8 +584,16 @@ perspective (for example, from Java) is out of the scope of this document.
 > - 2.1.0: report a warning for `stabilityConfigurationFile`
 > - 2.4.0: raise the warnings to errors
 > - 2.5.0: remove the `ComposeFeatureFlag.StrongSkipping` and `ComposeFeatureFlag.IntrinsicRemember` options
+
+### Deprecate the `ComposeFeatureFlag.OptimizeNonSkippingGroups` and `ComposeFeatureFlag.PausableComposition` options
+
+> **Issue**: [KT-85343](https://youtrack.jetbrains.com/issue/KT-85343), [KT-85345](https://youtrack.jetbrains.com/issue/KT-85345)
 >
-> The `ComposeFeatureFlag.OptimizeNonSkippingGroups` and `ComposeFeatureFlag.PausableComposition` options of the Compose
+> **Component**: Gradle
+>
+> **Incompatible change type**: source, binary
+>
+> **Short summary**: The `ComposeFeatureFlag.OptimizeNonSkippingGroups` and `ComposeFeatureFlag.PausableComposition` options of the Compose
 > compiler Gradle plugin are deprecated because these features are enabled by default. Remove them from your configuration.
 >
 > **Deprecation cycle**:
