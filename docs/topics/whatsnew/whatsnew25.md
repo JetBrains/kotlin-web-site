@@ -1641,8 +1641,8 @@ We made the following documentation changes in the Kotlin ecosystem:
 * [Enum classes](enum-classes.md) – Learn when and how to use Kotlin enum classes.
 * [Asynchronous control flow and suspending functions](async-programming.md) – Explore different approaches to
   asynchronous control flow and learn how suspending functions let you express it in a sequential style.
-<!--* [Coroutines and flows – tutorial](coroutines-and-flows-tutorial.md) – Create an article-loading application while
-  learning the fundamentals of Kotlin coroutines and flows.-->
+* [Coroutines and flows – tutorial](coroutines-and-flows-tutorial.md) – Create an article-loading application while
+  learning the fundamentals of Kotlin coroutines and flows.
 * [How KSP models Kotlin code](ksp-kotlin-model.md) – Explore how KSP represents source code as a hierarchy of symbols
   that your processors can navigate.
 * Serialization formats – Learn how to create
