@@ -10,7 +10,7 @@
         "@babel/core": "7.29.13",
         "@babel/register": "7.29.13",
         "@jetbrains/babel-preset-jetbrains": "2.4.0",
-        "@jetbrains/kotlin-web-site-ui": "4.14.9",
+        "@jetbrains/kotlin-web-site-ui": "4.14.11",
         "@react-hook/resize-observer": "1.2.6",
         "@rescui/button": "0.27.3",
         "@rescui/card": "0.16.4",
