@@ -12,11 +12,10 @@ type FormLayoutProps = {
     title: string;
     eyebrow?: string;
     intro?: string;
-    artwork?: ReactNode;
     children: ReactNode;
 };
 
-export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, artwork, children }) => {
+export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, children }) => {
     const textCn = useTextStyles();
 
     return (
@@ -34,8 +33,8 @@ export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, artwork
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
             <main className="ktl-layout-to-2">
-                <section className={cn(shared.section, artwork ? styles.newsletterSection : shared.light)} aria-labelledby="lts-form-title">
-                    <div className={cn('ktl-layout', 'ktl-layout--center', artwork && styles.newsletterLayout)}>
+                <section className={cn(shared.section, shared.light)} aria-labelledby="lts-form-title">
+                    <div className={cn('ktl-layout', 'ktl-layout--center')}>
                         <div>
                             {eyebrow && <p className={cn(textCn('rs-text-2'), shared.eyebrow)}>{eyebrow}</p>}
                             <h1 id="lts-form-title" className={cn(textCn('rs-h1'), shared.title)}>
@@ -47,7 +46,6 @@ export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, artwork
                                 {children}
                             </div>
                         </div>
-                        {artwork && <div className={styles.newsletterArtwork} aria-hidden="true">{artwork}</div>}
                     </div>
                 </section>
             </main>
