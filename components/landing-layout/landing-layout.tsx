@@ -58,6 +58,7 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
     const router = useRouter();
     const siteUrl = getSiteUrl();
     const pathname = addTrailingSlash(router.pathname);
+    const topMenuTheme: Theme = forceDarkTopMenu ? 'dark' : theme;
 
     let items = navigationProps.topMenuItems || [];
 
@@ -131,10 +132,10 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
                 {!hideTopMenu && (
                     <StickyHeader>
                         <div className={styles.sticky} data-testid="top-menu">
-                            <ThemeProvider theme={forceDarkTopMenu ? 'dark' : theme}>
+                            <ThemeProvider theme={topMenuTheme}>
                                 <TopMenu
                                     key={router.asPath}
-                                    className={styles.topMenu}
+                                    className={cn(styles.topMenu, { [styles.topMenuLight]: topMenuTheme === 'light' })}
                                     homeUrl={navigationProps.topMenuHomeUrl}
                                     title={navigationProps.topMenuTitle}
                                     activeIndex={activeIndex}
