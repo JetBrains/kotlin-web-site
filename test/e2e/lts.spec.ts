@@ -38,6 +38,20 @@ for (const viewport of [
             await lts.init();
         });
 
+        test('marks the LTS section as current in the Solutions menu on every LTS page', async () => {
+            test.skip(viewport.width === 390, 'Mobile shows the burger menu and the compact logo instead');
+
+            const navbar = lts.page.locator(testSelector('header'));
+            for (const pageUrl of [LTS_URL, CONTACT_TEAM_URL, NEWSLETTER_URL]) {
+                await lts.page.goto(pageUrl);
+                await navbar.getByText('Solutions').click();
+                await expect(navbar.getByText('Kotlin LTS')).toBeVisible();
+                // The current section is rendered as plain text; the other Solutions items stay links
+                await expect(navbar.getByRole('link', { name: 'Kotlin LTS' })).toHaveCount(0);
+                await expect(navbar.getByRole('link', { name: 'Multiplatform' }).first()).toBeVisible();
+            }
+        });
+
         test('keeps the section order, compact coverage, and restored Gradle workflow', async () => {
             await expect(lts.main.getByRole('heading', { level: 1 })).toHaveText(
                 'Kotlin Long-Term Security Support'

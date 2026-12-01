@@ -2,7 +2,8 @@ import React from 'react';
 import { Button } from '@rescui/button';
 
 import { LandingLayout, LandingLayoutProps } from '@/components/landing-layout/landing-layout';
-import { CONTACT_TEAM_URL, KOTLIN_LTS_TITLE, LTS_URL, SECTION_IDS } from '@/blocks/lts/constants';
+import { KOTLIN_LTS_TITLE, KOTLIN_LTS_URL } from '@jetbrains/kotlin-web-site-ui/out/components/header';
+import { CONTACT_TEAM_URL, SECTION_IDS } from '@/blocks/lts/constants';
 import { Hero } from '@/blocks/lts/hero/hero';
 import { Benefits } from '@/blocks/lts/benefits/benefits';
 import { Coverage } from '@/blocks/lts/coverage/coverage';
@@ -26,8 +27,10 @@ export default function LtsLanding() {
             description="Long-term security support for your Kotlin stack, with minimal upgrade effort. Discuss coverage and paid support with the Kotlin team."
             theme="light"
             footerTheme="light"
+            currentTitle={KOTLIN_LTS_TITLE}
+            currentUrl={KOTLIN_LTS_URL}
             topMenuTitle={KOTLIN_LTS_TITLE}
-            topMenuHomeUrl={LTS_URL}
+            topMenuHomeUrl={KOTLIN_LTS_URL}
             topMenuItems={TOP_MENU_ITEMS}
             topMenuButton={<Button href={CONTACT_TEAM_URL}>Contact team</Button>}
         >
