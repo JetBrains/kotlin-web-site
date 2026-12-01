@@ -4,8 +4,8 @@ import cn from 'classnames';
 import { useTextStyles } from '@rescui/typography';
 
 import { LandingLayout } from '@/components/landing-layout/landing-layout';
-import { KOTLIN_LTS_TITLE, KOTLIN_LTS_URL } from '../constants';
-import shared from '../kotlin-lts.module.css';
+import { KOTLIN_LTS_TITLE, LTS_URL } from '../constants';
+import shared from '../lts.module.css';
 import styles from './forms.module.css';
 
 type FormLayoutProps = {
@@ -25,8 +25,8 @@ export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, artwork
             theme="light"
             footerTheme="light"
             topMenuTitle={KOTLIN_LTS_TITLE}
-            topMenuHomeUrl={KOTLIN_LTS_URL}
-            topMenuItems={[{ title: 'Support overview', url: KOTLIN_LTS_URL }]}
+            topMenuHomeUrl={LTS_URL}
+            topMenuItems={[{ title: 'Support overview', url: LTS_URL }]}
         >
             <Head>
                 <meta name="robots" content="noindex, nofollow" />

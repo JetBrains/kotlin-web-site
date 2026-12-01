@@ -5,7 +5,7 @@ import { useTextStyles } from '@rescui/typography';
 
 import { CodeHighlight } from '@/components/code-highlight/code-highlight';
 import { SECTION_IDS } from '../constants';
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './patch-in-place.module.css';
 
 const CHECKLIST = [

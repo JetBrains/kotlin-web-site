@@ -7,7 +7,7 @@ import sphereGraphics from '@/public/images/state-of-kotlin-2026/deco-sphere.web
 
 import { PUBLIC_SUPPORT_URL, SECTION_IDS } from '../constants';
 import { SUPPORT_COMPARISON } from './benefits-data';
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './benefits.module.css';
 
 export const Benefits: FC = () => {

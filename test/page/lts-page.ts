@@ -1,8 +1,8 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './base-page';
-import { KOTLIN_LTS_URL } from '../../blocks/kotlin-lts/constants';
+import { LTS_URL } from '../../blocks/lts/constants';
 
-export class KotlinLtsPage implements BasePage {
+export class LtsPage implements BasePage {
     readonly page: Page;
     readonly main: Locator;
     readonly hero: Locator;
@@ -28,7 +28,7 @@ export class KotlinLtsPage implements BasePage {
     }
 
     async init() {
-        await this.page.goto(KOTLIN_LTS_URL);
+        await this.page.goto(LTS_URL);
         await this.page.locator('html.hydrated').waitFor();
     }
 
