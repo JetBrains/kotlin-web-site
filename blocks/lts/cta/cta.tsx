@@ -9,7 +9,7 @@ import { useMS } from '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-
 import ctaGraphics from '@/public/images/state-of-kotlin-2026/hero-cylinder.webp';
 import { CONTACT_TEAM_URL } from '../constants';
 
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './cta.module.css';
 
 export const Cta: FC = () => {

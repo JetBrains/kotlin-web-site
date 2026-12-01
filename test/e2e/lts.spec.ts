@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { KotlinLtsPage } from '../page/kotlin-lts-page';
+import { LtsPage } from '../page/lts-page';
 import { testSelector } from '../utils';
-import { CONTACT_TEAM_URL, NEWSLETTER_URL, PUBLIC_SUPPORT_URL } from '../../blocks/kotlin-lts/constants';
+import { CONTACT_TEAM_URL, LTS_URL, NEWSLETTER_URL, PUBLIC_SUPPORT_URL } from '../../blocks/lts/constants';
 
 const FORMS_SERVICE_URL = 'https://forms-service.jetbrains.com/feedback';
 const EMAIL_VALIDATION_PATH = '/services/rest/validation/v1/checkEmail';
@@ -31,10 +31,10 @@ for (const viewport of [
     test.describe(`Kotlin LTS at ${viewport.width}px`, () => {
         test.use({ viewport });
 
-        let lts: KotlinLtsPage;
+        let lts: LtsPage;
 
         test.beforeEach(async ({ page }) => {
-            lts = new KotlinLtsPage(page);
+            lts = new LtsPage(page);
             await lts.init();
         });
 
@@ -568,8 +568,8 @@ for (const captcha of captchaCases) {
 test('keeps the landing page cards and FAQ answers available without JavaScript', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', baseURL });
     const page = await context.newPage();
-    await page.goto('/kotlin-lts/');
-    const lts = new KotlinLtsPage(page);
+    await page.goto(LTS_URL);
+    const lts = new LtsPage(page);
     await expect(lts.benefits.getByRole('table')).toBeVisible();
     await expect(lts.coverage.getByRole('listitem')).toHaveCount(5);
     for (const card of [

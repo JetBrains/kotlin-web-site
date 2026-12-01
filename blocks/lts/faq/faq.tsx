@@ -4,7 +4,7 @@ import { Collapse } from '@rescui/collapse';
 import { useTextStyles } from '@rescui/typography';
 
 import { PUBLIC_SUPPORT_URL, SECTION_IDS } from '../constants';
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './faq.module.css';
 
 type FaqItem = {
