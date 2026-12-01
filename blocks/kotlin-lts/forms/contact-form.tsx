@@ -16,7 +16,7 @@ import {
 
 import countries from './contact-countries.json';
 import { FormLayout } from './form-layout';
-import { CONSENT_ID, FORM_ID, submitContact } from './submit-contact';
+import { CONSENT_ID, FORM_ID, submitter, workEmailValidator } from './submit-contact';
 import styles from './forms.module.css';
 
 const ROLE_OPTIONS = ['Executive', 'VP', 'Director', 'Manager', 'Individual Contributor', 'Other'].map((role) => ({
@@ -114,6 +114,7 @@ const ContactFields: FC = () => {
                     required
                     aria-required="true"
                     maxLength={255}
+                    validators={[workEmailValidator]}
                 />
                 <Input
                     id="contact-company"
@@ -190,7 +191,7 @@ export const ContactForm: FC = () => (
         title="Discuss a paid subscription"
         intro="Talk to the Kotlin team about your required coverage, supported versions, upgrade constraints, and support period. We’ll review your needs together and discuss whether paid support is a fit."
     >
-        <Form formId={FORM_ID} submitter={submitContact} submitMessage={SubmitMessage} sendMarketingData={false}>
+        <Form formId={FORM_ID} submitter={submitter} submitMessage={SubmitMessage} sendMarketingData={false}>
             <ContactFields />
         </Form>
     </FormLayout>
