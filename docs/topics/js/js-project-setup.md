@@ -308,7 +308,7 @@ The following functions map npm declarations to `package.json` fields:
 | `npmOptional()`  | `optionalDependencies` |                                               |
 | `npmPeer()`      | `peerDependencies`    | Doesn't support file-based dependencies.      |
 
-To learn more about when each type of dependency can best be used, see the official
+To learn more about which situations each type of dependency is best suited for, see the official
 [npm documentation for `package.json`](https://docs.npmjs.com/cli/v6/configuring-npm/package-json).
 
 The functions also support lazy declarations. A version can be a `Provider<String>`, and a local package can be
@@ -332,6 +332,8 @@ kotlin {
     }
 }
 ```
+
+#### Migrate from the old DSL
 
 If your build script used the old DSL for npm dependencies, migrate first:
 
