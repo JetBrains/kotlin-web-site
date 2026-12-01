@@ -263,11 +263,12 @@ kotlin {
 In the JavaScript world, the most common way to manage dependencies is [npm](https://www.npmjs.com/).
 It offers the biggest public repository of JavaScript modules.
 
-The Kotlin Multiplatform Gradle plugin lets you declare npm dependencies in the Gradle build script, just how you
-declare any other dependencies.
+The Kotlin Multiplatform Gradle plugin provides a dedicated DSL for declaring npm dependencies in the `dependencies {}`
+block of a source set. The function you call determines which field of the generated `package.json` file receives
+the dependency.
 
-To declare an npm dependency, pass its name and version to the `npm()` function inside a dependency declaration.
-You can also specify one or multiple version ranges based on [npm's semver syntax](https://docs.npmjs.com/about-semantic-versioning).
+To declare a regular npm dependency, pass its package name and version to the `npm()` function. You can specify one or
+multiple version ranges based on [npm's semver syntax](https://docs.npmjs.com/about-semantic-versioning):
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -275,10 +276,8 @@ You can also specify one or multiple version ranges based on [npm's semver synta
 ```kotlin
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                implementation(npm("core-js", "^3.38.1"))
-            }
+        jsMain.dependencies {
+            npm("core-js", "^3.38.1")
         }
     }
 }
@@ -290,10 +289,8 @@ kotlin {
 ```groovy
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                implementation npm('core-js', '^3.38.1')
-            }
+        jsMain.dependencies {
+            npm 'core-js', '^3.38.1'
         }
     }
 }
@@ -301,6 +298,64 @@ kotlin {
 
 </tab>
 </tabs>
+
+The following functions map npm declarations to `package.json` fields:
+
+| Function         | `package.json` field  | Comments                                      |
+|------------------|-----------------------|-----------------------------------------------|
+| `npm()`          | `dependencies`       |                                               |
+| `npmDev()`       | `devDependencies`    |                                               |
+| `npmOptional()`  | `optionalDependencies` |                                               |
+| `npmPeer()`      | `peerDependencies`    | Doesn't support file-based dependencies.      |
+
+To learn more about which situations each type of dependency is best suited for, see the official
+[npm documentation for `package.json`](https://docs.npmjs.com/cli/v6/configuring-npm/package-json).
+
+The functions also support lazy declarations. A version can be a `Provider<String>`, and a local package can be
+specified with a `File` or `Provider<Directory>` location. For example, you can use a Gradle version catalog for npm
+dependency versions:
+
+```toml
+# gradle/libs.versions.toml
+[versions]
+npm-bundleAnalyzerVersion = "^1.0.0"
+```
+
+```kotlin
+// build.gradle.kts
+kotlin {
+    sourceSets {
+        jsMain.dependencies {
+            npm("my-design-system", file("local-packages/my-design-system"))
+            npmDev("webpack-bundle-analyzer", libs.versions.npm.bundleAnalyzerVersion)
+        }
+    }
+}
+```
+
+#### Migrate from the old DSL
+
+If your build script used the old DSL for npm dependencies, migrate first:
+
+1. Remove the deprecated Gradle configuration wrapper, for example `implementation(npm("..."))` → `npm("...")`.
+
+   You can also follow the IDE quick-fix suggestions that remove the configuration wrapper.
+2. Update the deprecated functions as follows:
+
+   | Deprecated| New DSL    |
+   |----------------|-----------------|
+   | `devNpm()`| `npmDev()`|
+   | `optionalNpm()` | `npmOptional()`|
+   | `peerNpm()`| `npmPeer()`     |
+
+Compilation collects npm declarations from all source sets it uses, for example `commonMain`, `webMain`, and
+`jsMain`. Because a `package.json` field can list a package only once, the plugin merges duplicate declarations:
+
+* Identical declarations are deduplicated.
+* Different version ranges for the same package are combined into an npm intersection range, such as
+  `"^1.0.0 >=1.1.0"`.
+* Location specifiers like `file:`, `git:`, or tarball URLs can't be merged. In this case, the plugin reports all
+  conflicts and their source sets in a single diagnostic.
 
 By default, the plugin uses a separate instance of the [Yarn](https://yarnpkg.com/lang/en/) package manager to download
 and install npm dependencies. It works out of the box without additional configuration, but you can [tune it to specific needs](#yarn).
@@ -311,13 +366,6 @@ To use npm as your package manager, in your `gradle.properties` file, set the fo
 ```none
 kotlin.js.yarn=false
 ```
-
-Besides regular dependencies, there are three more types of dependencies that can be used from the Gradle DSL.
-To learn more about when each type of dependency can best be used, have a look at the official documentation linked from npm:
-
-* [devDependencies](https://docs.npmjs.com/files/package.json#devdependencies), via `devNpm(...)`,
-* [optionalDependencies](https://docs.npmjs.com/files/package.json#optionaldependencies) via `optionalNpm(...)`, and
-* [peerDependencies](https://docs.npmjs.com/files/package.json#peerdependencies) via `peerNpm(...)`.
 
 Once an npm dependency is installed, you can use its API in your code as described in [Calling JS from Kotlin](js-interop.md).
 
