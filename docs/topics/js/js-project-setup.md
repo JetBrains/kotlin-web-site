@@ -276,10 +276,8 @@ multiple version ranges based on [npm's semver syntax](https://docs.npmjs.com/ab
 ```kotlin
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                npm("core-js", "^3.38.1")
-            }
+        jsMain.dependencies {
+            npm("core-js", "^3.38.1")
         }
     }
 }
@@ -291,10 +289,8 @@ kotlin {
 ```groovy
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                npm 'core-js', '^3.38.1'
-            }
+        jsMain.dependencies {
+            npm 'core-js', '^3.38.1'
         }
     }
 }
@@ -316,33 +312,41 @@ To learn more about when each type of dependency can best be used, see the offic
 [npm documentation for `package.json`](https://docs.npmjs.com/cli/v6/configuring-npm/package-json).
 
 The functions also support lazy declarations. A version can be a `Provider<String>`, and a local package can be
-specified with a `File` or `Provider<Directory>` location:
+specified with a `File` or `Provider<Directory>` location. For example, you can use a Gradle version catalog for npm
+dependency versions:
+
+```toml
+# gradle/libs.versions.toml
+[versions]
+npm-bundleAnalyzerVersion = "^1.0.0"
+```
 
 ```kotlin
+// build.gradle.kts
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                npm("my-design-system", file("local-packages/my-design-system"))
-                npmDev("webpack-bundle-analyzer", providers.gradleProperty("bundleAnalyzerVersion"))
-            }
+        jsMain.dependencies {
+            npm("my-design-system", file("local-packages/my-design-system"))
+            npmDev("webpack-bundle-analyzer", libs.versions.npm.bundleAnalyzerVersion)
         }
     }
 }
 ```
 
-If your build script uses the older functions, update them as follows:
+If your build script used the old DSL for npm dependencies, migrate first:
 
-| Deprecated| New DSL    |
-|---------------|----------------|
-| `devNpm()`| `npmDev()`|
-| `optionalNpm()`  | `npmOptional()`|
-| `peerNpm()`| `npmPeer()`     |
+1. Remove the deprecated Gradle configuration wrapper, for example `implementation(npm("..."))` → `npm("...")`.
 
-Adding an npm dependency to a Gradle configuration, such as `implementation(npm(...))`, is deprecated and triggers
-a warning. The IDE offers a quick-fix that removes the configuration wrapper.
+   You can also follow the IDE quick-fix suggestions that remove the configuration wrapper.
+2. Update the deprecated functions as follows:
 
-A compilation collects npm declarations from all source sets it uses, for example `commonMain`, `webMain`, and
+   | Deprecated| New DSL    |
+   |----------------|-----------------|
+   | `devNpm()`| `npmDev()`|
+   | `optionalNpm()` | `npmOptional()`|
+   | `peerNpm()`| `npmPeer()`     |
+
+Compilation collects npm declarations from all source sets it uses, for example `commonMain`, `webMain`, and
 `jsMain`. Because a `package.json` field can list a package only once, the plugin merges duplicate declarations:
 
 * Identical declarations are deduplicated.

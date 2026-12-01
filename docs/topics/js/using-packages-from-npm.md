@@ -11,11 +11,9 @@ In your Gradle build file, declare npm dependencies in the `dependencies {}` blo
 ```kotlin
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                // ...
-                npm("is-sorted", "^1.0.5")
-            }
+        jsMain.dependencies {
+            // ...
+            npm("is-sorted", "^1.0.5")
         }
     }
 }
