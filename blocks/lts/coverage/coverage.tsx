@@ -8,7 +8,7 @@ import { SECTION_IDS } from '../constants';
 import { COVERAGE_ITEMS } from './coverage-data';
 import { useCardEntrance } from '../use-card-entrance';
 
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './coverage.module.css';
 
 const COVERAGE_ICONS = {

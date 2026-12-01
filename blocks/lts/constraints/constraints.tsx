@@ -5,7 +5,7 @@ import { useTextStyles } from '@rescui/typography';
 
 import sphereGraphics from '@/public/images/state-of-kotlin-2026/deco-sphere.webp';
 import { CONTACT_TEAM_URL } from '../constants';
-import shared from '../kotlin-lts.module.css';
+import shared from '../lts.module.css';
 import styles from './constraints.module.css';
 
 export const Constraints: FC = () => {
