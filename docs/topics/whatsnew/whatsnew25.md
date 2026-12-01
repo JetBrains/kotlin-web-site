@@ -1540,8 +1540,8 @@ We would appreciate your feedback in our issue tracker, [YouTrack](https://kotl.
 
 ## Breaking changes and deprecations
 
-This section highlights important breaking changes and deprecations.<!-- For a complete overview, see our
-[Compatibility guide](compatibility-guide-25.md).-->
+This section highlights important breaking changes and deprecations. For a complete overview, see our
+[Compatibility guide](compatibility-guide-25.md).
 
 * Kotlin 2.5.0 introduces a compilation error as the next step toward raising the minimum JDK version required to run
   the Kotlin compiler from JDK 8 to JDK 17. We're raising the minimum required JDK to speed up development and give the
@@ -1559,8 +1559,8 @@ This section highlights important breaking changes and deprecations.<!-- For a c
   naming convention: `kotlin-native-prebuilt-<version>-<platform>`. Starting with Kotlin 2.6.0, Kotlin/Native will use
   this naming convention exclusively. Update any scripts that download these artifacts directly from GitHub to use the
   new archive names.
-* Starting with Kotlin 2.5.0, the compiler <!--[-->no longer supports `-language-version=2.0` or `-language-version=2.1`<!--](compatibility-guide-25.md#drop-support-in-language-version-for-2-0-and-2-1)-->.
-* Starting with Kotlin 2.5.0, <!--[-->direct integration with the Android Gradle plugin (AGP) is unconditionally deprecated<!--](compatibility-guide-25.md#deprecate-kotlin-android-plugin-for-AGP-versions-9-0-0-and-later)-->.
+* Starting with Kotlin 2.5.0, the compiler [no longer supports `-language-version=2.0` or `-language-version=2.1`](compatibility-guide-25.md#drop-support-for-language-version-2-0).
+* Starting with Kotlin 2.5.0, direct integration with the Android Gradle plugin (AGP) is unconditionally deprecated.
   You see a deprecation warning whatever AGP version you use, including AGP 8.x:
   * If you use the `kotlin-android` plugin, update to AGP 9.0 or later and use its
     [built-in Kotlin support](https://developer.android.com/build/migrate-to-built-in-kotlin) instead.
