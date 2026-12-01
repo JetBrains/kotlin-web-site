@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useRef, useState } from 'react';
+import React, { FC, useEffect, useRef } from 'react';
 import cn from 'classnames';
 import { useTextStyles } from '@rescui/typography';
 import { geo } from '@webteam/data-services';
@@ -60,12 +60,10 @@ const SubmitMessage: FC = () => {
 const ContactFields: FC = () => {
     const textCn = useTextStyles();
     const fieldLabel = (label: string) => <span className={cn(textCn('rs-text-2'), styles.fieldLabel)}>{label}</span>;
-    const { errorData, state, setFormFieldValue } = useForm();
-    const [ready, setReady] = useState(false);
+    const { state, setFormFieldValue } = useForm();
 
     useEffect(() => {
         let active = true;
-        setReady(true);
         geo.detectCountryCode()
             .then((code) => {
                 const country = countries[code];
@@ -81,10 +79,10 @@ const ContactFields: FC = () => {
         };
     }, [setFormFieldValue]);
 
-    const busy = state === 'validating' || state === 'beforeSubmit' || state === 'submitting';
+    const disabled = ['init', 'validating', 'beforeSubmit', 'submitting'].includes(state);
 
     return (
-        <fieldset disabled={!ready || busy} className={styles.fields}>
+        <fieldset disabled={disabled} className={styles.fields}>
             <legend className={cn(textCn('rs-text-2', { hardness: 'average' }), styles.required)}>
                 * Required fields
             </legend>
@@ -179,11 +177,7 @@ const ContactFields: FC = () => {
                 maxLength={32000}
             />
             <PrivacyNotice consentId={CONSENT_ID} size="m" defaultMessage={<ConsentFallback />} />
-            {errorData.form && (
-                <div role="alert">
-                    <ErrorMessage />
-                </div>
-            )}
+            <ErrorMessage />
             <SubmitButton size="l" className={styles.submit} showFormError={false}>
                 {state === 'submitting' ? 'Sending…' : 'Send request'}
             </SubmitButton>

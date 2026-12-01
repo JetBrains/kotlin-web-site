@@ -201,22 +201,36 @@ for (const viewport of [
                 await expect(card).toHaveCSS('opacity', '1');
                 await expect(card).toBeVisible();
             }
+            await lts.faq.getByRole('button', { name: 'What happens after I contact the team?' }).click();
+            await expect(lts.faq.getByText(/We’ll review your components/)).toBeVisible();
             expect(await lts.main.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
             expect(await lts.expectNoOverflow()).toBe(true);
         });
 
         test('supports keyboard opening and closing of the initially collapsed FAQ', async () => {
-            const items = lts.faq.locator('details');
-            await expect(items).toHaveCount(8);
-            for (const item of await items.all()) await expect(item).not.toHaveAttribute('open', '');
-            const question = lts.faq.getByText('What happens after I contact the team?', { exact: true });
+            await expect(lts.faq.getByRole('button', { expanded: false })).toHaveCount(8);
+            const question = lts.faq.getByRole('button', { name: 'What happens after I contact the team?' });
+            const answer = lts.faq.getByText(/We’ll review your components/);
+            await expect(answer).toBeHidden();
             await question.focus();
             await question.press('Enter');
-            await expect(items.nth(6)).toHaveAttribute('open', '');
-            await expect(items.nth(6).getByText(/We’ll review your components/)).toBeVisible();
+            await expect(question).toHaveAttribute('aria-expanded', 'true');
+            await expect(answer).toBeVisible();
+
+            const policyQuestion = lts.faq.getByRole('button', {
+                name: 'What does paid support add to public Kotlin security support?',
+            });
+            await policyQuestion.click();
+            const policyLink = lts.faq.getByRole('link', { name: 'Read the public support policy' });
+            await expect(policyLink).toBeVisible();
+            await expect(policyLink).toHaveAttribute('href', PUBLIC_SUPPORT_URL);
+            await expect(answer).toBeVisible();
+
             await question.press('Space');
-            await expect(items.nth(6)).not.toHaveAttribute('open', '');
-            await expect(items.nth(6).getByText(/We’ll review your components/)).not.toBeVisible();
+            await expect(question).toHaveAttribute('aria-expanded', 'false');
+            await expect(answer).toBeHidden();
+            await expect(policyLink).toBeVisible();
+            expect(await lts.expectNoOverflow()).toBe(true);
         });
 
         test('validates and submits a paid support inquiry with the agreed consent', async ({ page }) => {
@@ -457,76 +471,108 @@ for (const viewport of [
     });
 }
 
-test('completes a Forms Service CAPTCHA challenge before confirming the contact request', async ({ page }) => {
-    let submissions = 0;
-    const assessments: unknown[] = [];
+const tencentCaptchaMock = `window.TencentCaptcha = function (siteKey, callback) {
+    this.show = () => callback({ ticket: 'test-ticket', randstr: 'test-randstr', appid: siteKey });
+};`;
+const captchaCases = [
+    {
+        type: 'reCaptcha v3',
+        url: 'https://www.google.com/recaptcha/api.js?**',
+        script: "window.grecaptcha = { ready: (done) => done(), execute: async () => 'test-token' };",
+        response: { token: 'test-token' },
+    },
+    {
+        type: 'tencent',
+        url: 'https://ssl.captcha.qq.com/TCaptcha.js',
+        script: tencentCaptchaMock,
+        response: { ticket: 'test-ticket', randstr: 'test-randstr', appid: 'test-site-key' },
+    },
+    {
+        type: 'tencent_next',
+        url: 'https://turing.captcha.qcloud.com/TJCaptcha.js',
+        script: tencentCaptchaMock,
+        response: { ticket: 'test-ticket', randstr: 'test-randstr' },
+    },
+];
 
-    await page.route('https://data.services.jetbrains.com/geo', (route) =>
-        route.fulfill({ headers: CORS_HEADERS, json: { code: 'NL' } })
-    );
-    await page.route(`https://account.jetbrains.com${EMAIL_VALIDATION_PATH}?**`, (route) =>
-        route.fulfill({ headers: CORS_HEADERS, json: { isValid: true } })
-    );
-    await page.route(/https:\/\/www\.google\.com\/recaptcha\/api\.js\?/, (route) =>
-        route.fulfill({
-            contentType: 'application/javascript',
-            body: "window.grecaptcha = { ready: (done) => done(), execute: async () => 'test-token' };",
-        })
-    );
-    await page.route('https://forms-service.jetbrains.com/**', async (route) => {
-        const request = route.request();
-        if (request.method() === 'OPTIONS') {
-            await route.fulfill({ status: 204, headers: CORS_HEADERS });
-            return;
-        }
-        if (request.url() === FORMS_SERVICE_URL) {
-            submissions += 1;
-            await route.fulfill({
-                status: 429,
-                headers: CORS_HEADERS,
-                json: {
-                    success: false,
-                    assessment: {
-                        assessmentType: 'reCaptcha v3',
-                        requestId: 'test-request',
-                        captchaDetails: { siteKey: 'test-site-key' },
+for (const captcha of captchaCases) {
+    test(`retries a failed ${captcha.type} script before confirming the contact request`, async ({ page }) => {
+        let submissions = 0;
+        let scriptLoads = 0;
+        const assessments: unknown[] = [];
+
+        await page.route('https://data.services.jetbrains.com/geo', (route) =>
+            route.fulfill({ headers: CORS_HEADERS, json: { code: 'NL' } })
+        );
+        await page.route(`https://account.jetbrains.com${EMAIL_VALIDATION_PATH}?**`, (route) =>
+            route.fulfill({ headers: CORS_HEADERS, json: { isValid: true } })
+        );
+        await page.route(captcha.url, (route) => {
+            scriptLoads += 1;
+            if (scriptLoads === 1) return route.abort();
+            return route.fulfill({ contentType: 'application/javascript', body: captcha.script });
+        });
+        await page.route('https://forms-service.jetbrains.com/**', async (route) => {
+            const request = route.request();
+            if (request.method() === 'OPTIONS') {
+                await route.fulfill({ status: 204, headers: CORS_HEADERS });
+                return;
+            }
+            if (request.url() === FORMS_SERVICE_URL) {
+                submissions += 1;
+                await route.fulfill({
+                    status: 429,
+                    headers: CORS_HEADERS,
+                    json: {
+                        success: false,
+                        assessment: {
+                            assessmentType: captcha.type,
+                            requestId: 'test-request',
+                            captchaDetails: { siteKey: 'test-site-key' },
+                        },
                     },
-                },
-            });
-            return;
-        }
-        if (new URL(request.url()).pathname === '/assessment') {
-            assessments.push(request.postDataJSON());
-            await route.fulfill({ headers: CORS_HEADERS, json: { success: true } });
-            return;
-        }
-        await route.abort();
+                });
+                return;
+            }
+            if (new URL(request.url()).pathname === '/assessment') {
+                assessments.push(request.postDataJSON());
+                await route.fulfill({ headers: CORS_HEADERS, json: { success: true } });
+                return;
+            }
+            await route.abort();
+        });
+
+        await page.goto(CONTACT_TEAM_URL);
+        const form = page.locator(testSelector('wtform'));
+        await form.getByLabel('First name *', { exact: true }).fill('Test');
+        await form.getByLabel('Last name *', { exact: true }).fill('Inquiry');
+        await form.getByLabel('Work email address *', { exact: true }).fill('lts-form-test@company.example');
+        await form.getByLabel('Company *', { exact: true }).fill('Example Company');
+        await form.getByLabel('Role *').selectOption('Manager');
+        await form.getByLabel('Country/Region *').selectOption('Germany');
+        const teamSize = form.getByRole('radio', { name: '26-50' });
+        await teamSize.press('Space');
+        await expect(teamSize).toBeChecked();
+
+        const submit = form.getByRole('button', { name: 'Send request', exact: true });
+        await submit.press('Enter');
+        await expect(form.getByRole('alert')).toHaveText('We couldn’t send your request. Please try again.');
+        expect(assessments).toEqual([]);
+
+        await submit.press('Enter');
+        await expect(page.getByRole('main').getByRole('status')).toContainText('Request sent');
+        expect(submissions).toBe(2);
+        expect(scriptLoads).toBe(2);
+        expect(assessments).toEqual([
+            {
+                requestId: 'test-request',
+                assessmentResponse: { ...captcha.response, type: captcha.type },
+            },
+        ]);
     });
+}
 
-    await page.goto(CONTACT_TEAM_URL);
-    const form = page.locator(testSelector('wtform'));
-    await form.getByLabel('First name *', { exact: true }).fill('Test');
-    await form.getByLabel('Last name *', { exact: true }).fill('Inquiry');
-    await form.getByLabel('Work email address *', { exact: true }).fill('lts-form-test@company.example');
-    await form.getByLabel('Company *', { exact: true }).fill('Example Company');
-    await form.getByLabel('Role *').selectOption('Manager');
-    await form.getByLabel('Country/Region *').selectOption('Germany');
-    const teamSize = form.getByRole('radio', { name: '26-50' });
-    await teamSize.press('Space');
-    await expect(teamSize).toBeChecked();
-    await form.getByRole('button', { name: 'Send request', exact: true }).press('Enter');
-
-    await expect(page.getByRole('main').getByRole('status')).toContainText('Request sent');
-    expect(submissions).toBe(1);
-    expect(assessments).toEqual([
-        {
-            requestId: 'test-request',
-            assessmentResponse: { token: 'test-token', type: 'reCaptcha v3' },
-        },
-    ]);
-});
-
-test('keeps animated-section content available without JavaScript', async ({ browser, baseURL }) => {
+test('keeps the landing page cards and FAQ answers available without JavaScript', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', baseURL });
     const page = await context.newPage();
     await page.goto('/kotlin-lts/');
@@ -538,6 +584,9 @@ test('keeps animated-section content available without JavaScript', async ({ bro
     ]) {
         await expect(card).toBeVisible();
     }
+    await expect(lts.faq.getByRole('heading', { level: 3 })).toHaveCount(8);
+    await expect(lts.faq.getByRole('button')).toHaveCount(0);
+    await expect(lts.faq.getByRole('link', { name: 'Read the public support policy' })).toBeVisible();
     await context.close();
 });
 

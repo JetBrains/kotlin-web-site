@@ -1,26 +1,35 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode, useEffect, useRef } from 'react';
 import cn from 'classnames';
-import { PlusOutlineIcon, MinusOutlineIcon } from '@rescui/icons';
+import { Collapse } from '@rescui/collapse';
 import { useTextStyles } from '@rescui/typography';
 
 import { PUBLIC_SUPPORT_URL, SECTION_IDS } from '../constants';
 import shared from '../kotlin-lts.module.css';
 import styles from './faq.module.css';
 
+type FaqItem = {
+    question: string;
+    answer: ReactNode;
+    blockers?: string[];
+    followUp?: string;
+};
+
+const OPENED_CLASS_NAME = 'lts-faq-opened';
+
 // Provisional answers and the outstanding owner decisions are recorded in ../REVIEW.md.
-const FAQ_ITEMS = [
+const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'What does paid support add to public Kotlin security support?',
         answer: (
             <>
-                Public security support covers the Kotlin standard library for the JVM under the published policy.
-                Paid support covers{' '}
+                Public security support covers the Kotlin standard library for the JVM under the published policy. Paid
+                support covers{' '}
                 <a className={styles.inlineLink} href={`#${SECTION_IDS.coverage}`}>
                     a broader range of Kotlin components
                 </a>{' '}
-                and offers a support window agreed with your team, including support beyond the public window.
-                It also includes private patch delivery, direct communication, and security advisories with guidance
-                and workarounds.
+                and offers a support window agreed with your team, including support beyond the public window. It also
+                includes private patch delivery, direct communication, and security advisories with guidance and
+                workarounds.
             </>
         ),
     },
@@ -50,7 +59,8 @@ const FAQ_ITEMS = [
     {
         question: 'Which security issues qualify, and what timelines apply?',
         answer: 'Fixes for newly disclosed CVEs are eligible for backporting from newer releases to the components and versions covered by your subscription. We’ll agree with your team on delivery timelines based on the issue and your support scope.',
-        followUp: 'If a specific performance issue or another bug is affecting your team, you can also ask us whether a fix can be included in your support scope.',
+        followUp:
+            'If a specific performance issue or another bug is affecting your team, you can also ask us whether a fix can be included in your support scope.',
     },
     {
         question: 'What happens after I contact the team?',
@@ -62,8 +72,64 @@ const FAQ_ITEMS = [
     },
 ];
 
+const FaqAnswer: FC<{ item: FaqItem; showPublicSupportLink: boolean; id?: string }> = ({
+    item: { answer, blockers, followUp },
+    showPublicSupportLink,
+    id,
+}) => {
+    const textCn = useTextStyles();
+
+    return (
+        <div id={id} className={cn(textCn('rs-text-2', { hardness: 'average' }), styles.answer)}>
+            <p>{answer}</p>
+            {followUp && <p>{followUp}</p>}
+            {blockers && (
+                <>
+                    <p>
+                        <strong>Common upgrade blockers</strong>
+                    </p>
+                    <ul>
+                        {blockers.map((blocker) => (
+                            <li key={blocker}>{blocker}</li>
+                        ))}
+                    </ul>
+                </>
+            )}
+            {showPublicSupportLink && (
+                <a className={textCn('rs-link')} href={PUBLIC_SUPPORT_URL}>
+                    Read the public support policy
+                </a>
+            )}
+        </div>
+    );
+};
+
 export const Faq: FC = () => {
     const textCn = useTextStyles();
+    const questionsRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const questions = questionsRef.current;
+        if (!questions) return;
+
+        // Use Collapse's opened class to expose its state on the trigger for screen readers.
+        const syncTrigger = (item: Element) => {
+            const trigger = item.querySelector(':scope > button');
+            trigger?.setAttribute('aria-expanded', String(item.classList.contains(OPENED_CLASS_NAME)));
+        };
+        const observer = new MutationObserver((changes) => {
+            for (const { target } of changes) syncTrigger(target as Element);
+        });
+
+        for (const item of questions.children) {
+            const answer = item.querySelector(`.${styles.answer}`);
+            if (answer) item.querySelector(':scope > button')?.setAttribute('aria-controls', answer.id);
+            syncTrigger(item);
+            observer.observe(item, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <section
@@ -76,36 +142,29 @@ export const Faq: FC = () => {
                 <h2 id="lts-faq-title" className={cn(textCn('rs-h1'), shared.title)}>
                     Questions before you get in touch
                 </h2>
-                <div className={styles.questions}>
-                    {FAQ_ITEMS.map(({ question, answer, blockers, followUp }, index) => (
-                        <details key={question} className={styles.item}>
-                            <summary className={cn(textCn('rs-text-2'), styles.question)}>
-                                {question}
-                                <span className={styles.icons} aria-hidden="true">
-                                    <PlusOutlineIcon className={styles.plus} />
-                                    <MinusOutlineIcon className={styles.minus} />
-                                </span>
-                            </summary>
-                            <div className={cn(textCn('rs-text-2', { hardness: 'average' }), styles.answer)}>
-                                <p>{answer}</p>
-                                {followUp && <p>{followUp}</p>}
-                                {blockers && (
-                                    <>
-                                        <p><strong>Common upgrade blockers</strong></p>
-                                        <ul>
-                                            {blockers.map((blocker) => <li key={blocker}>{blocker}</li>)}
-                                        </ul>
-                                    </>
-                                )}
-                                {index === 0 && (
-                                    <a className={textCn('rs-link')} href={PUBLIC_SUPPORT_URL}>
-                                        Read the public support policy
-                                    </a>
-                                )}
-                            </div>
-                        </details>
+                <div ref={questionsRef} className={styles.questions}>
+                    {FAQ_ITEMS.map((item, index) => (
+                        <Collapse
+                            key={item.question}
+                            title={item.question}
+                            icon="right-plus"
+                            mode="clear"
+                            borderBottom
+                            openedClassName={OPENED_CLASS_NAME}
+                        >
+                            <FaqAnswer item={item} showPublicSupportLink={index === 0} id={`lts-faq-answer-${index}`} />
+                        </Collapse>
                     ))}
                 </div>
+                <noscript>
+                    <style>{`.${styles.questions} { display: none; }`}</style>
+                    {FAQ_ITEMS.map((item, index) => (
+                        <section key={item.question}>
+                            <h3 className={textCn('rs-h4')}>{item.question}</h3>
+                            <FaqAnswer item={item} showPublicSupportLink={index === 0} />
+                        </section>
+                    ))}
+                </noscript>
             </div>
         </section>
     );
