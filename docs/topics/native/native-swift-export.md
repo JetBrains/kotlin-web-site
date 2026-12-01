@@ -5,13 +5,15 @@
 Kotlin provides interoperability with Swift through Swift export, which is currently in Beta. Swift export allows you to
 export Kotlin sources directly and call Kotlin code from Swift idiomatically, eliminating the need for Objective-C headers.
 
-Swift export streamlines multiplatform development for Apple targets. For example, if you have a Kotlin module
-with top-level functions, Swift export enables clean, module-specific imports, removing the confusing Objective-C
-underscores and mangled names.
+Swift export streamlines multiplatform development for Apple targets. For example, if you have a Gradle project with
+top-level functions, sealed hierarchies, or `kotlinx.coroutines` flows, Swift export generates an idiomatic Swift API
+with clean, project-specific imports, removing the confusing Objective-C underscores and mangled names.
 
 Here are the main Swift export features:
 
-* **Multi-module support**. Each Kotlin module is exported as a separate Swift module, simplifying function calls.
+* **Multi-module support**. Each Gradle project is exported as a separate Swift module, simplifying function calls.
+* **Sealed hierarchies**. Swift export generates a `sealedType()` function for each sealed type, enabling exhaustive
+  `switch` statements in Swift.
 * **Package support**. Kotlin packages are explicitly preserved during export, avoiding naming conflicts in the
   generated Swift code.
 * **SwiftPM support**. Swift Export allows generating Swift packages to be consumed by iOS projects.
@@ -48,6 +50,8 @@ Keep Objective-C interop when:
 
 * Your project still relies on CocoaPods or an existing Objective-C framework.
 * Your app must support Apple deployment targets below iOS 18.0, macOS 15.0, tvOS 18.0, or watchOS 11.0.
+* You have Objective-C code that calls Kotlin/Native. With Objective-C interop, the generated Objective-C header can be
+  called from both Objective-C and Swift, while Swift export can be called only from Swift.
 * You are not ready to rewrite all the Swift call sites required for migration.
 
 Swift export and Objective-C interop can coexist in the same Gradle module, but don't link both to the same Xcode
