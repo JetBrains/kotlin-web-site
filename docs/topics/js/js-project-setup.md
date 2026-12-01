@@ -757,13 +757,13 @@ As an alternative to the default root-project setup, you can use the new Node.js
 ### Node.js toolchain provisioning
 <primary-label ref="experimental-opt-in"/>
 
-The Node.js toolchain is modeled on [Gradle's JVM toolchains](https://docs.gradle.org/current/userguide/toolchains.html)
-and runs in a Gradle build service shared by the whole build. The new toolchain:
+The Node.js toolchain runs in a Gradle build service shared by the whole build. The new toolchain:
 
-* Downloads Node.js distributions directly from the official Node.js site over HTTPS, without adding repositories to your
-  Gradle configuration.
-* Installs distributions in the machine-level cache at `~/.kotlin/toolchains/nodejs`. Each version and platform is downloaded
-  once and reused by all builds on the machine, including builds that run in parallel.
+* Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without configuring
+  Gradle repositories.
+* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. You can change the
+  directory with the `kotlin.user.home` Gradle property. Each version and platform is downloaded once and reused by all
+  builds on the machine, including builds that run in parallel.
 * Sets up an installation only when a task needs a Node.js executable.
 
 To enable the toolchain, set its mode in the `gradle.properties` file:
@@ -774,7 +774,7 @@ kotlin.js.nodeJsToolchainMode=download
 ```
 
 For build-wide DSL configuration, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts`
-file. For example, to use the default Node.js toolchain service:
+file and register a toolchain service. For example, to use the default Node.js toolchain service:
 
 ```kotlin
 plugins {
@@ -790,6 +790,9 @@ kotlin {
     }
 }
 ```
+
+Alternatively, you can use the `kotlin.js.nodeJsToolchainMode=download` property in your `gradle.properties` file to
+register the default Node.js toolchain service.
 
 To download Node.js from a custom mirror, configure the `downloadBaseUrl` property:
 
