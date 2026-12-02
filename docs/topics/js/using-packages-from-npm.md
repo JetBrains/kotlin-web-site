@@ -8,6 +8,25 @@ lets you specify packages you want to import from npm. Let's consider the import
 
 In your Gradle build file, declare npm dependencies in the `dependencies {}` block of the corresponding source set:
 
+<tabs group="npm-dsl">
+<tab title="Old DSL" group-key="old-npm">
+
+```kotlin
+kotlin {
+    sourceSets {
+        jsMain {
+            dependencies {
+                // ...
+                implementation(npm("is-sorted", "^1.0.5"))
+            }
+        }
+    }
+}
+```
+
+</tab>
+<tab title="New DSL" group-key="new-npm">
+
 ```kotlin
 kotlin {
     sourceSets {
@@ -18,6 +37,12 @@ kotlin {
     }
 }
 ```
+
+The new DSL is [Experimental](components-stability.md#stability-levels-explained) and available starting with Kotlin 2.5.0.
+For more information, see [New npm dependency DSL](js-project-setup.md#new-npm-dependency-dsl).
+
+</tab>
+</tabs>
 
 Because JavaScript modules are usually dynamically typed and Kotlin is a statically typed language, you need to provide
 a kind of adapter. In Kotlin, such adapters are called _external declarations_. For the `is-sorted` package which offers
