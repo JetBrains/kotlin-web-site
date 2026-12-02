@@ -75,18 +75,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .heading {
+        transition: margin-block-end 4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .entered .title {
-        animation: hero-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        animation: hero-enter 4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
     .entered .subtitle {
-        animation: hero-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+        animation: hero-enter 4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 }
 
-@keyframes hero-rise {
+@keyframes hero-enter {
     from {
         opacity: 0;
-        transform: translateY(16px);
     }
 }

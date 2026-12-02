@@ -41,7 +41,7 @@ const CORS_HEADERS = {
     'access-control-allow-headers': 'content-type'
 };
 
-const SUCCESS_TRANSITION_TIMEOUT = 1200;
+const SUCCESS_TRANSITION_TIMEOUT = 2400;
 
 
 async function mockFeedbackEndpoints(page: Page) {

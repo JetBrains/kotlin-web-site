@@ -1,6 +1,3 @@
-<!-- Source: "Kotlin Ambassador Program Terms_25062026.docx" (Version 1.0, Google Doc export).
-     Effective date provided by the program team: 1 December 2026. -->
-
 # Kotlin Ambassador Program Terms
 
 Version 1.0 | Effective: 1 December 2026
