@@ -458,14 +458,15 @@ runtime, so compiling the project isn't enough. To verify the migration:
 | Two exported modules resolve to the same Swift module name                             | Rename one of them with `configure(dependency) { moduleName = "..." }`.                                                   |
 | The compilation of the generated Kotlin bridges fails in your own module               | A declaration uses an unsupported construct. Adjust the Kotlin signature or hide the declaration. Help us fix such cases by reporting them to [YouTrack](https://kotl.in/issue). |
 | The build fails inside the generated code of a dependency                              | Hide the dependency with `configure(dependency, SwiftExportVisibility.HIDDEN)` and expose only the wrappers your Swift code needs from your own module.  |
-| A declaration is missing from the generated Swift code or is marked as unavailable     | Check the Kotlin signature against the [limitations](native-swift-export.md#current-limitations) and adjust it.          |
+| A declaration is missing from the generated Swift code or is marked as unavailable     | Check the Kotlin signature against the [limitations](native-swift-export-setup.md#current-limitations) and adjust it.          |
 | A function of your module fails at runtime with a fatal error                          | The declaration mentions a type from a hidden dependency. Replace it with a wrapper that doesn't expose that type.        |
 | The Swift export worker runs out of memory                                             | Shrink the exported API surface, or raise the memory limit with the `kotlin.native.swiftExportWorkerJvmArgs=-Xmx4g` Gradle property. The default worker heap is `-Xmx1g`. |
 | The Swift package export fails because the Apple targets export different module sets  | Align the exported modules across all Apple targets, as a Swift package has a single module set.                          |
 
 ## What's next
 
-* [Check how Kotlin declarations are mapped to Swift](native-swift-export.md#mappings)
+* [Set up Swift export for your project](native-swift-export-setup.md)
+* [See how Kotlin declarations are mapped to Swift](native-swift-export-mappings.md)
 * [Compare with the Objective-C interop mappings](native-objc-interop.md#mappings)
 * [Learn more about the Swift package export setup](https://kotlinlang.org/docs/multiplatform/multiplatform-spm-export.html)
 * [Explore the sample project with Swift export already set up](https://github.com/Kotlin/swift-export-sample)

@@ -1031,4 +1031,5 @@ See examples in the Swift export sample:
 
 ## What's next
 
-For setup instructions and an overview of Swift export, see [](native-swift-export.md).
+* [Set up Swift export for your project](native-swift-export-setup.md)
+* [Migrate from Objective-C interop to Swift export](native-swift-export-migration-guide.md)
