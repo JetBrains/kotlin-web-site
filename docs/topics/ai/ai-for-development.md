@@ -40,6 +40,17 @@ This page explains the differences between the tools and how they can benefit yo
 IDEs can offer AI-powered features directly in your development environment. You can write, modify, and review
 Kotlin code without leaving the IDE.
 
+### Air in IDEs
+
+[Air in IDEs](https://www.jetbrains.com/air/ides/) is a plugin that provides an environment in JetBrains IDEs
+for working with coding agents. Use it to start agent sessions across projects, follow their progress, and review changes
+with IDE features such as code navigation and inspections. You can comment on a diff and ask an agent to revise its work.
+
+Air allows you to connect compatible agents installed locally on your machine or choose agents from the [ACP registry](https://agentclientprotocol.com/get-started/registry).
+You can also run tasks locally or delegate longer tasks to cloud agents through [Air Teams](https://air.jetbrains.cloud/).
+
+Learn more about [Air in JetBrains IDEs](https://www.jetbrains.com/air/ides/).
+
 ### AI Assistant
 
 [AI Assistant](https://plugins.jetbrains.com/plugin/22282-jetbrains-ai-assistant) provides AI-powered assistance 
@@ -54,17 +65,6 @@ the Agent Client Protocol.
 * AI-assisted code completion and next edit suggestions.
 
 Learn more about [AI assistant integration with JetBrains IDEs](https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html).
-
-### Air in IDEs
-
-[Air in IDEs](https://www.jetbrains.com/air/ides/) is a plugin that provides an environment in JetBrains IDEs
-for working with coding agents. Use it to start agent sessions across projects, follow their progress, and review changes
-with IDE features such as code navigation and inspections. You can comment on a diff and ask an agent to revise its work.
-
-Air allows you to connect compatible agents installed locally on your machine or choose agents from the [ACP registry](https://agentclientprotocol.com/get-started/registry).
-You can also run tasks locally or delegate longer tasks to cloud agents through [Air Teams](https://air.jetbrains.cloud/).
-
-Learn more about [Air in JetBrains IDEs](https://www.jetbrains.com/air/ides/).
 
 ## Use AI agents
 
