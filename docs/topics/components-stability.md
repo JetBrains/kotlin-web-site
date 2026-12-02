@@ -125,6 +125,7 @@ to avoid the accidental use of features that have not been released as stable.
 | klib binaries                                | Stable     | 1.9.20                   | Not including cinterop klibs, see below                                                                                       |
 | cinterop klib binaries                       | Beta       | 1.3.0                    | [Stability of C and Objective-C library import](native-lib-import-stability.md#stability-of-c-and-objective-c-library-import) |
 | CocoaPods integration                        | Stable     | 1.9.20                   |                                                                                                                               |
+| Swift export                        | Beta     | 2.5.0                   |                                                                                                                               |
 
 For more information about the level of support for different targets, see [](native-target-support.md).
 
