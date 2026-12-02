@@ -12,7 +12,7 @@ The standard library declares collection operations in two ways:
 
   Member functions define operations that are essential for a collection type. For example, [`Collection`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-collection/index.html)
   declares the [`isEmpty()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-collection/is-empty.html) function to check if it holds any elements,
-  or [`List`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/index.html) declares the [`get()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/get.html) function for index access.
+  or [`List`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/index.html) declares the [`get()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/get.html) operator function, allowing you to access an element by index using `list[index]` or `list.get(index)`.
 
   When you create your own implementations of collection interfaces, you must implement their member functions.
   To make it easier, use the skeletal implementations of collection interfaces from the

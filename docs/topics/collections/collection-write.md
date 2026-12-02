@@ -15,8 +15,10 @@ For other type-specific operations, see [](list-operations.md) and [](map-operat
 
 ## Add elements
 
-To add a single element to a list or a set, use the [`add()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-list/add.html) function. It appends the specified object to the end
-of the collection:
+To add a single element, use the [`add()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-list/add.html) function. In a list, `add()` appends the element to the end. In a set,
+the iteration order depends on its implementation. For example, sets created with `mutableSetOf()` iterate in insertion order.
+
+The following example appends an element to a list:
 
 ```kotlin
 fun main() {
@@ -32,7 +34,10 @@ fun main() {
 
 To add every element of another object to a list or a set, use the [`addAll()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/add-all.html) function. The argument can be an `Iterable`,
 a `Sequence`, or an `Array`, and its type doesn't have to match the receiver. For example, you can add all items
-of a `Set` to a `List`. If the receiver is a list, `addAll()` preserves the order of the argument:
+of a `Set` to a `List`. If the receiver is a list, `addAll()` preserves the order of the argument. For a set argument,
+this is the iteration order of a set.
+
+The following example appends elements from an array to a list:
 
 ```kotlin
 fun main() {
@@ -76,8 +81,26 @@ Maps address their elements by key, so their write operations follow two rules:
 * You can change values, but you can't change the keys. Once you add an entry, its key is constant.
 * Each key maps to exactly one value. You add and remove whole entries.
 
-To add a new entry to a mutable map, use the [`put()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/put.html) function. In a `LinkedHashMap`, the default map implementation,
-a new entry comes last when you iterate the map. In a sorted map, the order of the keys defines the positions of the new entry:
+To add or update an entry in a mutable map, use `map[key] = value` that calls the `set()` operator function. If the key
+is already in the map, the assignment replaces its value:
+
+```kotlin
+fun main() {
+//sampleStart
+    val numbersMap = mutableMapOf("one" to 1, "two" to 2)
+    // Calls numbersMap.put("three", 3)
+    numbersMap["three"] = 3
+    println(numbersMap)
+    // {one=1, two=2, three=3}
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+Maps created with [`mutableMapOf()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/mutable-map-of.html) iterate in insertion order. On the JVM, the [`sortedMapOf()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/sorted-map-of.html) function
+returns a Java `SortedMap`, which iterates in key order.
+
+To add or update a single entry, use the [`put()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/put.html) function:
 
 ```kotlin
 fun main() {
@@ -121,21 +144,6 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-You can also add or update an entry using the indexed access operator `[]`, a shorthand for `put()`:
-
-```kotlin
-fun main() {
-//sampleStart
-    val numbersMap = mutableMapOf("one" to 1, "two" to 2)
-    // Calls numbersMap.put("three", 3)
-    numbersMap["three"] = 3
-    println(numbersMap)
-    // {one=1, two=2, three=3}
-//sampleEnd
-}
-```
-{kotlin-runnable="true"}
-
 To add a pair or another map to a mutable map, use the [`plusAssign`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/plus-assign.html) (`+=`) operator.
 If a key already exists, `+=` overwrites its value:
 
@@ -167,24 +175,22 @@ For maps with nullable values, you can use the following functions to control ho
 >
 {style="warning"}
 
+The following example calls each function on a separate map with the same initial entry:
+
 ```kotlin
 @OptIn(ExperimentalStdlibApi::class)
 fun main() {
 //sampleStart
-    val mapForNull = mutableMapOf<String, Int?>("one" to null)
-    val mapForMissing = mutableMapOf<String, Int?>("one" to null)
+    val mapForGetOrPut = mutableMapOf<String, Int?>("one" to null)
+    val mapForIfNull = mutableMapOf<String, Int?>("one" to null)
+    val mapForIfMissing = mutableMapOf<String, Int?>("one" to null)
 
-    // Replaces the value if "one" has a null value
-    mapForNull.getOrPutIfNull("one") { 1 }
-
-    println(mapForNull)
-    // {one=1}
-
-    // Keeps the null value because "one" exists in the map
-    mapForMissing.getOrPutIfMissing("one") { 1 }
-
-    println(mapForMissing)
-    // {one=null}
+    println(mapForGetOrPut.getOrPut("one") { 1 })
+    // 1
+    println(mapForIfNull.getOrPutIfNull("one") { 1 })
+    // 1
+    println(mapForIfMissing.getOrPutIfMissing("one") { 1 })
+    // null
 //sampleEnd
 }
 ```
@@ -329,12 +335,8 @@ fun main() {
 
 ## Update elements
 
-Only collections that address their elements by index or key support in-place updates. For sets, updating an element means
-removing one element and adding another, so sets don't have update operations. For maps, use the `put()` function or the
-`[]` operator as described in [](#add-and-update-map-entries).
-
-To replace the element at a specified index in a mutable list, use the [`set()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-list/set.html) function or its operator form `[]`. The
-indices of other elements don't change:
+In a mutable list, you can replace an element at a given index. For that, use the [`set()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-list/set.html) function or its operator
+form `[]`. The indices of other elements don't change:
 
 ```kotlin
 fun main() {
@@ -362,9 +364,21 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
+> To replace an element in:
+>
+>   * Maps, use the `put()` function or the `[]` operator as described in [](#add-and-update-map-entries).
+>   * Sets, [remove the old element](#remove-elements) and [add the new one](#add-elements).
+> 
+{style="tip"}
+
 ## Change collections while iterating
 
 Kotlin provides [`MutableIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-iterator/index.html), which lets you change a collection through its [iterator](iterators.md).
+
+> To traverse the collection, make changes through the mutable iterator you use. If you modify the underlying collection
+> directly during iteration, it can invalidate the iterator and cause `ConcurrentModificationException`.
+>
+{style="note"}
 
 `MutableIterator` extends `Iterator` with the [`remove()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-iterator/remove.html) function, which removes the element returned
 by the last call to the `next()` function:
@@ -406,11 +420,6 @@ fun main() {
 }
 ```
 {kotlin-runnable="true"}
-
-> If you modify a collection in any other way while iterating it, the iterator may fail with a `ConcurrentModificationException`
-> on its next call.
->
-{style="note"}
 
 ## Reorder elements
 
