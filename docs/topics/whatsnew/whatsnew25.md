@@ -38,12 +38,13 @@ graduated to [Stable](components-stability.md#stability-levels-explained) in Kot
 in to use them:
 
 * [Kotlin/Wasm is Stable](#kotlin-wasm-is-stable)
-* [Improved compile-time constants](whatsnew24.md#improved-compile-time-constants)
-* [The `@IntroducedAt` annotation](whatsnew24.md#new-introducedat-annotation-to-generate-version-based-overloads-for-optional-parameters),
+* [Improved compile-time constants](properties.md#compile-time-constants).
+* [The `@IntroducedAt` annotation](java-to-kotlin-interop.md#overloads-generation),
   which generates version-based overloads for optional parameters.
-* [The unused return value checker](unused-return-value-checker.md), which is now enabled by default in `check` mode.
-* [Name-based destructuring](destructuring-declarations.md#name-based-destructuring) in `only-syntax` mode, which is now
-  the default.
+* [The unused return value checker](unused-return-value-checker.md), which is now enabled by default in
+  `check` mode.
+* [Name-based destructuring](https://kotlinlang.org/docs/destructuring-declarations.html#name-based-destructuring) in
+  `only-syntax` mode, which is now the default.
 * [New mathematical constant TAU](#new-mathematical-constant-tau)
 * [New `KCallable.container` property](#retrieving-the-container-of-a-callable-member)
 * [New `ES2020` target](#new-es2020-target)
