@@ -50,7 +50,8 @@ In the following table, there are the minimum and maximum **fully supported** ve
 
 | KGP version   | Gradle min and max versions           | AGP min and max versions                            |
 |---------------|---------------------------------------|-----------------------------------------------------|
-| 2.4.20–2.4.21        | %minGradleVersion%–%maxGradleVersion% | %minAndroidGradleVersion%–%maxAndroidGradleVersion% |
+| 2.5.0         | %minGradleVersion%–%maxGradleVersion% | %minAndroidGradleVersion%–%maxAndroidGradleVersion% |
+| 2.4.20–2.4.21 | 7.6.3–9.7.0                           | 8.5.2–9.3.1                                         |
 | 2.4.0–2.4.10  | 7.6.3–9.5.0                           | 8.5.2–9.1.0                                         |
 | 2.3.20–2.3.21 | 7.6.3–9.3.0                           | 8.2.2–9.0.0                                         |
 | 2.3.10        | 7.6.3–9.0.0                           | 8.2.2–9.0.0                                         |
@@ -89,6 +90,36 @@ methods and properties, and supports all the current Gradle features.
 | 1.7.20–1.7.22 | 6.7.1–7.1.1                           | 3.6.4–7.0.4                                         |
 | 1.7.0–1.7.10  | 6.7.1–7.0.2                           | 3.4.3–7.0.2                                         |
 | 1.6.20–1.6.21 | 6.1.1–7.0.2                           | 3.4.3–7.0.2                                         |
+
+### Apply the Kotlin settings plugin
+
+The Kotlin settings plugin for Gradle helps you configure settings across your root Gradle project and its subprojects 
+from a single location.
+
+The plugin currently only supports configuring the experimental Node.js toolchain service. For more information, see [Configure the Node.js toolchain](js-project-setup.md#node-js-toolchain-provisioning).
+
+To apply the Kotlin settings plugin, add the following to your `settings.gradle(.kts)` file:
+
+<tabs group="build-script">
+<tab title="Kotlin" group-key="kotlin">
+
+```kotlin
+plugins {
+   id("org.jetbrains.kotlin.ecosystem") version "%kotlinVersion%"
+}
+```
+
+</tab>
+<tab title="Groovy" group-key="groovy">
+
+```kotlin
+plugins {
+   id('org.jetbrains.kotlin.ecosystem') version '%kotlinVersion%'
+}
+```
+
+</tab>
+</tabs>
 
 ### Kotlin Gradle plugin data in a project
 

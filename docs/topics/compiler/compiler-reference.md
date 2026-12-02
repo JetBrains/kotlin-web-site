@@ -83,8 +83,9 @@ use newer language features, but you also don't see new errors and deprecations 
 This approach is especially useful for library authors who need to preserve compatibility with older Kotlin versions. 
 For more information, see [Backward compatibility guidelines for library authors](api-guidelines-backward-compatibility.md#choose-compatible-language-and-api-versions).
 
-You can configure one of the latest three stable versions of Kotlin as the language version. For example, Kotlin 2.5.0
-supports language versions as old as 2.2.
+You can configure the latest stable Kotlin version or any of the three previous versions as the language version. 
+For example, Kotlin 2.5.0 supports language versions 2.2 through 2.5. The oldest supported version usually produces
+a deprecation warning. For more information, see [Compatibility options](kotlin-evolution-principles.md#compatibility-options).
 
 If you use an older language version, you also need to use an older API version.
 For more information, see [](#api-version-version).
@@ -151,9 +152,10 @@ Allows using the `returnsNotNull()` function in contracts to assume a non-null r
 
 Allows using the `holdsIn` keyword in contracts to assume that a boolean condition is `true` inside a lambda.
 
-#### -Xallow-returns-result-of
+### -Xallow-pre-17-runtime-jdk
+<primary-label ref="experimental-general"/>
 
-Allows using the `returnsResultOf()` contract so that the unused return value checker can distinguish between results that can be ignored and meaningful results from higher-order functions.
+Suppresses the error that the compiler reports when you run it on a JDK version earlier than 17. Use this option temporarily while upgrading to JDK 17. This option will be removed in Kotlin 2.5.20 when JDK 17 becomes mandatory.
 
 ### -Xallow-reified-type-in-catch
 <primary-label ref="experimental-general"/>
@@ -204,6 +206,18 @@ You can configure the following plugins by their IDs:
 
 This running order controls only the backend of compiler plugins and not the frontend.
 
+### -Xcompanion-blocks
+<primary-label ref="experimental-opt-in"/>
+
+Enables [companion blocks](whatsnew25.md#companion-extensions-and-blocks), allowing you to declare functions and properties accessible through a type's name without
+declaring a companion object.
+
+### -Xcompanion-blocks-and-extensions
+<primary-label ref="experimental-opt-in"/>
+
+Enables [companion extensions and blocks](whatsnew25.md#companion-extensions-and-blocks), allowing you to declare functions, properties, and extensions
+accessible through a type's name without declaring a companion object.
+
 ### -Xdata-flow-based-exhaustiveness
 <primary-label ref="experimental-general"/>
 
@@ -216,6 +230,13 @@ Enables explicit [context arguments](context-parameters.md#pass-context-argument
 
 This lets you resolve overload ambiguity by passing context arguments at the call site.
 
+### -Xfull-value-classes
+<primary-label ref="experimental-general"/>
+
+Enables support for full value classes, including types with multiple properties, abstract value classes, and value objects.
+
+For more information, see [Full value classes](whatsnew25.md#full-value-classes).
+
 ### -Xklib-ir-inliner
 <primary-label ref="experimental-general"/>
 
@@ -226,21 +247,19 @@ The option supports the following modes:
 * `disabled`: disables intra-module inlining for Kotlin/Native, Kotlin/JS, and Kotlin/Wasm.
 * `full`: enables cross-module inlining.
 
-### -Xintrinsic-const-evaluation
-<primary-label ref="experimental-general"/>
-
-Enables [improved compile-time constants](whatsnew24.md#improved-compile-time-constants).
-
 ### -Xname-based-destructuring
 <primary-label ref="experimental-opt-in"/>
 
-Configure how the compiler interprets [destructuring declarations](destructuring-declarations.md#name-based-destructuring) based on property names.
+Configure the compiler to use position-based or name-based destructuring for parenthesized short-form [destructuring declarations](destructuring-declarations.md).
 
 The option supports the following modes:
 
-* `only-syntax`: enables the explicit form of name-based destructuring without changing the behavior of existing destructuring declarations.
-* `name-mismatch`: reports warnings when position-based destructuring in data classes uses variable names that don't match the property names.
-* `complete`: enables short-form name-based destructuring with parentheses and continues supporting position-based destructuring with square bracket syntax.
+* `only-syntax`: uses position-based destructuring for parenthesized short-form declarations (default).
+* `name-mismatch`: uses position-based destructuring for parenthesized short-form declarations and reports warnings when variable names used for data classes don't match their property names.
+* `complete`: uses name-based destructuring for parenthesized short-form declarations.
+
+The default `only-syntax` mode enables the explicit form of name-based destructuring, which is [Stable](components-stability.md#stability-levels-explained).
+The `name-mismatch` and `complete` modes are [Experimental](components-stability.md#stability-levels-explained) and require opt-in.
 
 ### -Xphases-to-dump-before
 <primary-label ref="experimental-general"/>
@@ -258,13 +277,18 @@ kotlinc -Xrepl
 ```
 
 ### -Xreturn-value-checker
-<primary-label ref="experimental-general"/>
 
 Configure how the compiler [reports ignored results](unused-return-value-checker.md):
 
-* `disable`: disables the unused return value checker (default).
-* `check`: enables the checker and reports warnings for ignored results from marked functions.
+* `check`: enables the checker and reports warnings for ignored results from marked functions (default).
 * `full`: enables the checker, treats all functions in your project as marked, and reports warnings for ignored results.
+* `disable`: disables the unused return value checker.
+
+### -Xstrict-equality-for-structural-classes
+<primary-label ref="experimental-opt-in"/>
+
+Enables strict equality checks for structural classes, reporting comparisons that always return `false` (for `==`) or `true`
+(for `!=`), based on the known types of the operands.
 
 ### Warning management
 
@@ -371,7 +395,7 @@ Use a custom JDK home directory to include into the classpath if it differs from
 
 Specify the target version of the generated JVM bytecode. Limit the API of the JDK in the classpath to the specified Java version. 
 Automatically sets [`-jvm-target version`](#jvm-target-version).
-Possible values are `1.8`, `9`, `10`, ..., `26`.
+Possible values are `1.8`, `9`, `10`, ..., `28`.
 
 > This option is [not guaranteed](https://youtrack.jetbrains.com/issue/KT-29974) to be effective for each JDK distribution.
 >
@@ -389,7 +413,7 @@ Control how functions declared in interfaces are compiled to default methods on 
 
 ### -jvm-target _version_
 
-Specify the target version of the generated JVM bytecode. Possible values are `1.8`, `9`, `10`, ..., `26`.
+Specify the target version of the generated JVM bytecode. Possible values are `1.8`, `9`, `10`, ..., `28`.
 The default value is `%defaultJvmTargetVersion%`.
 
 ### -java-parameters
@@ -517,7 +541,6 @@ Add variable and function names that you declared in Kotlin code into the source
 | `fully-qualified-names` | Variable names and fully qualified function names are added.  | `com.example.kjs.playground.main` |
 | `no`                    | No variable or function names are added.                      | N/A                               |
 
-
 ### -source-map-prefix
 
 Add the specified prefix to paths in the source map.
@@ -532,10 +555,29 @@ Generate JS files for the specified ECMA version.
 Allow [implementing Kotlin interfaces](whatsnew2320.md#implementing-kotlin-interfaces-from-javascript-typescript)
 exported with the `@JsExport` annotation from JavaScript/TypeScript.
 
+### -Xdts-use-unknown-instead-of-any
+<primary-label ref="experimental-general"/>
+
+Generate the TypeScript [`unknown`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type)
+type in `.d.ts` declaration files for `dynamic`, `Any`, and implicitly exported types.
+
 ### -Xes-long-as-bigint
 
 Enable support for the JavaScript `BigInt` type to represent Kotlin `Long` values when compiling to modern JavaScript (ES2020).
 This option is required for the `es5` and `es2015` targets only. The `es2020` target enables this option by default.
+
+### -Xexport-kdoc
+<primary-label ref="experimental-general"/>
+
+Copy [KDoc](kotlin-doc.md) comments from exported Kotlin declarations into the generated `.d.ts` declaration files.
+
+### -Xinteger-division-check
+<primary-label ref="experimental-general"/>
+
+Enable a runtime check for integer division by zero. The operation throws an `ArithmeticException` error
+instead of silently returning `0`.
+
+The check adds a comparison to every integer division, so it comes with a small runtime overhead.
 
 ### -Xsuspend-lambda-exporting
 <primary-label ref="experimental-general"/>
