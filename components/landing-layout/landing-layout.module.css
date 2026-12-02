@@ -1,7 +1,21 @@
+.topMenuLight.topMenuLight {
+    box-shadow: inset 0 -1px 0 0 #e6e6e8;
+}
+
 .contentWrapper {
     background: #000000;
 }
 
 .contentWrapperLight {
     background: #ffffff;
+}
+
+.footerLight.footerLight {
+    background: #ffffff;
+    border-top: 1px solid #e6e6e8;
+}
+
+/* The shared footer's wordmark has a fixed white fill; its symbol keeps its brand colors. */
+.footerLight [aria-label='jetbrains.com link'] svg > path:first-child {
+    fill: #000000;
 }

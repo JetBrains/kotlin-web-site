@@ -20,6 +20,8 @@
 
 .button {
     margin-top: 32px;
+    align-self: center;
+    justify-self: start;
 }
 
 .submitted {

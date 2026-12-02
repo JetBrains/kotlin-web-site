@@ -1,6 +1,6 @@
 [//]: # (title: Get started with Kotlin/Wasm and Compose Multiplatform)
 
-<primary-label ref="beta"/> 
+<web-summary>Create and run a web app with Kotlin/Wasm and Compose Multiplatform in IntelliJ IDEA, then build and publish it as a website.</web-summary>
 
 This tutorial demonstrates how to run a [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 
 app with [](wasm-overview.md) in IntelliJ IDEA and generate artifacts you can publish as a website.
@@ -58,8 +58,7 @@ Generate your project's artifacts to publish on a website:
 1. Open the **Gradle** tool window by selecting **View** | **Tool Windows** | **Gradle**.
 2. In **WasmDemo** | **Tasks** | **kotlin browser**, select and run the **wasmJsBrowserDistribution** task.
 
-   > You need at least Java 11 as your Gradle JVM for the tasks to load successfully.
-   > For Compose Multiplatform projects in general, we recommend Java 17 or later.
+   > You need at least Java 17 as your Gradle JVM for the tasks to load successfully.
    >
    {style="note"}
 

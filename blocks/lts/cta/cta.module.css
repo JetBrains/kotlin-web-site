@@ -1,0 +1,70 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.cta {
+    overflow: hidden;
+    background: #f0ebfb;
+}
+
+.content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.copy {
+    position: relative;
+    z-index: 1;
+}
+
+.text {
+    max-width: 600px;
+    margin: 24px 0 32px;
+}
+
+.artwork {
+    position: absolute;
+    right: -120px;
+    bottom: -180px;
+    width: 600px;
+    pointer-events: none;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: rotate(-32deg);
+}
+
+@media (--ktl-tl-down) {
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        padding-bottom: 220px;
+    }
+
+    .artwork {
+        right: -64px;
+        bottom: -220px;
+        width: 500px;
+    }
+}
+
+@media (--ktl-ml-down) {
+    .content {
+        padding-top: 56px;
+        padding-bottom: 220px;
+    }
+
+    .artwork {
+        right: -96px;
+        bottom: -200px;
+        width: 420px;
+    }
+
+    .button {
+        width: 100%;
+    }
+}
