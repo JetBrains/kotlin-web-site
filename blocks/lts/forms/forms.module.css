@@ -1,0 +1,92 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.result {
+    padding: 24px;
+    border: 1px solid #d9ccf5;
+    border-radius: 12px;
+    background: #f5f2ff;
+}
+
+.formContent {
+    margin-top: 32px;
+}
+
+.result p {
+    margin: 8px 0 0;
+}
+
+.fields {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.required {
+    margin-bottom: 24px;
+    padding: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.submit {
+    justify-self: start;
+}
+
+@media (--ktl-ml-down) {
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .submit {
+        width: 100%;
+    }
+
+}
+
+.selectField {
+    min-width: 0;
+}
+
+.teamSize {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.sizeOptions {
+    margin-top: 8px;
+}
+
+.sizeOptions > fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.sizeOptions :global([data-rs-internal='radio-button-list__menu']) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sizeOptions :global(label) {
+    width: auto;
+    padding: 4px 6px;
+    border: 1px solid #d4d4d9;
+    border-radius: 16px;
+}
+
+.fieldLabel {
+    color: #19191c;
+    font-weight: 400;
+}

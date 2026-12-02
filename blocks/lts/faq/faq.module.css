@@ -1,0 +1,29 @@
+.section {
+    border-top: 1px solid #e6e6e8;
+}
+
+.questions {
+    margin-top: 32px;
+}
+
+.answer {
+    max-width: 800px;
+    padding-bottom: 16px;
+}
+
+.answer p {
+    margin: 0 0 16px;
+}
+
+.inlineLink {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .questions > [data-rs-internal='collapse__collapse'] > [data-rs-internal],
+    .questions > [data-rs-internal='collapse__collapse'] > button > svg {
+        transition: none;
+    }
+}
