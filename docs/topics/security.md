@@ -26,7 +26,7 @@ post a message directly to our [issue tracker](https://youtrack.jetbrains.com/ne
 
 For more information on how our responsible disclosure process works, see the [JetBrains Coordinated Disclosure Policy](https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/).
 
-## Kotlin Security FAQ: Protobuf vulnerabilities in Kotlin artifacts
+## Kotlin security FAQ: Protobuf vulnerabilities in Kotlin artifacts
 <!-- Separate when another entry added  -->
 
 ### Why do security scanners report Protobuf vulnerabilities in Kotlin artifacts?
@@ -37,7 +37,7 @@ CVEs associated with this Protobuf version.
 Two of these CVEs affect Kotlin. Both require attacker-controlled classes on the classpath and can slow down metadata parsing,
 resulting in a denial of service.
 
-Other commonly reported Protobuf CVEs affect code that Kotlin doesn't use or have already been fixed in Kotlin's fork.
+Other commonly reported Protobuf CVEs affect code that Kotlin doesn't use or are already fixed in Kotlin's fork.
 
 ### Which Protobuf CVEs currently affect Kotlin?
 
@@ -51,7 +51,7 @@ Neither vulnerability leads to data corruption, remote code execution, or other 
 
 **Workaround:** Avoid using untrusted classes as dependencies.
 
-### Which reported Protobuf CVEs don't currently affect Kotlin?
+### Which reported Protobuf CVEs _don't _ currently affect Kotlin?
 
 * [CVE-2024-7254](https://nvd.nist.gov/vuln/detail/CVE-2024-7254) was fixed in Kotlin's Protobuf fork in Kotlin 2.3 (see [KT-80597](https://youtrack.jetbrains.com/issue/KT-80597)).
   Security scanners may still report this CVE for the fixed copy. Some artifacts still depend on an older version of 
@@ -64,10 +64,10 @@ Neither vulnerability leads to data corruption, remote code execution, or other 
 
 ### Why can't Kotlin update Protobuf to a newer version?
 
-Updating Protobuf would require significant compatibility and implementation changes. For technical details,
+Updating Protobuf requires significant compatibility and implementation changes. For technical details,
 see [the explanation in KT-74258](https://youtrack.jetbrains.com/issue/KT-74258/IR-Bump-Protobuf-compiler-version#focus=Change-27-12595819.0-0).
 
-The long term plan is to replace the Protobuf dependency in the compiler, `kotlin-reflect`, and `kotlin-metadata-jvm` 
+The long-term plan is to replace the Protobuf dependency in the compiler, `kotlin-reflect`, and `kotlin-metadata-jvm` 
 with a custom generator optimized for Kotlin's use cases. Follow these YouTrack issues to get the latest updates on this work:
 
 * [KT-80594: Implement a custom protobuf generator](https://youtrack.jetbrains.com/issue/KT-80594)
@@ -95,5 +95,5 @@ These include `kotlin-compiler`, `kotlin-compiler-embeddable`, `kotlin-daemon`, 
 This version of `kotlin-reflect` is affected by [CVE-2024-7254](https://nvd.nist.gov/vuln/detail/CVE-2024-7254).
 Exploitation requires attacker-controlled classes on the classpath.
 
-**Workaround:** If your project embeds the Kotlin compiler or uses Kotlin scripting through `main-kts` or JSR-223,
+**Workaround:** If your project embeds the Kotlin compiler or uses Kotlin scripting through `kotlin-main-kts` or JSR-223,
 add an explicit dependency on `kotlin-reflect` version 2.3 or later.
