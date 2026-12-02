@@ -191,7 +191,7 @@ export const ContactForm: FC = () => (
         title="Discuss a paid subscription"
         intro="Talk to the Kotlin team about your required coverage, supported versions, upgrade constraints, and support period. We’ll review your needs together and discuss whether paid support is a fit."
     >
-        <Form formId={FORM_ID} submitter={submitter} submitMessage={SubmitMessage} sendMarketingData={false}>
+        <Form formId={FORM_ID} submitter={submitter} submitMessage={SubmitMessage}>
             <ContactFields />
         </Form>
     </FormLayout>
