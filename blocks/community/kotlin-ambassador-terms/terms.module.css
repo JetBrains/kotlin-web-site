@@ -1,0 +1,9 @@
+@import "@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss";
+
+.section {
+    padding-block: var(--ktl-box-page-m, 72px) var(--ktl-box-page-l, 96px);
+
+    @media (--ktl-ms) {
+        padding-block: var(--ktl-box-page-s, 64px);
+    }
+}
