@@ -39,6 +39,7 @@ export type LandingLayoutProps = {
     footerTheme?: Theme;
     forceDarkTopMenu?: boolean;
     hideTopMenu?: boolean;
+    noindex?: boolean;
 } & NavigationProps;
 
 export const LandingLayout: FC<LandingLayoutProps> = ({
@@ -52,6 +53,7 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
     footerTheme = 'dark',
     forceDarkTopMenu = false,
     hideTopMenu = false,
+    noindex = false,
     mobileOverview = true,
     ...navigationProps
 }) => {
@@ -99,9 +101,11 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
             <Head>
                 <title>{title}</title>
 
+                {noindex && <meta name="robots" content="noindex, nofollow" />}
+
                 <meta property="og:title" content={title} />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content={siteUrl + router.pathname} />
+                <meta property="og:url" content={canonicalUrl} />
 
                 {description && <meta name="description" content={description} />}
 
