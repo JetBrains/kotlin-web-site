@@ -13,6 +13,7 @@ export function Hero() {
     const [accepted, setAccepted] = useState(false);
     const [invitationGone, setInvitationGone] = useState(false);
     const titleRef = useRef<HTMLHeadingElement>(null);
+    const titleGroupRef = useRef<HTMLDivElement>(null);
 
     const handleAccepted = useCallback(() => setAccepted(true), []);
 
@@ -20,7 +21,12 @@ export function Hero() {
         if (!accepted) return;
 
         const timer = setTimeout(() => setInvitationGone(true), INVITATION_EXIT_TIMEOUT);
-        titleRef.current?.focus();
+        titleRef.current?.focus({ preventScroll: true });
+
+        titleGroupRef.current?.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'center'
+        });
 
         return () => clearTimeout(timer);
     }, [accepted]);
@@ -46,7 +52,10 @@ export function Hero() {
                             Kotlin Ambassadors Program
                         </h2>
                     </div>
-                    <div className={cn(styles.titleGroup, accepted && styles.entered)}>
+                    <div
+                        ref={titleGroupRef}
+                        className={cn(styles.titleGroup, accepted && styles.entered)}
+                    >
                         {accepted ? (
                             <>
                                 <h1

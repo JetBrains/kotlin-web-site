@@ -45,7 +45,9 @@ const submitter: Submitter = async function submitter(formData) {
 };
 
 
-export const INVITATION_EXIT_TIMEOUT = 600;
+// Must exceed the collapse duration in invitation.module.css (1s), or the card
+// is unmounted mid-animation.
+export const INVITATION_EXIT_TIMEOUT = 2000;
 
 interface InvitationProps {
     accepted: boolean;

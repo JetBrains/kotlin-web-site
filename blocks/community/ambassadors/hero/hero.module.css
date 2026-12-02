@@ -98,8 +98,6 @@
 .cardTitle {
     margin: 0;
     margin-block-end: var(--ktl-box-section-l, 48px);
-    /* min-height: 3em;
-    min-height: 2lh; */
 }
 
 .cardText {
