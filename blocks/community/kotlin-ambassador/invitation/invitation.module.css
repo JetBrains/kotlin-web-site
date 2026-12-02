@@ -58,13 +58,11 @@
     margin-block-end: 0;
 }
 
-/* The design stacks the two checkboxes flush, without the field gap. */
 .fields > *:nth-child(4) {
     margin-block-end: 0;
 }
 
 @media (--ktl-ds-only) {
-    /* On Desktop S the form card is wider than the intro text. */
     .formCard {
         width: 824px;
     }
@@ -124,12 +122,18 @@
 .leaving .gradientCard {
     overflow: hidden;
     min-height: 0;
+    padding-block: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .collapse {
         transition:
-            grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            grid-template-rows 1s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Must stay equal to the rows duration above, or the padding floor returns mid-way. */
+    .gradientCard {
+        transition: padding 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
