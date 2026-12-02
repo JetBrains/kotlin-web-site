@@ -561,6 +561,36 @@ doesn't affect application developers.
 
 Please share your feedback and report any problems in [YouTrack](https://kotl.in/issue).
 
+### Incremental compilation of common code for JVM targets
+<primary-label ref="experimental-opt-in"/>
+<secondary-label ref="multiplatform"/>
+
+Kotlin 2.5.0 introduces experimental incremental compilation for common code that targets the JVM within the same module.
+
+Previously, when you changed common code in a multiplatform module with JVM or Android targets,
+Gradle recompiled the whole module non-incrementally.
+This was necessary because, during incremental compilation,
+`commonMain` could incorrectly see declarations from platform source sets such as `jvmMain`,
+so incremental builds could produce different results from clean builds.
+
+Now, the compiler keeps track of which source set each declaration comes from.
+When you change common code, only the affected files are recompiled,
+and common code still can't see platform-specific declarations.
+As a result, incremental builds behave the same as clean builds, while staying fast.
+
+To try it out, add the following property to your `gradle.properties` file:
+
+```properties
+kotlin.jvm.enableIncrementalCompilationOfCommonSources=true
+```
+
+For JVM and Android targets, this feature enables incremental recompilation of affected files in the module where the common code changed.
+If the change also affects a dependent module,
+the [new experimental compilation scheme](#new-experimental-compilation-scheme-for-kotlin-multiplatform)
+makes sure that incremental recompilation is correct.
+
+We'd appreciate your feedback in [YouTrack](https://kotl.in/issue).
+
 ## Kotlin/Native
 
 Kotlin 2.5.0 adds support for Xcode 27 and promotes Swift export to Beta with a new Gradle DSL and SwiftPM package
