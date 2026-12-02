@@ -1588,6 +1588,11 @@ This section highlights important breaking changes and deprecations. For a compl
 
 ## Security vulnerability fixes
 
+> To track security fixes across Kotlin and its ecosystem in one place, subscribe to the new [Kotlin Security Newsletter](https://kotlinlang.org/security-newsletter/).
+> For more information, see our [blog post](https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter/).
+>
+{style="note"}
+
 As of Kotlin 2.5.0:
 
 * We've fixed four security issues. For more information, see the
