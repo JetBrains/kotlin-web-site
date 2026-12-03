@@ -434,7 +434,7 @@ For example, if you have:
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += listOf("-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
+    freeCompilerArgs += listOf("-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
 }
 ```
 
@@ -444,7 +444,7 @@ kotlinOptions {
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += ["-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
+    freeCompilerArgs += ["-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
 }
 ```
 
@@ -460,7 +460,7 @@ Migrate to:
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(listOf("-Xcontext-receivers", "-Xinline-classes"))
+        freeCompilerArgs.addAll(listOf("-Xcontext-parameters", "-Xinline-classes"))
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -474,7 +474,7 @@ kotlin {
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(["-Xcontext-receivers", "-Xinline-classes"])
+        freeCompilerArgs.addAll(["-Xcontext-parameters", "-Xinline-classes"])
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
