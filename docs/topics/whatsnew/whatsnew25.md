@@ -1232,17 +1232,13 @@ Previously, such declarations appeared as `any` on the TypeScript side, which di
 usage. With the `unknown` type, TypeScript requires users to narrow the value before use, so errors surface at compile
 time rather than at runtime.
 
-To opt in, add the `-Xdts-use-unknown-instead-of-any` compiler option to your `build.gradle.kts` file:
+To opt in, add the `-Xdts-use-unknown-instead-any` compiler option to your `build.gradle.kts` file:
 
 ```kotlin
 kotlin {
     js {
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    freeCompilerArgs.add("-Xdts-use-unknown-instead-of-any")
-                }
-            }
+        compilerOptions {
+            freeCompilerArgs.add("-Xdts-use-unknown-instead-any")
         }
     }
 }
@@ -1260,7 +1256,7 @@ It now generates the following TypeScript declaration:
 
 ```typescript
 // TypeScript
-declare function parseConfig(raw: unknown): unknown;
+declare function parseConfig(raw: unknown): NonNullable<unknown>;
 ```
 
 Because the change affects the generated declarations, library users may need to add explicit type checks.
@@ -1285,12 +1281,8 @@ The new check is [Experimental](components-stability.md#stability-levels-explain
 ```kotlin
 kotlin {
     js {
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    freeCompilerArgs.add("-Xinteger-division-check")
-                }
-            }
+        compilerOptions {
+            freeCompilerArgs.add("-Xinteger-division-check")
         }
     }
 }
