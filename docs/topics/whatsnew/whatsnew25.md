@@ -925,7 +925,7 @@ follows:
 * Location specifiers like `file:`, `git:`, or tarball URLs can't be merged, so the plugin reports them in a single
   diagnostic that lists every conflict and its source set.
 
-For more information, see [New npm dependency DSL](js-project-setup.md#new-npm-dependency-dsl).
+For more information, see [npm dependencies](js-project-setup.md#npm-dependencies).
 
 ### New default Node.js version
 <secondary-label ref="js"/>

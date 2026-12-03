@@ -311,7 +311,7 @@ the dependency. The following functions map npm declarations to `package.json` f
 To learn more about which situations each type of dependency is best suited for, see the official
 [npm documentation for `package.json`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json).
 
-The functions also support lazy declarations. A version can be a `Provider<String>`. For local packages,
+The functions also support lazy declarations and accept `Provider<String>` versions. For local packages,
 `npm()`, `npmDev()`, and `npmOptional()` accept a `File` location.
 
 > The `npmDevDirectory()` and `npmOptionalDirectory()` functions are [Experimental](components-stability.md#stability-levels-explained)
