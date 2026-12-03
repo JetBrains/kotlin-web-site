@@ -884,7 +884,7 @@ in GitHub.
    }
    ```
 
-   As you can see, npm dependencies can be added to a Kotlin/JS project by using the `npm()` function in the dependencies
+   As you can see, npm dependencies can be added to a Kotlin/JS project by using the `npm()` function in the `dependencies`
    block of the corresponding source set. The Gradle plugin then takes care of downloading and installing these dependencies for you.
    To do so, it uses its own bundled installation of the [Yarn](https://yarnpkg.com/) package manager.
 

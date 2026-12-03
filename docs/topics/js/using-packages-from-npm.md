@@ -22,7 +22,7 @@ kotlin {
 }
 ```
 
-The new DSL is available starting with Kotlin 2.5.0. For more information, see [New npm dependency DSL](js-project-setup.md#npm-dependencies).
+The new DSL is available starting with Kotlin 2.5.0. For more information, see [npm dependencies](js-project-setup.md#npm-dependencies).
 
 </tab>
 <tab title="Old DSL" group-key="old-npm">
