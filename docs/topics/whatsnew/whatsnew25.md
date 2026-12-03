@@ -48,6 +48,7 @@ in to use them:
 * [New mathematical constant TAU](#new-mathematical-constant-tau)
 * [New `KCallable.container` property](#retrieving-the-container-of-a-callable-member)
 * [New `ES2020` target](#new-es2020-target)
+* [New DSL for declaring npm dependencies](#new-dsl-for-declaring-npm-dependencies)
 * [New Kotlin settings plugin for Gradle](#new-kotlin-settings-plugin)
 
 ## New features {id=new-experimental-features}
@@ -69,7 +70,6 @@ and [Experimental](components-stability.md#stability-levels-explained) status:
 * [A new DSL for browser testing for Kotlin/Wasm](#new-dsl-for-browser-testing)
 * [New compilation scheme for Kotlin Multiplatform](#new-experimental-compilation-scheme-for-kotlin-multiplatform)
 * [New publication format for Kotlin Multiplatform libraries](#new-publication-format-for-kotlin-multiplatform-libraries)
-* [New DSL for declaring npm dependencies](#new-dsl-for-declaring-npm-dependencies)
 * [New Node.js toolchain provisioning](#new-node-js-toolchain-provisioning)
 * [New DSL properties for the unused return value checker](#new-dsl-properties-for-the-unused-return-value-checker)
 
@@ -833,7 +833,7 @@ The new DSL for browser testing is in active development. We would appreciate yo
 
 ## Kotlin/JS
 
-Kotlin 2.5.0 adds the `es2020` compilation target, a new experimental DSL for npm dependencies, Node.js toolchain improvements, and a
+Kotlin 2.5.0 adds the `es2020` compilation target, a new DSL for npm dependencies, Node.js toolchain improvements, and a
 new TypeScript generation schema.
 
 ### New ES2020 target
@@ -857,11 +857,10 @@ kotlin {
 ```
 
 ### New DSL for declaring npm dependencies
-<primary-label ref="experimental-opt-in"/>
 <secondary-label ref="js"/>
 
-Kotlin 2.5.0 introduces a dedicated experimental DSL for declaring npm dependencies directly, with an option to specify
-versions and local packages lazily.
+Kotlin 2.5.0 introduces a dedicated DSL for declaring npm dependencies directly, with an option to specify versions and
+local packages lazily.
 
 Besides the improved UX, the new DSL stops the plugin from relying on deprecated internal Gradle APIs, improves
 configuration avoidance, and lays the groundwork for
@@ -875,7 +874,7 @@ internal Gradle APIs and the configuration type had no effect: `implementation`,
 behaved identically. With the new DSL, resolution of npm dependencies no longer depends on Gradle configurations.
 
 The new DSL allows you to declare npm dependencies directly in the `dependencies {}` block of a source set. The function
-you call determines which field of the generated `package.json` file the dependency ends up in:
+you call decides which field of the generated `package.json` file the dependency ends up in:
 
 ```kotlin
 kotlin {
@@ -901,7 +900,7 @@ consistency:
 | `peerNpm()`           | `npmPeer()`     | Doesn't support file-based dependencies. |
 
 The new functions also accept `Provider<String>` versions. For local packages, `npm()`, `npmDev()`, and `npmOptional()`
-accept `File` locations. Only `npmDevDirectory()` and `npmOptionalDirectory()` accept `Provider<Directory>` locations.
+accept `File` locations.
 
 For example, you can use a Gradle version catalog for npm dependency versions:
 
@@ -923,7 +922,6 @@ A compilation now collects the npm declarations from all source sets it uses, su
 follows:
 
 * Identical declarations are deduplicated.
-* Different version ranges for the same package are combined into an npm intersection range, such as `"^1.0.0 >=1.1.0"`.
 * Location specifiers like `file:`, `git:`, or tarball URLs can't be merged, so the plugin reports them in a single
   diagnostic that lists every conflict and its source set.
 
@@ -953,9 +951,8 @@ The toolchain runs in a Gradle build service shared by the whole build, which:
 
 * Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without
   configuring Gradle repositories.
-* Installs the distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. You can
-  change the directory with the `kotlin.user.home` Gradle property. Each version and platform is downloaded once and
-  reused by all builds on the machine, including builds that run in parallel.
+* Installs the distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Each version
+  and platform is downloaded once and reused by all builds on the machine, including builds that run in parallel.
 * Sets up an installation only when a task needs a Node.js executable.
 
 Previously, the plugin set up Node.js through the root project: subprojects used it at configuration time, and the
