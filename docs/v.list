@@ -31,7 +31,7 @@
 
     <var name="lombokVersion" value="9.8.3"/>
 
-    <var name="kotlinxBrowserVersion" value="0.5.0"/>
+    <var name="kotlinxBrowserVersion" value="0.6.0"/>
 
     <var name="kotlinxHtmlVersion" value="0.12.0"/>
 
