@@ -1,6 +1,5 @@
 package references
 
-import BuildParams.DOKKA_TEMPLATES_VERSION
 import common.extensions.isProjectPlayground
 import common.extensions.scriptGenerateSitemap
 import jetbrains.buildServer.configs.kotlin.BuildStep
@@ -14,7 +13,6 @@ import templates.SCRIPT_PATH
 import vcsRoots.KotlinLangOrg
 
 const val DEFAULT_DOKKA_PATH = "build/dokka/htmlMultiModule"
-private const val DOKKA_SPACE_REPO = "https://maven.pkg.jetbrains.space/kotlin/p/dokka/dev/"
 
 abstract class BuildApiPages(
     apiId: String,
@@ -22,7 +20,7 @@ abstract class BuildApiPages(
     pagesRoot: String = DEFAULT_DOKKA_PATH,
 
     stepDropSnapshot: BuildSteps.() -> BuildStep? = { scriptDropSnapshot() },
-    stepDokkaVersionSync: BuildSteps.() -> BuildStep? = { scriptDokkaVersionSync() },
+    stepFixMavenRepositories: BuildSteps.() -> BuildStep? = { scriptFixMavenRepositories() },
     stepBuildHtml: BuildSteps.() -> BuildStep? = { scriptBuildHtml() },
     stepNoRobots: BuildSteps.(pagesRoot: String) -> BuildStep? = { pagesRoot -> scriptNoRobots(pagesRoot) },
     stepCopyDokkaApiResult: BuildSteps.(appId: String, pagesRoot: String) -> BuildStep? = { appId, pagesRoot ->
@@ -46,7 +44,6 @@ abstract class BuildApiPages(
 
     params {
         param("release.tag", releaseTag)
-        param("DOKKA_TEMPLATES_VERSION", DOKKA_TEMPLATES_VERSION)
     }
 
     triggers {
@@ -63,7 +60,7 @@ abstract class BuildApiPages(
 
     steps {
         stepDropSnapshot()?.also { step -> step(step) }
-        stepDokkaVersionSync()?.also { step -> (step) }
+        stepFixMavenRepositories()?.also { step -> step(step) }
         stepBuildHtml()?.also { step -> step(step) }
         stepNoRobots(pagesRoot)?.also { step -> step(step) }
         stepCopyDokkaApiResult(apiId, pagesRoot)?.also { step -> step(step) }
@@ -75,16 +72,21 @@ abstract class BuildApiPages(
 })
 
 
-fun scriptDokkaVersionSync(init: ScriptBuildStep.() -> Unit = {}): BuildStep = ScriptBuildStep {
-    id = "step-dokka-version-sync-id"
-    name = "Sync dokka version with main repository templates"
+fun scriptFixMavenRepositories(init: ScriptBuildStep.() -> Unit = {}): BuildStep = ScriptBuildStep {
+    id = "step-fix-maven-repositories-id"
+    name = "Fix maven repositories"
     dockerImage = "debian"
     // language=bash
     scriptContent = """
         #!/bin/bash
-        sed -i -E "s/^(dokka_version|dokkaVersion)=.+/\1=%DOKKA_TEMPLATES_VERSION%/gi" ./gradle.properties
-        find . -name "*.gradle.kts" -exec sed -i -E "s|mavenCentral|maven(url = \"$DOKKA_SPACE_REPO\")\nmavenCentral|" {} \;
-        find . -name "*.gradle" -exec sed -i -E "s|mavenCentral|maven \{ url \"$DOKKA_SPACE_REPO\" \}\nmavenCentral|" {} \;
+        # Migrate maven.pkg.jetbrains.space repositories to packages.jetbrains.team (verified live mappings)
+        find . \( -name "*.gradle.kts" -o -name "*.gradle" \) -exec sed -i -E \
+            -e "s|maven\.pkg\.jetbrains\.space/kotlin/p/dokka/dev|packages.jetbrains.team/maven/p/kt/dokka-dev|g" \
+            -e "s|maven\.pkg\.jetbrains\.space/kotlin/p/dokka/test|packages.jetbrains.team/maven/p/kt/dokka-test|g" \
+            -e "s|maven\.pkg\.jetbrains\.space/kotlin/p/kotlin/dev|packages.jetbrains.team/maven/p/kt/dev|g" \
+            -e "s|maven\.pkg\.jetbrains\.space/kotlin/p/kotlin/bootstrap|packages.jetbrains.team/maven/p/kt/bootstrap|g" \
+            -e "s|maven\.pkg\.jetbrains\.space/kotlin/p/kotlinx/maven|packages.jetbrains.team/maven/p/kotlinx-team-infra/maven|g" \
+            {} +
     """.trimIndent()
 }.apply(init)
 
