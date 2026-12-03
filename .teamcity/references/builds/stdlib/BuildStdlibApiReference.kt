@@ -1,10 +1,12 @@
 package references.builds.stdlib
 
 import BuildParams.CORE_API_BUILD_ID
+import common.extensions.isProjectPlayground
 import common.extensions.scriptGenerateSitemap
 import jetbrains.buildServer.configs.kotlin.AbsoluteId
 import jetbrains.buildServer.configs.kotlin.BuildType
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
+import jetbrains.buildServer.configs.kotlin.triggers.finishBuildTrigger
 import references.scriptNoRobots
 import templates.SCRIPT_PATH
 import vcsRoots.KotlinLangOrg
@@ -17,6 +19,14 @@ object BuildStdlibApiReference : BuildType({
 
     vcs {
         root(KotlinLangOrg, "$SCRIPT_PATH/")
+    }
+
+    triggers {
+        finishBuildTrigger {
+            buildType = CORE_API_BUILD_ID
+            successfulOnly = true
+            enabled = !isProjectPlayground()
+        }
     }
 
     artifactRules = """
