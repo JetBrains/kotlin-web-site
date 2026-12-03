@@ -9,6 +9,22 @@ lets you specify packages you want to import from npm. Let's consider the import
 In your Gradle build file, declare npm dependencies in the `dependencies {}` block of the corresponding source set:
 
 <tabs group="npm-dsl">
+<tab title="Kotlin 2.5.0 and later" group-key="new-dsl">
+
+```kotlin
+kotlin {
+    sourceSets {
+        jsMain.dependencies {
+            // ...
+            npm("is-sorted", "^1.0.5")
+        }
+    }
+}
+```
+
+The new DSL is available starting with Kotlin 2.5.0. For more information, see [New npm dependency DSL](js-project-setup.md#npm-dependencies).
+
+</tab>
 <tab title="Old DSL" group-key="old-npm">
 
 ```kotlin
@@ -23,23 +39,6 @@ kotlin {
     }
 }
 ```
-
-</tab>
-<tab title="New DSL" group-key="new-npm">
-
-```kotlin
-kotlin {
-    sourceSets {
-        jsMain.dependencies {
-            // ...
-            npm("is-sorted", "^1.0.5")
-        }
-    }
-}
-```
-
-The new DSL is [Experimental](components-stability.md#stability-levels-explained) and available starting with Kotlin 2.5.0.
-For more information, see [New npm dependency DSL](js-project-setup.md#new-npm-dependency-dsl).
 
 </tab>
 </tabs>
