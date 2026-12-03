@@ -5,13 +5,13 @@
 <vars>
 
     <!-- Kotlin -->
-    <var name="kotlinVersion" value="2.4.21"/>
-    <var name="kotlinReleaseDate" value="October 8, 2026"/>
-    <var name="kotlinLatestUrl" value="https://github.com/JetBrains/kotlin/releases/tag/v2.4.21"/>
-    <var name="kotlinLatestWhatsnew" value="whatsnew2420.md"/>
+    <var name="kotlinVersion" value="2.5.0"/>
+    <var name="kotlinReleaseDate" value="December 2, 2026"/>
+    <var name="kotlinLatestUrl" value="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0"/>
+    <var name="kotlinLatestWhatsnew" value="whatsnew25.md"/>
 
-    <var name="languageVersion" value="2.4"/>
-    <var name="apiVersion" value="2.4"/>
+    <var name="languageVersion" value="2.5"/>
+    <var name="apiVersion" value="2.5"/>
 
     <!-- Kotlin EAP -->
     <var name="kotlinEapVersion" value="2.5.0-RC2"/>
@@ -21,35 +21,35 @@
     <var name="coroutinesVersion" value="1.11.0"/>
     <var name="coroutinesEapVersion" value="1.11.0"/>
 
-    <var name="serializationVersion" value="1.11.0"/>
+    <var name="serializationVersion" value="1.13.0"/>
 
     <var name="dateTimeVersion" value="0.8.0"/>
 
-    <var name="lincheckVersion" value="3.7"/>
+    <var name="lincheckVersion" value="4.0"/>
 
-    <var name="ktorVersion" value="3.5.2"/>
+    <var name="ktorVersion" value="3.6.2"/>
 
-    <var name="lombokVersion" value="9.5.0"/>
+    <var name="lombokVersion" value="9.8.3"/>
 
     <var name="kotlinxBrowserVersion" value="0.5.0"/>
 
     <var name="kotlinxHtmlVersion" value="0.12.0"/>
 
-    <var name="sqlDelightVersion" value="2.3.2"/>
+    <var name="sqlDelightVersion" value="2.4.1"/>
 
-    <var name="kotlinxIoVersion" value="0.9.1"/>
-    <var name="okioVersion" value="3.16.2"/>
+    <var name="kotlinxIoVersion" value="0.9.3"/>
+    <var name="okioVersion" value="3.18.2"/>
 
     <!-- Gradle, KGP, AGP -->
-    <var name="minGradleVersion" value="7.6.3" type="string"/>
-    <var name="maxGradleVersion" value="9.7.0" type="string"/>
+    <var name="minGradleVersion" value="8.14" type="string"/>
+    <var name="maxGradleVersion" value="9.8.1" type="string"/>
 
-    <var name="minAndroidGradleVersion" value="8.5.2" type="string"/>
-    <var name="maxAndroidGradleVersion" value="9.3.1" type="string"/>
+    <var name="minAndroidGradleVersion" value="8.8.2" type="string"/>
+    <var name="maxAndroidGradleVersion" value="9.4.1" type="string"/>
 
-    <var name="gradleVersion" value="9.7.0" type="string"/>
-    <var name="gradleLanguageVersion" value="KOTLIN_2_4" type="string"/>
-    <var name="gradleApiVersion" value="KOTLIN_2_4" type="string"/>
+    <var name="gradleVersion" value="9.8.1" type="string"/>
+    <var name="gradleLanguageVersion" value="KOTLIN_2_5" type="string"/>
+    <var name="gradleApiVersion" value="KOTLIN_2_5" type="string"/>
 
     <!-- Maven -->
     <var name="mavenPluginVersion" value="3.15.0" type="string"/>
@@ -59,11 +59,12 @@
     <var name="kspVersion" value="2.3.12"/>
 
     <!-- Spring -->
-    <var name="springBootSupportedKotlinVersion" value="2.3.21"/>
-    <var name="springBootVersion" value="4.1.1"/>
+    <var name="springBootSupportedKotlinVersion" value="2.4.21"/>
+    <var name="springBootVersion" value="4.2.0"/>
 
     <!-- Other -->
     <var name="defaultJvmTargetVersion" value="1.8"/>
+    <var name="defaultNodeJsVersion" value="24.22.1"/>
 
     <var name="jvmLTSVersionSupportedByKotlin" value="17"/>
 
@@ -71,10 +72,10 @@
     <var name="webpackPreviousMajorVersion" value="4"/>
 
     <var name="foojayResolver" value="1.0.0"/>
-    <var name="jctoolsVersion" value="3.3.0"/>
+    <var name="jctoolsVersion" value="4.0.7"/>
 
-    <var name="dokkaVersion" value="2.2.0"/>
+    <var name="dokkaVersion" value="2.3.0"/>
 
-    <var name="xcode" value="26"/>
+    <var name="xcode" value="27"/>
 
 </vars>

@@ -4,7 +4,7 @@
 
 <tldr>
     <p>Latest Kotlin version: <strong>%kotlinVersion%</strong></p>
-    <p>See <a href="%kotlinLatestWhatsnew%">What's new in Kotlin 2.4.20</a> and find the bug fix details in the <a href="%kotlinLatestUrl%">changelog</a>.</p>
+    <p>See <a href="%kotlinLatestWhatsnew%">What's new in Kotlin 2.5.0</a><!-- and find the bug fix details in the <a href="%kotlinLatestUrl%">changelog</a>-->.</p>
 </tldr>
 
 This page explains the Kotlin release cycle and the different types of releases we ship. It also includes details
@@ -35,8 +35,8 @@ new features before they are released. For more information, see [Participate in
 
 Here is the approximate schedule for upcoming stable Kotlin releases:
 
-* **2.5.0**: Planned for December 2026
 * **2.5.20**: Planned for March 2027
+* **2.6.0**: Planned for June 2027
 
 ## Update to a new Kotlin version
 
@@ -131,8 +131,8 @@ If we discover a security vulnerability that affects the Kotlin standard library
 * A bug fix release based on the latest Kotlin release in the release line that includes the security fix.
 * Bug fix releases for every release line within its active support window.
 
-For example, if we discover a security vulnerability and the latest Kotlin release is Kotlin 2.4.20, we release a bug fix
-version for Kotlin 2.4.20 only. We don't release a bug fix version for Kotlin 2.4.0.
+For example, if we discover a security vulnerability and the latest Kotlin release is Kotlin 2.5.20, we release a bug fix
+version for Kotlin 2.5.20 only. We don't release a bug fix version for Kotlin 2.5.0.
 
 The following table lists all Kotlin releases and their support windows:
 
@@ -142,6 +142,19 @@ The following table lists all Kotlin releases and their support windows:
         <th>Release date</th>
         <th>End of support</th>
         <th>Latest release</th>
+    </tr>
+    <tr>
+        <td><strong>2.5</strong>
+        </td>
+        <td>
+            <p>December 2, 2026</p>
+        </td>
+        <td>
+            <p>June 2, 2028</p>
+        </td>
+        <td>
+            <p>2.5.0</p>
+        </td>
     </tr>
     <tr>
         <td><strong>2.4</strong>
@@ -175,6 +188,16 @@ The following table lists details of previous Kotlin releases:
     <tr>
         <th>Build info</th>
         <th>Build highlights</th>
+    </tr>
+    <tr>
+        <td><strong>2.5.0</strong>
+            <p>Released: <strong>December 2, 2026</strong></p>
+            <p><a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0" target="_blank">Release on GitHub</a></p>
+        </td>
+        <td>
+            <p>A language release featuring Stable Kotlin/Wasm, both new and stable language features, tooling updates, performance improvements for different platforms, and important fixes.</p>
+            <p>Learn more about Kotlin 2.5.0 in <a href="whatsnew25.md" target="_blank">What's new in Kotlin 2.5.0</a>.</p>
+        </td>
     </tr>
     <tr>
         <td><strong>2.4.21</strong>

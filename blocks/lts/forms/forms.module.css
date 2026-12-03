@@ -84,6 +84,7 @@
     padding: 4px 6px;
     border: 1px solid #d4d4d9;
     border-radius: 16px;
+    overflow: hidden;
 }
 
 .fieldLabel {
