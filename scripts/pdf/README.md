@@ -2,6 +2,8 @@
 
 Generates a PDF version of the Kotlin documentation using Node.js and Vivliostyle CLI.
 
+After rendering, the PDF is compacted with the MuPDF JavaScript library already bundled as a Vivliostyle dependency. The output uses PDF 1.7 and compressed object streams; no additional CLI tool or dependency is required. The rendered PDF is replaced only after compaction succeeds.
+
 ## Quick Start
 
 ```bash
@@ -28,7 +30,7 @@ This reduces generation time from ~5 minutes to seconds.
 ## How It Works
 
 1. **Step 1** (`scripts/dist/pdf/`): Combines all documentation pages into `dist/docs/pdf.html`
-2. **Step 2** (`scripts/pdf/generate-pdf.js`): Converts HTML to PDF with Vivliostyle
+2. **Step 2** (`scripts/pdf/generate-pdf.js`): Converts HTML with Vivliostyle, then compacts the result with MuPDF
 
 Step 2 includes:
 - Server-side syntax highlighting (Prism.js)
@@ -41,6 +43,7 @@ Step 2 includes:
 ```
 scripts/pdf/
 ├── generate-pdf.js   # Main entry point
+├── compact-pdf.js    # Compact PDF output with Vivliostyle's MuPDF dependency
 ├── toc.js            # ToC generation
 ├── highlight.js      # Syntax highlighting
 ├── cover.js          # Cover page
