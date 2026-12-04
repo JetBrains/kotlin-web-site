@@ -46,7 +46,7 @@ object BuildParams {
     addV1Version("2.2.0", VCS.branch("2.2.0"))
     addV1Version("2.3.0", VCS.branch("chernenko/2.3.0-kotlinlang-release"))
     addV2Version("2.4.0", VCS.branch("chernenko/ktl-4571-kotlin-inheretence-240"))
-    addV2Version("2.4.20", VCS.branch("2.4.20"))
+    addV2Version("2.4.20", VCS.branch("chernenko/2.4.20-kotlinlang-release"))
     addVersion("2.5.0", VCS.branch("chernenko/2.5.0-kotlinlang-release"))
   }
 
