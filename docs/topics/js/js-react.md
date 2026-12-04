@@ -29,24 +29,28 @@ concepts behind React may help you understand some sample code, but it is not st
    * Dependencies and tasks in the `build.gradle.kts` file:
    
    ```kotlin
-   dependencies {
-       // React, React DOM + Wrappers
-       implementation(enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:1.0.0-pre.430"))
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-react")
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-react-dom")
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // React, React DOM + Wrappers
+               implementation(enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:2026.11.5"))
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-react")
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-react-dom")
    
-       // Kotlin React Emotion (CSS)
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-emotion")
+               // Kotlin React Emotion (CSS)
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-emotion")
    
-       // Video Player
-       implementation(npm("react-player", "^2.12.0"))
+               // Video Player
+               npm("react-player", "^2.12.0")
    
-       // Share Buttons
-       implementation(npm("react-share", "^4.4.1"))
+               // Share Buttons
+               npm("react-share", "^4.4.1")
    
-       // Coroutines & serialization
-       implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
-       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+               // Coroutines & serialization
+               implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:%coroutinesEapVersion%")
+               implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:%serializationVersion%")
+           }
+       }
    }
    ```
 
@@ -868,16 +872,20 @@ in GitHub.
 1. Check the `build.gradle.kts` file. The `react-player` package should be already included:
 
    ```kotlin
-   dependencies {
-       // ...
-       // Video Player
-       implementation(npm("react-player", "^2.12.0"))
-       // ...
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // ...
+               // Video Player
+               npm("react-player", "^2.12.0")
+               // ...
+           }
+       }
    }
    ```
 
    As you can see, npm dependencies can be added to a Kotlin/JS project by using the `npm()` function in the `dependencies`
-   block of the build file. The Gradle plugin then takes care of downloading and installing these dependencies for you.
+   block of the corresponding source set. The Gradle plugin then takes care of downloading and installing these dependencies for you.
    To do so, it uses its own bundled installation of the [Yarn](https://yarnpkg.com/) package manager.
 
 2. To use the JavaScript package from inside the React application, it's necessary to tell the Kotlin compiler what to
@@ -943,11 +951,15 @@ an off-the-shelf React component for this as well, for example, [react-share](ht
 1. Check the `build.gradle.kts` file. This npm library should already be included:
 
    ```kotlin
-   dependencies {
-       // ...
-       // Share Buttons
-       implementation(npm("react-share", "^4.4.1"))
-       // ...
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // ...
+               // Share Buttons
+               npm("react-share", "^4.4.1")
+               // ...
+           }
+       }
    }
    ```
 
@@ -1055,7 +1067,7 @@ dependencies {
     // . . .
 
     // Coroutines & serialization
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:%coroutinesEapVersion%")
 }
 ```
 
@@ -1079,7 +1091,7 @@ these types of conversions from JSON strings to Kotlin objects.
        // . . .
 
        // Serialization
-       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:%serializationVersion%")
    }
    ```
 
