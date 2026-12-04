@@ -11,8 +11,8 @@ import {
 
 import styles from './badge.module.css';
 
-// The badge kit zip is hosted with the program assets (KTL-5273).
-const BADGE_URL = '/images/community/ambassadors/ambassador-brand-assets.zip';
+// The badge kit zip is a separate download from the program brand-assets kit (KTL-5273).
+const BADGE_URL = '/images/community/ambassadors/ambassador-badge.zip';
 
 export function Badge() {
     const textCn = useTextStyles();
