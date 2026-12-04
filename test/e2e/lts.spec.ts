@@ -402,14 +402,19 @@ for (const viewport of [
             expect(unexpectedRequests).toEqual([]);
         });
 
-        test('opens the Kotlin Security Newsletter signup from the LTS banner', async ({ page }) => {
-            const link = lts.newsletter.getByRole('link', { name: 'Track Kotlin security fixes' });
+        test('opens the newsletter in a new tab and lets readers return to LTS', async ({ page, context }) => {
+            const link = lts.newsletter.getByRole('link', { name: 'Track Kotlin security fixes (opens in a new tab)' });
 
-            await expect(link).toHaveAttribute('href', '/security-newsletter/');
-            await link.click();
-            await expect(page).toHaveURL('/security-newsletter/');
-            await expect(page.getByRole('heading', { level: 1, name: 'Kotlin Security Newsletter' })).toBeVisible();
-            await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
+            const [newsletter] = await Promise.all([context.waitForEvent('page'), link.click()]);
+            await expect(page).toHaveURL('/lts/');
+            await expect(newsletter).toHaveURL('/security-newsletter/');
+            await expect(newsletter.getByRole('heading', { level: 1, name: 'Kotlin Security Newsletter' })).toBeVisible();
+            await expect(newsletter.getByRole('textbox', { name: 'Email address' })).toBeVisible();
+
+            const hero = newsletter.getByRole('region', { name: 'Kotlin Security Newsletter' });
+            await hero.getByRole('link', { name: 'Kotlin Long-Term Security Support', exact: true }).click();
+            await expect(newsletter).toHaveURL('/lts/');
+            await expect(newsletter.getByRole('heading', { level: 1 })).toHaveText('Kotlin Long-Term Security Support');
         });
 
         test('section navigation reveals the process and closes the mobile menu', async ({ page }) => {
