@@ -478,8 +478,8 @@ In the code above, the secondary constructor delegates to the primary constructo
 passing `name` and the `age` value converted to an integer. `this` refers to the current instance, so `this.age` accesses
 the `age` property of the instance being created.
 
-In Kotlin, secondary constructors must delegate to the primary constructor. This delegation ensures that all primary 
-constructor initialization logic is executed before any secondary constructor logic runs. 
+If the class has a primary constructor, every secondary constructor must delegate to it, directly or indirectly. This 
+delegation ensures that all primary constructor initialization logic is executed before any secondary constructor logic runs. 
 
 Constructor delegation can be: 
 * **Direct**, where the secondary constructor calls the primary constructor immediately.
@@ -593,6 +593,54 @@ class Person private constructor() { /*...*/ }
 
 Class inheritance in Kotlin allows you to create a new class (derived class) from an existing class (base class), 
 inheriting its properties and functions while adding or modifying behavior.
+
+If the derived class has a primary constructor, the base class must be initialized in that primary constructor 
+according to its parameters.
+
+If the derived class has no primary constructor, each [secondary constructor](#secondary-constructors) must initialize 
+the base class itself. Use the `super` keyword with the base class constructor arguments, or delegate to another 
+constructor that does:
+
+```kotlin
+// Base class open for inheritance
+open class Person(val name: String) {
+    init {
+        println("Person $name created")
+    }
+}
+
+// Derived class with no primary constructor
+class Student : Person {
+    var school: String
+
+    // Secondary constructor that initializes 
+    // the base class with the super keyword
+    constructor(name: String) : super(name) {
+        school = "Unknown"
+    }
+
+    // Secondary constructor that delegates to the other
+    // secondary constructor, which calls the super class
+    constructor(name: String, school: String) : this(name) {
+        this.school = school
+    }
+}
+
+fun main() {
+    val alice = Student("Alice")
+    // Person Alice created
+    println(alice.school)
+    // Unknown
+
+    val bob = Student("Bob", "Engineering University")
+    // Person Bob created
+    println(bob.school)
+    // Engineering University
+}
+```
+{kotlin-runnable="true" id="class-super-constructor"}
+
+Different secondary constructors can call different constructors of the base class.
 
 For detailed information about inheritance hierarchies and how to use the `open` keyword, see the [Inheritance](inheritance.md) section.
 
