@@ -49,21 +49,27 @@ test.describe('Kotlin Security Newsletter', () => {
         await expect(page.getByTestId('top-menu')).toHaveCount(0);
         await expect(main.getByRole('heading', { level: 1 })).toHaveText(NEWSLETTER_TITLE);
 
-        await expect(main.getByText(/^A free email digest from the Kotlin team/)).toHaveCount(0);
-
         const coverage = main.getByRole('region', { name: 'What you’ll get' });
+        await expect(
+            coverage.getByText(
+                'A monthly email digest to help you find the security fixes that matter to your Kotlin projects',
+                { exact: true }
+            )
+        ).toBeVisible();
         await expect(coverage.getByRole('listitem').getByRole('heading')).toHaveText([
             'Kotlin ecosystem security updates',
             'JVM security news relevant to Kotlin',
             'Kotlin security events',
         ]);
         await expect(coverage.getByRole('listitem').first()).toContainText(
-            'Fixed CVEs, affected versions, and dependency updates for Kotlin, the kotlinx libraries, Ktor, and Exposed.'
+            'Fixed CVEs, affected versions, and dependency updates for Kotlin, the kotlinx libraries, Ktor, and Exposed'
         );
 
         const resources = main.getByRole('region', { name: 'More Kotlin security resources' });
-        await expect(resources.getByRole('listitem')).toHaveCount(2);
-        await expect(resources.getByText('Kotlin LTS', { exact: true })).toHaveCount(0);
+        await expect(resources.getByRole('listitem')).toHaveCount(3);
+        await expect(
+            resources.getByRole('listitem').first().getByRole('link', { name: 'Kotlin Long-Term Security Support' })
+        ).toHaveAttribute('href', '/lts/');
         await expect(resources.getByRole('link', { name: 'Public security support policy' })).toHaveAttribute(
             'href',
             'https://kotlinlang.org/docs/releases.html#standard-library-security-support'
@@ -204,7 +210,7 @@ test.describe('Kotlin Security Newsletter on a small screen', () => {
 test.describe('Kotlin Security Newsletter without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('keeps the signup disabled and explains how to enable it', async ({ page }) => {
+    test('keeps the signup disabled and the LTS link usable', async ({ page }) => {
         await page.goto(SIGNUP_PATH);
         const form = getForm(page);
         await expect(form.getByRole('textbox', { name: 'Email address' })).toBeDisabled();
@@ -212,5 +218,9 @@ test.describe('Kotlin Security Newsletter without JavaScript', () => {
         const fallback = form.locator('noscript');
         await expect(fallback).toBeVisible();
         expect(await fallback.textContent()).toBe('Enable JavaScript to use this form.');
+
+        const resources = page.getByRole('region', { name: 'More Kotlin security resources' });
+        await resources.getByRole('link', { name: 'Kotlin Long-Term Security Support', exact: true }).click();
+        await expect(page).toHaveURL('/lts/');
     });
 });

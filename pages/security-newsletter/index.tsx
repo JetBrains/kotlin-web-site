@@ -5,45 +5,52 @@ import { createTextCn } from '@rescui/typography';
 
 import { NewsletterForm } from '@/blocks/kotlin-security-newsletter/newsletter-form';
 import styles from '@/blocks/kotlin-security-newsletter/newsletter.module.css';
+import { LTS_URL } from '@/blocks/lts/constants';
 import { LandingLayout } from '@/components/landing-layout/landing-layout';
 import cubeGraphics from '@/public/images/state-of-kotlin-2026/deco-cube.webp';
 import sphereGraphics from '@/public/images/state-of-kotlin-2026/deco-sphere.webp';
 
 const TITLE = 'Kotlin Security Newsletter';
+const LTS_TITLE = 'Kotlin Long-Term Security Support';
 const DESCRIPTION =
-    'A free email digest from the Kotlin team to help you find the security fixes that matter to your projects.';
+    'A monthly email digest to help you find the security fixes that matter to your Kotlin projects';
 const textCn = createTextCn('light');
 
 const COVERAGE = [
     {
         title: 'Kotlin ecosystem security updates',
         description:
-            'Fixed CVEs, affected versions, and dependency updates for Kotlin, the kotlinx libraries, Ktor, and Exposed.',
+            'Fixed CVEs, affected versions, and dependency updates for Kotlin, the kotlinx libraries, Ktor, and Exposed',
     },
     {
         title: 'JVM security news relevant to Kotlin',
         description:
-            'When a JDK vulnerability or a compromised dependency affects Kotlin projects, we’ll explain what’s affected and link to any published fix or workaround.',
+            'When a JDK vulnerability or a compromised dependency affects Kotlin projects, we’ll explain what’s affected and link to any published fix or workaround',
     },
     {
         title: 'Kotlin security events',
         description:
-            'We’ll occasionally share details about invite-only online or in-person sessions, including the topic and how to join.',
+            'We’ll occasionally share details about invite-only online or in-person sessions, including the topic and how to join',
     },
 ];
 
 const RESOURCES = [
     {
+        title: LTS_TITLE,
+        href: LTS_URL,
+        description: 'A paid subscription that delivers targeted security fixes for your Kotlin stack',
+    },
+    {
         title: 'Public security support policy',
         href: 'https://kotlinlang.org/docs/releases.html#standard-library-security-support',
         description:
-            'The Kotlin standard library for the JVM receives 18 months of security support per release line, starting with Kotlin 2.4.',
+            'The Kotlin standard library for the JVM receives 18 months of security support per release line, starting with Kotlin 2.4',
     },
     {
         title: 'How to report a Kotlin vulnerability',
         href: 'https://kotlinlang.org/docs/security.html',
         description:
-            'Follow the instructions to report a potential vulnerability privately through YouTrack or by email.',
+            'Follow the instructions to report a potential vulnerability privately through YouTrack or by email',
     },
 ];
 
@@ -60,6 +67,9 @@ export default function KotlinSecurityNewsletter() {
                 <section className={styles.hero} aria-labelledby="newsletter-title">
                     <div className={cn('ktl-layout-v2', 'ktl-layout--center', styles.container, styles.heroContent)}>
                         <div>
+                            <a href={LTS_URL} className={cn(textCn('rs-text-2'), textCn('rs-link'), styles.ltsLink)}>
+                                {LTS_TITLE}
+                            </a>
                             <h1 id="newsletter-title" className={cn(textCn('rs-hero'), styles.title)}>
                                 {TITLE}
                             </h1>
@@ -87,6 +97,9 @@ export default function KotlinSecurityNewsletter() {
                         <h2 id="newsletter-coverage" className={cn(textCn('rs-h2'), styles.heading)}>
                             What you’ll get
                         </h2>
+                        <p className={cn(textCn('rs-text-1', { hardness: 'average' }), styles.sectionDescription)}>
+                            {DESCRIPTION}
+                        </p>
                         <ul className={styles.items} role="list">
                             {COVERAGE.map(({ title, description }) => (
                                 <li key={title} className={styles.card}>
