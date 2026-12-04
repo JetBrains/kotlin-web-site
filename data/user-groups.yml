@@ -289,10 +289,10 @@
 - section: Asia
   anchorId: asia
   groups:
-- name: Kotlin Developer Group Pune
-  country: India
-  url: https://www.linkedin.com/company/kotlinpune/
-  position:
+  - name: Kotlin Developer Group Pune
+    country: India
+    url: https://www.linkedin.com/company/kotlinpune/
+    position:
     lat: 18.4989690
     lng: 73.7738079
   - name: Kotlin User Group Jaipur
