@@ -1,6 +1,9 @@
 @import "@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss";
 
 .links {
+    position: relative;
+    z-index: 1;
+
     padding-block-end: var(--ktl-box-page-l, 96px);
     background: var(--amb-color-accent-3);
 }
