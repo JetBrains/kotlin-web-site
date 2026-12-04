@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import Image from 'next/image';
 import cn from 'classnames';
 import { Button } from '@rescui/button';
-import { ArrowRightIcon } from '@rescui/icons';
+import { ArrowTopRightIcon } from '@rescui/icons';
 import { useTextStyles } from '@rescui/typography';
 
 import { NEWSLETTER_URL } from '../constants';
@@ -31,7 +31,10 @@ export const Newsletter: FC = () => {
                 <Button
                     mode="classic"
                     href={NEWSLETTER_URL}
-                    icon={<ArrowRightIcon />}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Track Kotlin security fixes (opens in a new tab)"
+                    icon={<ArrowTopRightIcon aria-hidden="true" />}
                     iconPosition="right"
                     className={styles.action}
                 >
