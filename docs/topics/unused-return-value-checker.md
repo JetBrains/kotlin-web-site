@@ -107,7 +107,7 @@ In the default `check` mode, the checker reports ignored results only from marke
 {style="note"}
 
 To mark your own code, use the [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/) annotation.
-You can apply it to a file, class, or function depending on the scope you want the checker to cover.
+You can apply it to a file or a class depending on the scope you want the checker to cover.
 
 For example, you can mark an entire file:
 
