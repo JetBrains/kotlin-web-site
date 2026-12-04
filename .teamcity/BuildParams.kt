@@ -42,12 +42,12 @@ object BuildParams {
   const val KOTLINX_METADATA_TITLE = KOTLINX_METADATA_ID
 
   val KGP_REFERENCE = KotlinGradleAPI {
-    addV1Version("2.1.20", VCS.branch("whyoleg/dokka2-sync"))
+    addV1Version("2.1.20", VCS.branch("chernenko/2.1.20-kotlinlang-release"))
     addV1Version("2.2.0", VCS.branch("2.2.0"))
-    addV1Version("2.3.0", VCS.branch("2.3.0"))
+    addV1Version("2.3.0", VCS.branch("chernenko/2.3.0-kotlinlang-release"))
     addV2Version("2.4.0", VCS.branch("chernenko/ktl-4571-kotlin-inheretence-240"))
     addV2Version("2.4.20", VCS.branch("2.4.20"))
-    addVersion("2.5.0", VCS.branch("chernenko/fix-kgp-docs-template-versioning"))
+    addVersion("2.5.0", VCS.branch("chernenko/2.5.0-kotlinlang-release"))
   }
 
   val API_COMPOSE = ComposeMultiplatformCore {
