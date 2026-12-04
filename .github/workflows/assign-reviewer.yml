@@ -1,0 +1,76 @@
+name: Assign TWr reviewer
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+      exclude:
+        description: Comma-separated logins to exclude
+        required: false
+
+permissions:
+  pull-requests: write
+  issues: write
+  contents: read
+
+concurrency:
+  group: assign-reviewer-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  assign:
+    if: >-
+      github.repository == 'JetBrains/kotlin-web-site' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.issue.pull_request && startsWith(github.event.comment.body, '/reassign')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Work out which PR, and whether this is a re-roll
+        id: ctx
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request)
+              echo "pr=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+              echo "force=0" >> "$GITHUB_OUTPUT"
+              echo "exclude=" >> "$GITHUB_OUTPUT"
+              ;;
+            issue_comment)
+              echo "pr=${{ github.event.issue.number }}" >> "$GITHUB_OUTPUT"
+              echo "force=1" >> "$GITHUB_OUTPUT"
+              printf 'exclude=%s\n' \
+                "$(printf '%s' "$COMMENT" | grep -oE '@[A-Za-z0-9-]+' | tr -d '@' | paste -sd, -)" \
+                >> "$GITHUB_OUTPUT"
+              ;;
+            workflow_dispatch)
+              echo "pr=${{ inputs.pr }}" >> "$GITHUB_OUTPUT"
+              echo "force=1" >> "$GITHUB_OUTPUT"
+              echo "exclude=${{ inputs.exclude }}" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
+      - name: Assign
+        env:
+          GH_TOKEN: ${{ secrets.ORG_MEMBERS_PR_WRITE_PAT }}
+          PR_NUMBER: ${{ steps.ctx.outputs.pr }}
+          FORCE: ${{ steps.ctx.outputs.force }}
+          EXCLUDE: ${{ steps.ctx.outputs.exclude }}
+
+          TEAM_SLUG: kotlin-technical-writing
+
+          DRY_RUN: "1"
+        run: node .github/scripts/pick-reviewer.mjs
