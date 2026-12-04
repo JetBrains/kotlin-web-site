@@ -31,8 +31,8 @@ object BuildParams {
   const val KOTLINX_COLLECTIONS_IMMUTABLE_ID = "kotlinx.collections.immutable"
   const val KOTLINX_COLLECTIONS_IMMUTABLE_TITLE = KOTLINX_COLLECTIONS_IMMUTABLE_ID
 
-  const val KOTLIN_RELEASE_TAG = "2.5.0"
-  const val KOTLIN_RELEASE_LABEL = KOTLIN_RELEASE_TAG
+  const val KOTLIN_RELEASE_TAG = "chernenko/2.5.0-kotlinlang-release"
+  const val KOTLIN_RELEASE_LABEL = "2.5.0"
 
   const val CORE_API_BUILD_ID = "Kotlin_KotlinRelease_250_LibraryReferenceLatestDocs"
   const val CORE_API_TITLE = "Core API"
