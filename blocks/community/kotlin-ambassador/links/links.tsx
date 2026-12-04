@@ -7,7 +7,7 @@ import { useTextStyles } from '@rescui/typography';
 import styles from './links.module.css';
 
 // The Terms and Code of Conduct URLs come from the program doc; the Brand Assets
-// kit is hosted with the program assets (KTL-5273).
+// kit is the program logo kit, hosted with the site assets (KTL-5273).
 const LINKS = [
     { id: 'terms', title: 'Terms and Conditions', href: '/community/kotlin-ambassador-terms/' },
     { id: 'conduct', title: 'Code of Conduct', href: 'https://github.com/jetbrains#code-of-conduct' },
