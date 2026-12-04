@@ -20,6 +20,7 @@ const BENEFITS = [
 ];
 
 const BRAND_ASSETS_URL = '/images/community/ambassadors/ambassador-brand-assets.zip';
+const BADGE_URL = '/images/community/ambassadors/ambassador-badge.zip';
 
 const LINKS = [
     { title: 'Terms and Conditions', href: '/community/kotlin-ambassador-terms/' },
@@ -187,8 +188,26 @@ test.describe('Kotlin Ambassador welcome page', () => {
     test('badge card offers the badge kit and keeps its decoration', async ({ page }) => {
         await expect(page.getByTestId('kotlin-ambassador-badge-title')).toHaveText('Let the community know');
         await expect(page.getByTestId('kotlin-ambassador-badge-button')).toHaveText('Get your badge');
-        await expect(page.getByTestId('kotlin-ambassador-badge-button')).toHaveAttribute('href', BRAND_ASSETS_URL);
+        await expect(page.getByTestId('kotlin-ambassador-badge-button')).toHaveAttribute('href', BADGE_URL);
         await expect(page.getByTestId('kotlin-ambassador-badge-decoration').locator('img')).toHaveCount(3);
+    });
+
+    test('offers the badge and the brand assets as separate downloads', async ({ page }) => {
+        const badgeHref = await page.getByTestId('kotlin-ambassador-badge-button').getAttribute('href');
+        const assetsHref = await page
+            .getByTestId('kotlin-ambassador-link')
+            .filter({ hasText: 'Brand Assets' })
+            .getAttribute('href');
+
+        // The badge and the program brand assets are different kits (KTL-5273).
+        expect(badgeHref).toBe(BADGE_URL);
+        expect(assetsHref).toBe(BRAND_ASSETS_URL);
+
+        // Both kit zips are actually served by the site.
+        const responses = await Promise.all([page.request.get(BADGE_URL), page.request.get(BRAND_ASSETS_URL)]);
+        for (const response of responses) {
+            expect(response.status()).toBe(200);
+        }
     });
 
     test('footer links list the program resources', async ({ page }) => {
