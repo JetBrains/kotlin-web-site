@@ -365,6 +365,7 @@ for (const viewport of [
                 Role__c: 'Individual Contributor',
                 country: 'Germany',
                 Number_of_Developers__c: '26-50',
+                marketingData: { origin: page.url() },
                 mktoPersonNotes: 'Upgrade timing',
                 privacyConsent: true,
                 privacyConsentType: ['mkt.general.user-intention'],

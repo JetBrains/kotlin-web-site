@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { GrammarPage } from './page';
-import { checkScreenshot } from '../../utils';
+import { checkScreenshot, onlyIn } from '../../utils';
 import { MICRO_ANIMATION_TIMEOUT_LONG } from '../visual-constants';
 
 test.describe('Grammar: support', () => {
     test('Should redirect from .html to clean URL', async ({ page }) => {
+        onlyIn(['live'], 'Redirects are part of the live site');
         await page.goto('/docs/reference/grammar.html');
 
         await expect(page).toHaveURL('/grammar/');
@@ -14,6 +15,7 @@ test.describe('Grammar: support', () => {
     });
 
     test('Should redirect from nested URL', async ({ page }) => {
+        onlyIn(['live'], 'Redirects are part of the live site');
         await page.goto('/docs/reference/grammar/');
 
         await expect(page).toHaveURL('/grammar/');

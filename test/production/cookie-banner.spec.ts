@@ -1,7 +1,7 @@
 import { expect, test as base } from '@playwright/test';
-import { createCookieBannerContext, getUserAgent, removeHeadlessUserAgent, skipNonProduction } from '../utils';
+import { createCookieBannerContext, onlyIn } from '../utils';
 
-skipNonProduction('Cookie banner only on production');
+onlyIn(['live'], 'Cookie banner only on production');
 
 const test = base.extend({
     page: async ({ browser }, use) => {

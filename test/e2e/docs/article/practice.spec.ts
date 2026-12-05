@@ -1,5 +1,5 @@
 import { expect, Page, test } from '@playwright/test';
-import { checkScreenshot, skipProduction, testSelector } from '@/test/utils';
+import { checkScreenshot, onlyIn, testSelector } from '@/test/utils';
 import { ELEMENT_PADDING_OFFSET, RESOLUTIONS } from '../../visual-constants';
 import { WebHelpPage } from '../page';
 import { bodyOf, buttonOf, deflistIn, expandItem, itemsOf, TEST_PAGE_URL } from './utils';
@@ -7,7 +7,7 @@ import { bodyOf, buttonOf, deflistIn, expandItem, itemsOf, TEST_PAGE_URL } from 
 const exercisesOf = (page: Page) => itemsOf(deflistIn(page, 'practice'));
 
 test.describe('Docs: Test Page practice exercises', async () => {
-    skipProduction();
+    onlyIn(['full'], 'Hidden Writerside fixture (test-page.md) — branch builds only');
 
     test.beforeEach(async ({ page }) => {
         const webHelpPage = new WebHelpPage(page, TEST_PAGE_URL);

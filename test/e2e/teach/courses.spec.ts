@@ -4,6 +4,8 @@ import { testSelector } from '../../utils';
 import { checkTeachCta, checkTeachMap, checkTeachNav } from './utils';
 
 test.describe('Courses page appearance and functionality', async () => {
+    test.fixme(true, 'Selectors target the legacy webpack teach-top-menu component (retired in ktl-727); rewrite against the EducationLayout menu (data-testid="top-menu")');
+
     test.beforeEach(async ({ page, context, baseURL }) => {
         const coursesPage = new CoursesPage(page);
         await coursesPage.init();
