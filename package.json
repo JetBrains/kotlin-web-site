@@ -123,6 +123,7 @@
         "generate-llms-index": "node scripts/llms/generate-llms-index.mjs",
         "generate-redirects": "node scripts/generate-redirect-pages.js",
         "lint": "eslint blocks components pages",
+        "typecheck": "next typegen && tsc --noEmit --incremental false",
         "test": "playwright test test",
         "test:ci": "playwright test test/production test/e2e/grammar/ test/e2e/docs/",
         "test:e2e": "playwright test test/e2e",
