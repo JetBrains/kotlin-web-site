@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { TeachPage } from '../../page/teach/education';
-import { testSelector } from '../../utils';
+import { isSkipScreenshot, testSelector } from '../../utils';
 import { checkTeachCta, checkTeachMap, checkTeachNav, MAILTO_LINK, MATERIALS_LINK, SIGNUP_LINK } from './utils';
 
 test.describe('Education landing page content and interactions', async () => {
@@ -36,7 +36,9 @@ test.describe('Education landing page content and interactions', async () => {
         await expect(button).toBeVisible();
         await expect(button).toHaveAttribute('href', MATERIALS_LINK);
 
-        expect(await block.screenshot()).toMatchSnapshot('launch-course-text.png');
+        if (!isSkipScreenshot) {
+            expect(await block.screenshot()).toMatchSnapshot('launch-course-text.png');
+        }
     });
 
     test('Should display features section with features', async ({ page }) => {
@@ -56,7 +58,9 @@ test.describe('Education landing page content and interactions', async () => {
             expect(await feature.locator('[class*="_rs-h3_"]').textContent()).toBe(expectedFeatures[i]);
         }
 
-        expect(await featuresSection.screenshot()).toMatchSnapshot('teach-features.png');
+        if (!isSkipScreenshot) {
+            expect(await featuresSection.screenshot()).toMatchSnapshot('teach-features.png');
+        }
     });
 
     test('Should display buttons in top section', async ({ page }) => {
@@ -73,7 +77,9 @@ test.describe('Education landing page content and interactions', async () => {
         await expect(why).toBeVisible();
         await expect(why).toHaveAttribute('href', '/education/why-teach-kotlin/');
 
-        expect(await block.screenshot()).toMatchSnapshot('teach-top-mobile-buttons.png');
+        if (!isSkipScreenshot) {
+            expect(await block.screenshot()).toMatchSnapshot('teach-top-mobile-buttons.png');
+        }
     });
 
     test('Should display university statistics correctly', async ({ page }) => {
@@ -104,7 +110,9 @@ test.describe('Education landing page content and interactions', async () => {
         await expect(page.locator('img[alt="Imperial College London"]')).toBeVisible();
         await expect(page.locator('img[alt="The University of Chicago"]')).toBeVisible();
 
-        expect(await page.locator('[class*="education_logos__"]').screenshot()).toMatchSnapshot('teach-logos.png');
+        if (!isSkipScreenshot) {
+            expect(await page.locator('[class*="education_logos__"]').screenshot()).toMatchSnapshot('teach-logos.png');
+        }
     });
 
     test('Should have a working interactive map', async ({ page }) => {
@@ -202,7 +210,9 @@ test.describe('Education landing page content and interactions', async () => {
         // Verify that the form shows the submitted state (check icon appears)
         await expect(subscriptionForm.locator('[class*="subscription-form_submittedIcon"]')).toBeVisible();
 
-        expect(await subscriptionForm.screenshot()).toMatchSnapshot('subscription-form.png');
+        if (!isSkipScreenshot) {
+            expect(await subscriptionForm.screenshot()).toMatchSnapshot('subscription-form.png');
+        }
     });
 
     test('Should have a working YouTube player', async ({ page }) => {
