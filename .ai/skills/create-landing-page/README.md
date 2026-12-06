@@ -25,6 +25,38 @@ the design ticket it links (if any), and every content document it references. T
 documents outrank the design's drawn state — copy comes from content documents, not from
 what a design frame happens to show.
 
+## The minimum brief
+
+A page is generated only from a brief that carries all four required items:
+
+| # | required | what "create a page for Kotlin + AI" is missing |
+|---|---|---|
+| 1 | **The goal and the audience** — what the campaign must achieve and who it must reach | both |
+| 2 | **The copy** — the page text itself, or links to the (proofread) content documents that carry it | all of it |
+| 3 | **The target URL** — where the page lives, or an explicit "propose a slug" | yes |
+| 4 | **The scope** — required sections/content, and anything explicitly out of scope | yes |
+
+Optional, used when present: a Figma design link, a Lovable prototype link, an analytics
+plan beyond the defaults (interactive elements are tracked by default anyway), a
+provisioned forms-service form ID, a launch date.
+
+**"Create a page for Kotlin + AI" is not a brief — it is a request for the questions
+above.**
+
+### If the brief is incomplete
+
+- **Interactive session (a human is present):** ask for the missing items in the
+  conversation — the four required ones, plus the optional items that matter (is there a
+  design? a deadline?). Do not write code until they are answered. A requester who cannot
+  supply the copy may explicitly accept placeholder copy — only then build with
+  placeholders, and say so in `REVIEW.md`.
+- **Non-interactive run (automation, headless):** asking is impossible — stop without
+  building anything and report exactly which required items are missing. Never guess; never
+  invent copy to fill a gap.
+- Missing *assets* (images, videos, logos) inside an otherwise complete brief are never a
+  reason to stop: they become placeholder squares, highlighted first in the summary
+  (conventions R6/R12).
+
 ## Read before writing code
 
 1. [`.ai/guidelines.md`](../../guidelines.md) and its topic files — binding for every edit.
@@ -47,10 +79,12 @@ what a design frame happens to show.
 
 ### 1. Understand the brief
 
-Extract: the campaign goal, the audience, the required sections and content, the acceptance
-criteria, and what is explicitly out of scope. List everything ambiguous as questions —
-they go into `REVIEW.md` at the end. Never invent marketing copy: where the brief or its
-linked documents do not supply text, keep the mechanism and record the gap (conventions R12).
+Run the intake gate from [The minimum brief](#the-minimum-brief) first: all four required
+items present? If not, ask (interactive) or stop and report (non-interactive) — do not
+start. Then extract the acceptance criteria and everything still ambiguous, and get answers
+in the conversation; the answers and the decisions they produce are recorded in `REVIEW.md`.
+Never invent marketing copy: where the brief or its linked documents do not supply text,
+keep the mechanism and record the gap (conventions R12).
 
 ### 2. Collect the design reference
 
