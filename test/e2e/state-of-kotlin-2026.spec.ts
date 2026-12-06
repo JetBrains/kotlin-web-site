@@ -67,7 +67,11 @@ test.describe('State of Kotlin 2026 page', () => {
 
         await expect(sok.sectionNavOptions).toHaveCount(NAV_ANCHORS.length);
 
-        for (const [index, anchor] of NAV_ANCHORS.entries()) {
+        // order from the next nav item and the fist nav at the end
+        const clickOrder = [...NAV_ANCHORS.keys()].slice(1).concat(0);
+
+        for (const index of clickOrder) {
+            const anchor = NAV_ANCHORS[index];
             const option = sok.sectionNavOptions.nth(index);
             await option.click();
 
@@ -82,10 +86,12 @@ test.describe('State of Kotlin 2026 page', () => {
             return;
         }
 
-        for (const [index, anchor] of NAV_ANCHORS.entries()) {
+        const clickOrder = [...NAV_ANCHORS.keys()].slice(1).concat(0);
+
+        for (const index of clickOrder) {
             await sok.sectionNavOptions.nth(index).click();
 
-            await expect(page).toHaveURL(new RegExp(`/state-of-kotlin-2026/#${anchor}$`));
+            await expect(page).toHaveURL(new RegExp(`/state-of-kotlin-2026/#${NAV_ANCHORS[index]}$`));
         }
     });
 
