@@ -1,0 +1,37 @@
+@import "@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss";
+
+.wrapper {
+    padding: 72px 0;
+}
+
+.title {
+    margin: 0 0 32px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 8px;
+    background: #f4f4f4;
+    box-sizing: border-box;
+}
+
+.cardTitle,
+.cardText {
+    margin: 0;
+}
+
+@media (--ktl-tl-down) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
