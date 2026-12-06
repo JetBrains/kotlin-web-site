@@ -1,0 +1,176 @@
+name: E2E checks
+
+on:
+  pull_request:
+    paths:
+      - 'blocks/**'
+      - 'components/**'
+      - 'pages/**'
+      - 'hooks/**'
+      - 'utils/**'
+      - 'public/**'
+      - 'test/**'
+      - 'scripts/**'
+      - 'playwright.config.ts'
+      - 'next.config.js'
+      - 'tsconfig.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.mjs'
+      - '.nvmrc'
+      - 'docker-compose-e2e.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-site:
+    name: Build static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WEBTEAM_UI_NPM_TOKEN: ${{ secrets.WEBTEAM_UI_NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Provide minimal grammar fixture
+        run: cp test/fixtures/grammar.xml grammar.xml
+
+      - name: Build static export
+        run: |
+          npm run generate-data
+          npm run next-build-static
+          npm run generate-redirects
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: out/
+          retention-days: 5
+
+  functional-verification:
+    name: Functional verification
+    needs: build-site
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user root
+    timeout-minutes: 30
+    env:
+      WEBTEAM_UI_NPM_TOKEN: ${{ secrets.WEBTEAM_UI_NPM_TOKEN }}
+      BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-out
+          path: out
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Serve site
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends nginx curl
+          cp -a out/. /usr/share/nginx/html/
+          cat > /etc/nginx/sites-available/default <<'EOF'
+          server {
+              listen 3000 default_server;
+              listen [::]:3000 default_server;
+              root /usr/share/nginx/html;
+              index index.html;
+          }
+          EOF
+          nginx
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          curl -sf http://localhost:3000/ > /dev/null
+
+      - name: Run functional e2e tests
+        run: npm run test:nextjs
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: functional-verification-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  ui-verification:
+    name: UI verification
+    needs: build-site
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user root
+    timeout-minutes: 30
+    env:
+      WEBTEAM_UI_NPM_TOKEN: ${{ secrets.WEBTEAM_UI_NPM_TOKEN }}
+      BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-out
+          path: out
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Serve site
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends nginx curl
+          cp -a out/. /usr/share/nginx/html/
+          cat > /etc/nginx/sites-available/default <<'EOF'
+          server {
+              listen 3000 default_server;
+              listen [::]:3000 default_server;
+              root /usr/share/nginx/html;
+              index index.html;
+          }
+          EOF
+          nginx
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          curl -sf http://localhost:3000/ > /dev/null
+
+      - name: Run screenshot tests
+        run: npm run test:ui
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-verification-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
