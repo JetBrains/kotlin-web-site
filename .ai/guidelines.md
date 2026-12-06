@@ -9,6 +9,7 @@ Besides this document, read the topic files that apply to your task:
 - [testing.md](testing.md) - Testing framework, test coverage requirements, test selector best practices, and visual regression testing
 - [ci-cd.md](ci-cd.md) - TeamCity build system, GitHub Actions workflows, PDF generation, Algolia search index, Dokka templates, and grammar generation
 - [content-data.md](content-data.md) - Documentation system, external integrations, data files, and the redirect system
+- [skills/create-landing-page](skills/create-landing-page/README.md) - Workflow for creating or redesigning campaign/landing pages from a brief (text, Figma, or Lovable prototype input). Follow it for any landing-page work; its conventions are binding for the pages it produces.
 
 ## Project Overview
 
