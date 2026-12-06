@@ -699,6 +699,8 @@ The project uses GitHub Actions for continuous integration and automation:
 
 - Workflows defined in `.github/workflows/` directory
 - Key workflows:
+  - `e2e-checks.yml` - Playwright checks on PRs: `Functional verification` (e2e against an in-workflow static build, required check) and `UI verification` (screenshot tests, advisory). Both fire only when Next.js-related files change (shared filter in `.github/actions/frontend-changes`), are force-run with the `full-ci` label, and are skipped on fork PRs (no `@webteam` npm registry token)
+  - `lint-checks.yml` - `Lint` (eslint) and `Typecheck` (`tsc --noEmit`) checks on PRs, same trigger rules as e2e-checks
   - `autoupdate.yml` - Automatically updating dependencies or content
   - `close-stale-pr.yml` - Automatically closing stale pull requests
   - `qodana-code-quality-check.yml` - Running Qodana code quality checks
