@@ -1,6 +1,6 @@
 ## Project Guidelines
 
-**CRITICAL: [guidelines.md](.ai/guidelines.md) guidelines MUST be followed at all times.**
+**CRITICAL: [guidelines.md](.ai/guidelines.md) and the topic guidelines it links — [testing.md](.ai/testing.md), [ci-cd.md](.ai/ci-cd.md), [content-data.md](.ai/content-data.md) — MUST be followed at all times.**
 
 Comments on issues and PRs and code comments must not be written with LLMs.
 

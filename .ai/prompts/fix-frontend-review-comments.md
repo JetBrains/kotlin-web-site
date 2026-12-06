@@ -49,9 +49,9 @@ with that reason.
 
 ## 2. Before you edit
 
-1. Read `.ai/guidelines.md`. It is the project's binding development contract (`CLAUDE.md` and
-   `.junie/guidelines.md` both point at it) and it MUST be followed at all times. Everything in
-   section 5 below is a condensed reminder, not a replacement.
+1. Read `.ai/guidelines.md` and `.ai/testing.md`. They are the project's binding development
+   contract (`CLAUDE.md` and `.junie/guidelines.md` both point at them) and they MUST be followed
+   at all times. Everything in section 5 below is a condensed reminder, not a replacement.
 2. Confirm you are on the PR branch and the working tree is clean (`git status --porcelain`).
    A dirty tree at start is a stop condition — see section 9.
 3. Read the change under review: `git diff origin/master...HEAD --stat`, then the diff of the files
@@ -119,7 +119,7 @@ Rules for the loop:
 
 ## 5. Conventions to honour while editing
 
-Condensed from `.ai/guidelines.md`; read that file for the full rules.
+Condensed from `.ai/guidelines.md` and `.ai/testing.md`; read those files for the full rules.
 
 - **Placement.** `blocks/` = page-specific sections (organised per page: `main/`, `community/`,
   `404/`, …). `components/` = reusable UI used across pages. Put new code where the guidelines'

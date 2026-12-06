@@ -19,7 +19,7 @@ this pattern — `addSubDocumentation(...)` handles checkout and snippet wiring.
 
 The reference implementation is the **kotlinx.serialization** addition; mirror it.
 
-> Follow `.ai/guidelines.md` at all times (required by `CLAUDE.md`).
+> Follow `.ai/guidelines.md` and `.ai/ci-cd.md` at all times (required by `CLAUDE.md`).
 
 ## When to use
 
