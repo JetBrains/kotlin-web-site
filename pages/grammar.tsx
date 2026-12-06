@@ -37,16 +37,17 @@ const OPTIONS = {
 } as const;
 
 export async function getStaticProps(): Promise<{ props: GrammarPageProps }> {
-    const grammarFile = join(process.cwd(), 'grammar.xml');
+    let grammarFile;
+
+    if (process.env.NODE_ENV === 'development') {
+        grammarFile = join(process.cwd(), 'test/fixtures/grammar.xml');
+    } else {
+        grammarFile = join(process.cwd(), 'grammar.xml');
+    }
 
     try {
         await access(grammarFile);
     } catch (error) {
-        if (process.env.NODE_ENV === 'development') {
-            console.warn('Grammar page is NOT included by default in development mode');
-            return { props: { data: [] } };
-        }
-
         throw new Error(`Grammar page is NOT included. No file: ${grammarFile}`);
     }
 
