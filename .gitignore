@@ -26,7 +26,7 @@ uiDesigner.xml
 /api/
 .idea
 *.iml
-grammar.xml
+/grammar.xml
 /build/
 node_modules
 pdf/tmp.html
