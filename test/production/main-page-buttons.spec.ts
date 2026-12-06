@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { testSelector } from '../utils';
+import { skipIn, testSelector } from '../utils';
 
 test.describe('Main page buttons', () => {
     test.beforeEach(async ({ page }) => {
@@ -7,6 +7,8 @@ test.describe('Main page buttons', () => {
     });
 
     test('Hero section Get started button', async ({ page, baseURL }) => {
+        skipIn(['nextjs'], 'Docs is not part of the nextjs build');
+
         const getStartedButton = page.getByTestId('hero-get-started-button');
         await expect(getStartedButton).toBeVisible();
         await getStartedButton.click();
@@ -70,11 +72,19 @@ test.describe('Main page buttons', () => {
         await blogButton.click();
         expect(page.url()).toContain('https://blog.jetbrains.com/kotlin/');
         const pageTitle = page.locator('h1').first();
+        const heading = (await pageTitle.textContent()) ?? '';
+
+        if (heading.toLowerCase().includes('confirm you are human')) {
+            test.skip(true, 'blog.jetbrains.com served a bot-check page');
+        }
+
         await expect(pageTitle).toContainText('Kotlin');
     });
 
 
     test('Why Kotlin Get started button', async ({ page, baseURL }) => {
+        skipIn(['nextjs'], 'Docs is not part of the Next.js build');
+
         const whyKotlinButton = page.getByTestId('why-kotlin-block').getByRole('link', { name: 'Get started' });
         await expect(whyKotlinButton).toBeVisible();
         await whyKotlinButton.click();
@@ -103,6 +113,8 @@ test.describe('Main page buttons', () => {
     });
 
     test('Build AI apps with Kotlin button in Kotlin+AI banner', async ({ page, baseURL }) => {
+        skipIn(['nextjs'], 'Asserts docs page content, which is not part of the Next.js build');
+
         const buildAIAppsButton = page
             .getByTestId('kotlin-ai-banner-block')
             .getByRole('link', { name: 'Build AI apps with Kotlin' });
@@ -132,6 +144,8 @@ test.describe('Main page buttons', () => {
     });
 
     test('Last Get started button', async ({ page, baseURL }) => {
+        skipIn(['nextjs'], 'Docs is not part of the Next.js build');
+
         const getStartedButton = page.getByTestId('highlighted-cases-section').getByRole('link', { name: 'Get started' }).last();
         await expect(getStartedButton).toBeVisible();
         await getStartedButton.click();

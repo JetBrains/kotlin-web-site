@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { isProduction } from '../utils';
+import { onlyIn } from '../utils';
 
 test.describe('/lp/ pages list', async () => {
-    test.skip(({ baseURL }) => !isProduction(baseURL), 'for host with reverse-proxy only');
+    onlyIn(['live'], 'for host with reverse-proxy only');
 
     test(`Check /lp/multiplatform default redirects`, async ({ page, baseURL }) => {
         const targetUrl = 'https://kotlinlang.org/multiplatform/';
