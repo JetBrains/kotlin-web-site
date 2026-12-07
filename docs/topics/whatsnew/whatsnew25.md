@@ -711,7 +711,7 @@ mechanism in a project that **imports** Swift packages. Support for projects tha
 Kotlin 2.5.20. For more information, see [KT-90005](https://youtrack.jetbrains.com/issue/KT-90005).
 
 To enable Swift package generation, use the `export.swift.swiftPackageIntegration` DSL in your build script. For
-details, see the [Swift export documentation](native-swift-export.md).
+details, see the [Swift export documentation](native-swift-export-setup.md#swift-package-generation).
 
 ## Kotlin/Wasm
 
@@ -1602,9 +1602,9 @@ This section highlights important breaking changes and deprecations. For a compl
 * The deprecation level for the `watchosArm32` Kotlin/Native target is raised to an error.
 * The compiler now emits errors when processing the deprecated `macosX64`, `tvosX64`, and `watchosX64` targets.
 * Starting with Kotlin 2.5.0, Android NDK targets, `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, and
-  `androidNativeX64` are deprecated. They haven't been actively developed for a while and have a small user base. We
-  plan to gradually deprecate all Android NDK targets and eventually remove support for them during the Kotlin
-  2.5.0–2.6.0 release cycles.
+  `androidNativeX64` are [deprecated](compatibility-guide-25.md#deprecate-android-ndk-targets). They haven't been actively
+  developed for a while and have a small user base. We plan to gradually deprecate all Android NDK targets and eventually
+  remove support for them during the Kotlin 2.5.0–2.6.0 release cycles.
 * Starting with Kotlin 2.5.0, the compiler no longer consumes `klib` artifacts produced by compiler versions older than
   1.6.0 (ABI version 1.5.0 and earlier). If your project depends on one, update the library or recompile it with a
   supported compiler version.
