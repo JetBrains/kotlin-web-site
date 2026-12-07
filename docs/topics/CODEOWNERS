@@ -1,0 +1,223 @@
+# ---------------------------------------------------------------------------
+# Draft CODEOWNERS rules for docs/topics
+#
+# Paste this block into the root CODEOWNERS after:
+#   /docs/ @JetBrains/kotlin-technical-writing
+#
+# The last matching pattern wins, so keep the order:
+#   team fallback -> directory rules -> single-page rules.
+# ---------------------------------------------------------------------------
+
+# Fallback for pages without an assigned writer
+# (Kotlin LSP, What's new, compatibility guides, code style migration guide)
+/docs/topics/ @JetBrains/kotlin-technical-writing
+
+# ---- Directory rules -------------------------------------------------------
+
+# Backend development + Java interop
+/docs/topics/jvm/ @danil-pavlov
+# Web development: Kotlin/JS + JavaScript interop
+/docs/topics/js/ @danil-pavlov
+# Native development + Swift/Objective-C and C interop
+/docs/topics/native/ @danil-pavlov
+# Build tools: Maven
+/docs/topics/maven/ @danil-pavlov
+# Compiler plugins (all-open, JPA, kapt, Lombok, no-arg, power-assert, SAM with receiver, Spring)
+/docs/topics/compiler-plugins/ @danil-pavlov
+
+# Web development: WebAssembly + Wasm interop
+/docs/topics/wasm/ @aepanchi
+# AI development
+/docs/topics/ai/ @aepanchi
+# Kotlin for data analysis
+/docs/topics/data-analysis/ @aepanchi
+# Library guides: Collections
+/docs/topics/collections/ @aepanchi
+
+# Build tools: Gradle
+/docs/topics/gradle/ @sarahhaggarty
+# Kotlin compiler
+/docs/topics/compiler/ @sarahhaggarty
+# Kotlin tour (default owner for tour pages not assigned below)
+/docs/topics/tour/ @sarahhaggarty
+
+# Kotlin custom scripting
+/docs/topics/scripting/ @koshachy
+
+# KSP
+/docs/topics/ksp/ @cmlimm
+
+# ---- Onboarding -----------------------------------------------------------
+
+/docs/topics/getting-started.md @sarahhaggarty
+/docs/topics/learning-materials-overview.md @sarahhaggarty
+/docs/topics/kotlin-hands-on.md @sarahhaggarty
+/docs/topics/kotlin-tips.md @sarahhaggarty
+/docs/topics/koans.md @sarahhaggarty
+/docs/topics/books.md @sarahhaggarty
+/docs/topics/advent-of-code.md @sarahhaggarty
+/docs/topics/edu-tools-*.md @sarahhaggarty
+/docs/topics/faq.md @sarahhaggarty
+
+# ---- Language guide + Kotlin tour -----------------------------------------
+
+# Basic syntax, keywords and operators
+/docs/topics/basic-syntax.md @ElviraMustafina
+/docs/topics/keyword-reference.md @ElviraMustafina
+/docs/topics/tour/kotlin-tour-hello-world.md @ElviraMustafina
+/docs/topics/packages.md @ElviraMustafina
+/docs/topics/annotations.md @ElviraMustafina
+/docs/topics/visibility-modifiers.md @daniCsorbaJB
+/docs/topics/coding-conventions.md @koshachy
+/docs/topics/idioms.md @koshachy
+
+# Types
+/docs/topics/types-overview.md @aepanchi
+/docs/topics/numbers.md @aepanchi
+/docs/topics/unsigned-integer-types.md @aepanchi
+/docs/topics/booleans.md @aepanchi
+/docs/topics/characters.md @aepanchi
+/docs/topics/strings.md @aepanchi
+/docs/topics/arrays.md @aepanchi
+/docs/topics/typecasts.md @aepanchi
+/docs/topics/type-aliases.md @aepanchi
+/docs/topics/tour/kotlin-tour-basic-types.md @aepanchi
+
+# Control flow
+/docs/topics/control-flow.md @sarahhaggarty
+/docs/topics/returns.md @sarahhaggarty
+/docs/topics/tour/kotlin-tour-control-flow.md @sarahhaggarty
+
+# Exception handling
+/docs/topics/exceptions.md @daniCsorbaJB
+
+# Functions
+/docs/topics/functions.md @sarahhaggarty
+/docs/topics/tour/kotlin-tour-functions.md @sarahhaggarty
+/docs/topics/lambdas.md @sarahhaggarty
+/docs/topics/tour/kotlin-tour-intermediate-lambdas-receiver.md @sarahhaggarty
+/docs/topics/this-expressions.md @aepanchi
+/docs/topics/type-safe-builders.md @sarahhaggarty
+/docs/topics/using-builders-with-builder-inference.md @sarahhaggarty
+/docs/topics/context-parameters.md @daniCsorbaJB
+/docs/topics/inline-functions.md @sarahhaggarty
+/docs/topics/operator-overloading.md @sarahhaggarty
+/docs/topics/unused-return-value-checker.md @daniCsorbaJB
+
+# Classes and interfaces
+/docs/topics/classes.md @danil-pavlov
+/docs/topics/tour/kotlin-tour-classes.md @danil-pavlov
+/docs/topics/data-classes.md @danil-pavlov
+/docs/topics/extensions.md @danil-pavlov
+/docs/topics/tour/kotlin-tour-intermediate-extension-functions.md @danil-pavlov
+/docs/topics/interfaces.md @zamulla
+/docs/topics/tour/kotlin-tour-intermediate-classes-interfaces.md @zamulla
+/docs/topics/delegation.md @zamulla
+/docs/topics/inheritance.md @zamulla
+/docs/topics/object-declarations.md @danil-pavlov
+/docs/topics/tour/kotlin-tour-intermediate-objects.md @danil-pavlov
+
+# Special classes and interfaces
+/docs/topics/sealed-classes.md @danil-pavlov
+/docs/topics/enum-classes.md @danil-pavlov
+/docs/topics/inline-classes.md @danil-pavlov
+/docs/topics/nested-classes.md @danil-pavlov
+/docs/topics/tour/kotlin-tour-intermediate-open-special-classes.md @danil-pavlov
+/docs/topics/fun-interfaces.md @sarahhaggarty
+
+# Properties
+/docs/topics/properties.md @zamulla
+/docs/topics/delegated-properties.md @zamulla
+/docs/topics/tour/kotlin-tour-intermediate-properties.md @zamulla
+
+# Null safety
+/docs/topics/null-safety.md @zamulla
+/docs/topics/tour/kotlin-tour-null-safety.md @zamulla
+/docs/topics/tour/kotlin-tour-intermediate-null-safety.md @zamulla
+
+# Equality, generics, destructuring
+/docs/topics/equality.md @ElviraMustafina
+/docs/topics/generics.md @daniCsorbaJB
+/docs/topics/destructuring-declarations.md @daniCsorbaJB
+
+# Concurrency
+/docs/topics/async-programming.md @daniCsorbaJB
+/docs/topics/coroutines-overview.md @daniCsorbaJB
+
+# ---- Development ----------------------------------------------------------
+
+# Backend: Spring Boot + Claude tutorial lives in ai/ but sits under Backend in the TOC
+/docs/topics/ai/spring-boot-claude.md @danil-pavlov
+# Java interop: "Standard input" migration guide sits at the top level, not in jvm/
+/docs/topics/standard-input.md @danil-pavlov
+# Web development overview
+/docs/topics/web-overview.md @danil-pavlov
+# Android development
+/docs/topics/android-overview.md @zamulla
+
+# ---- Development tooling --------------------------------------------------
+
+/docs/topics/kotlin-ide.md @koshachy
+/docs/topics/run-code-snippets.md @aepanchi
+/docs/topics/kotlin-doc.md @sarahhaggarty
+/docs/topics/kotlin-osgi.md @sarahhaggarty
+/docs/topics/kotlin-and-ci.md @ElviraMustafina
+
+# ---- Kotlin for data analysis ---------------------------------------------
+
+/docs/topics/data-analysis-overview.md @aepanchi
+/docs/topics/kotlin-notebook-overview.md @aepanchi
+
+# ---- Library guides -------------------------------------------------------
+
+# Standard library + Intermediate tour: Libraries and APIs
+/docs/topics/read-standard-input.md @sarahhaggarty
+/docs/topics/opt-in-requirements.md @sarahhaggarty
+/docs/topics/scope-functions.md @sarahhaggarty
+/docs/topics/time-measurement.md @sarahhaggarty
+/docs/topics/uuids.md @sarahhaggarty
+/docs/topics/tour/kotlin-tour-intermediate-libraries-and-apis.md @sarahhaggarty
+# Collections tour (guide pages are covered by collections/)
+/docs/topics/tour/kotlin-tour-collections.md @aepanchi
+# Kotlin Metadata JVM
+/docs/topics/metadata-jvm.md @danil-pavlov
+# Reflection
+/docs/topics/reflection.md @aepanchi
+
+# ---- Build tools ----------------------------------------------------------
+
+/docs/topics/build-tools-api.md @sarahhaggarty
+/docs/topics/kotlin-daemon.md @sarahhaggarty
+
+# ---- Compiler and plugins -------------------------------------------------
+
+# "Create a console app" lives in jvm/ but sits under Kotlin compiler in the TOC
+/docs/topics/jvm/jvm-get-started.md @danil-pavlov
+/docs/topics/compiler-plugins/custom-compiler-plugins.md @sarahhaggarty
+/docs/topics/compose-compiler-migration-guide.md @zamulla
+/docs/topics/compose-compiler-options.md @zamulla
+
+# ---- Other topics ---------------------------------------------------------
+
+# API reference
+/docs/topics/api-references.md @koshachy
+# Kotlin evolution and roadmap
+/docs/topics/roadmap.md @koshachy
+/docs/topics/kotlin-language-features-and-proposals.md @koshachy
+/docs/topics/kotlin-evolution-principles.md @koshachy
+/docs/topics/components-stability*.md @koshachy
+/docs/topics/releases.md @koshachy
+# Early access preview
+/docs/topics/eap.md @koshachy
+/docs/topics/configure-build-for-eap.md @koshachy
+# Other resources
+/docs/topics/gsoc-*.md @koshachy
+/docs/topics/competitive-programming.md @koshachy
+/docs/topics/contribute.md @koshachy
+/docs/topics/kug-guidelines.md @koshachy
+/docs/topics/kotlin-night-guidelines.md @koshachy
+/docs/topics/slack-code-of-conduct.md @koshachy
+/docs/topics/kotlin-brand-assets.md @koshachy
+/docs/topics/kotlin-pdf.md @koshachy
+/docs/topics/security.md @koshachy
+/docs/topics/test-page.md @koshachy
