@@ -555,7 +555,7 @@ Generate JS files for the specified ECMA version.
 Allow [implementing Kotlin interfaces](whatsnew2320.md#implementing-kotlin-interfaces-from-javascript-typescript)
 exported with the `@JsExport` annotation from JavaScript/TypeScript.
 
-### -Xdts-use-unknown-instead-of-any
+### -Xdts-use-unknown-instead-any
 <primary-label ref="experimental-general"/>
 
 Generate the TypeScript [`unknown`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type)
