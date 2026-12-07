@@ -228,8 +228,8 @@ If none of these options helped, create an issue in [YouTrack](https://kotl.in/i
 
 ## Unit tests in the background
 
-In unit tests, nothing processes the main thread queue, so don't use `Dispatchers.Main` unless it was mocked. Mocking it can
-be done by calling `Dispatchers.setMain` from `kotlinx-coroutines-test`.
+In unit tests, nothing processes the main thread queue, so don't use `Dispatchers.Main` unless it was mocked. Mocking it
+can be done by calling `Dispatchers.setMain` from `kotlinx-coroutines-test`.
 
 If you don't rely on `kotlinx.coroutines` or if `Dispatchers.setMain` doesn't work for you for some reason, try the
 following workaround for implementing the test launcher:
@@ -242,10 +242,11 @@ import kotlin.native.concurrent.*
 import kotlin.native.internal.test.*
 import kotlin.system.*
 
-fun mainBackground(args: Array<String>) {
-    val worker = Worker.start(name = "main-background")
-    worker.execute(TransferMode.SAFE, { args.freeze() }) {
-        val result = testLauncherEntryPoint(it)
+@OptIn(ObsoleteWorkersApi::class)
+fun mainBackground(args: Array<String>): Unit = withWorker("main-background") {
+    executeAfter(0L) {
+        @OptIn(kotlin.experimental.ExperimentalNativeApi::class)
+        val result = testLauncherEntryPoint(args)
         exitProcess(result)
     }
     CFRunLoopRun()
