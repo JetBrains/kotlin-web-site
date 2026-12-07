@@ -342,12 +342,19 @@ kotlin {
 By default, the plugin uses a separate instance of the [Yarn](https://yarnpkg.com/lang/en/) package manager to download
 and install npm dependencies. It works out of the box without additional configuration, but you can [tune it to specific needs](#yarn).
 
-You can also work with npm dependencies directly using the [npm](https://www.npmjs.com/) package manager instead.
-To use npm as your package manager, in your `gradle.properties` file, set the following property:
+Instead of Yarn, you can make the plugin use the [npm](https://www.npmjs.com/) package manager to download and install
+dependencies. In this case, the plugin creates a `package-lock.json` file instead of `yarn.lock`. To use npm as your
+package manager, in your `gradle.properties` file, set the following property:
 
 ```none
 kotlin.js.yarn=false
 ```
+
+> Before switching from Yarn to npm, run `./gradlew clean` or manually delete the project's root `build/` directory.
+> Otherwise, npm may create a placement-dependent `package-lock.json` file from a leftover `node_modules` directory,
+> which can fail dependency installation. For more information, see [KT-88943](https://youtrack.jetbrains.com/issue/KT-88943).
+>
+{style="warning"}
 
 Once an npm dependency is installed, you can use its API in your code as described in [Calling JS from Kotlin](js-interop.md).
 

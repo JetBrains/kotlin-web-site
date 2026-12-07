@@ -961,7 +961,7 @@ This design breaks isolated projects and conflicts with centralized repository d
 
 #### Enable the Node.js toolchain
 
-To enable the Node.js toolchain , apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts`
+To enable the Node.js toolchain, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts`
 file and explicitly register a toolchain service.
 
 Because the Node.js toolchain DSL is [Experimental](components-stability.md#stability-levels-explained), opt in with `@OptIn(ExperimentalNodeJsToolchainDsl::class)`:
