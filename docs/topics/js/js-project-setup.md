@@ -311,13 +311,13 @@ the dependency. The following functions map npm declarations to `package.json` f
 To learn more about which situations each type of dependency is best suited for, see the official
 [npm documentation for `package.json`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json).
 
-The functions also support lazy declarations and accept `Provider<String>` versions. For local packages,
-`npm()`, `npmDev()`, and `npmOptional()` accept a `File` location.
+The functions also support lazy declarations and accept `Provider<String>` versions. For local packages, the
+`npm()`, `npmDev()`, and `npmOptional()` functions accept a `File` location.
 
 > The `npmDevDirectory()` and `npmOptionalDirectory()` functions are [Experimental](components-stability.md#stability-levels-explained)
 > and require opt-in. They only accept a `Provider<Directory>` location.
 >
-{style="note"}
+{style="warning"}
 
 For example, you can use a Gradle version catalog for npm dependency versions:
 
@@ -343,7 +343,7 @@ By default, the plugin uses a separate instance of the [Yarn](https://yarnpkg.co
 and install npm dependencies. It works out of the box without additional configuration, but you can [tune it to specific needs](#yarn).
 
 Instead of Yarn, you can make the plugin use the [npm](https://www.npmjs.com/) package manager to download and install
-dependencies. In this case, the plugin creates a `package-lock.json` file instead of `yarn.lock`. To use npm as your
+dependencies. In this case, the plugin creates a `package-lock.json` file instead of a `yarn.lock`. To use npm as your
 package manager, in your `gradle.properties` file, set the following property:
 
 ```none
@@ -362,8 +362,8 @@ Once an npm dependency is installed, you can use its API in your code as describ
 
 The new DSL for npm dependencies is available since Kotlin 2.5.0. If your build script used the old DSL, migrate first:
 
-1. Remove the deprecated Gradle configuration wrapper: `implementation`, `api`, `runtimeOnly`, or `compileOnly`,
-   for example `implementation(npm("..."))` → `npm("...")`.
+1. Remove the deprecated Gradle configuration wrapper: `implementation`, `api`, `runtimeOnly`, or `compileOnly`.
+   For example `implementation(npm("..."))` → `npm("...")`.
 
    You can also follow the IDE quick-fix suggestions that remove the configuration wrapper.
 2. Update the deprecated functions as follows:
@@ -821,8 +821,9 @@ The Node.js toolchain runs in a Gradle build service shared by the whole build. 
 
 * Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without configuring
   Gradle repositories.
-* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Each version and
-  platform is downloaded once and reused by all builds on the machine, including builds that run in parallel.
+* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Downloads each
+  distribution only once per version and platform. All builds on the machine reuse the same distribution, including
+  builds that run in parallel.
 * Sets up an installation only when a task needs a Node.js executable.
 
 To enable the toolchain, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts` file
@@ -890,8 +891,8 @@ kotlin {
 Toolchain configuration is available only build-wide, so subprojects can't declare conflicting toolchain options. If you
 previously declared the Ivy repository manually with `repositoriesMode = PREFER_SETTINGS` as a workaround, you can remove it.
 
-Until you enable the toolchain, projects continue to use the [default root-project setup](#node-js),
-and the `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
+Until you enable the toolchain, projects continue to use the [default root-project setup](#node-js).
+The `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
 
 ### Change Node.js version
 

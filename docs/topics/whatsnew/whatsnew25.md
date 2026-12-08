@@ -899,8 +899,8 @@ consistency:
 | `optionalNpm()`     | `npmOptional()` |                                          |
 | `peerNpm()`           | `npmPeer()`     | Doesn't support file-based dependencies. |
 
-The new functions also accept `Provider<String>` versions. For local packages, `npm()`, `npmDev()`, and `npmOptional()`
-accept `File` locations.
+The new functions also accept `Provider<String>` versions. For local packages, the `npm()`, `npmDev()`, and
+`npmOptional()` functions accept `File` locations.
 
 For example, you can use a Gradle version catalog for npm dependency versions:
 
@@ -951,8 +951,9 @@ The toolchain runs in a Gradle build service shared by the whole build, which:
 
 * Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without
   configuring Gradle repositories.
-* Installs the distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Each version
-  and platform is downloaded once and reused by all builds on the machine, including builds that run in parallel.
+* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Downloads each
+  distribution only once per version and platform. All builds on the machine reuse the same distribution, including
+  builds that run in parallel.
 * Sets up an installation only when a task needs a Node.js executable.
 
 Previously, the plugin set up Node.js through the root project: subprojects used it at configuration time, and the
@@ -1023,8 +1024,8 @@ Toolchain configuration is available only at the build level, so subprojects can
 If you previously declared an Ivy repository manually with `repositoriesMode = PREFER_SETTINGS` as a workaround, you
 can remove it.
 
-Until you enable the toolchain, projects continue to use the previous root-project setup, and the `NodeJsEnvSpec`
-settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
+Until you enable the toolchain, projects continue to use the previous root-project setup.
+The `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
 
 #### Select a Node.js version
 
@@ -1036,7 +1037,7 @@ kotlin.defaultNodeJsVersion=24.22.1
 ```
 
 The Node.js toolchain currently ignores the `NodeJsEnvSpec.version` setting, which is still supported by the previous mechanism.
-In future releases, we plan to allow selecting Node.js versions per operation, for example, one version for resolving
+In future releases, we plan to allow selecting Node.js versions per operation. For example, one version for resolving
 npm dependencies and another for running tests.
 
 For more information, see [Node.js toolchain provisioning](js-project-setup.md#node-js-toolchain-provisioning).

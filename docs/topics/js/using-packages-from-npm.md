@@ -1,10 +1,10 @@
 [//]: # (title: Use dependencies from npm)
 
-In Kotlin/JS projects, all dependencies can be managed through the Gradle plugin. This includes Kotlin/Multiplatform
+In Kotlin/JS projects, all dependencies can be managed through the Gradle plugin. This includes Kotlin Multiplatform
 libraries such as `kotlinx.coroutines`, `kotlinx.serialization`, or `ktor-client`.
 
 For depending on JavaScript packages from [npm](https://www.npmjs.com/), the Gradle DSL exposes an `npm()` function that
-lets you specify packages you want to import from npm. Let's consider the import of an NPM package called [`is-sorted`](https://www.npmjs.com/package/is-sorted).
+lets you specify packages you want to import from npm. Let's consider the import of an npm package called [`is-sorted`](https://www.npmjs.com/package/is-sorted).
 
 In your Gradle build file, declare npm dependencies in the `dependencies {}` block of the corresponding source set:
 
@@ -25,7 +25,7 @@ kotlin {
 The new DSL is available starting with Kotlin 2.5.0. For more information, see [npm dependencies](js-project-setup.md#npm-dependencies).
 
 </tab>
-<tab title="Old DSL" group-key="old-npm">
+<tab title="Kotlin 2.4.21 and earlier" group-key="old-npm">
 
 ```kotlin
 kotlin {
