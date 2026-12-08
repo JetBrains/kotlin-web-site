@@ -18,6 +18,11 @@ from the Objective-C framework to Swift export:
 >
 {style="tip"}
 
+> You can also hand over the migration to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-native-swift-export-migration/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 ## Check the requirements
 
 Swift export is in [Beta](components-stability.md#stability-levels-explained) and has stricter requirements than
