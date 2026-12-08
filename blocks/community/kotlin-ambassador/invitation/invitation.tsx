@@ -5,6 +5,7 @@ import { Checkbox, Form, Input, SubmitButton, createFormServiceSubmitter } from 
 import type { Submitter } from '@webteam/forms';
 import { useTextStyles } from '@rescui/typography';
 
+import { useHydrated } from '@/hooks';
 import styles from './invitation.module.css';
 
 const FORM_ID = 'contactme/kotlin_ambassadors';
@@ -56,6 +57,7 @@ interface InvitationProps {
 
 export function Invitation({ accepted, onAccepted }: InvitationProps) {
     const textCn = useTextStyles();
+    const ready = useHydrated();
 
     return (
         <section data-testid="kotlin-ambassador-invitation">
@@ -71,52 +73,55 @@ export function Invitation({ accepted, onAccepted }: InvitationProps) {
                         </p>
                         <p className={cn(textCn('rs-subtitle-2'), styles.introText)}>
                             We&rsquo;d love to invite you to join the Kotlin Ambassadors Program: a community of experts,
-                            creators, educators, and community leaders who share your passion for Kotlin.
+                            creators, educators, and community leaders who share your passion for&nbsp;Kotlin.
                         </p>
                     </div>
                     <div className={styles.formCard} data-testid="kotlin-ambassador-form-card">
                         <Form formId={FORM_ID} submitter={submitter} afterSubmit={onAccepted} className={styles.form}>
-                            <div className={styles.fields}>
-                                <Input
-                                    name="first_name"
-                                    label="First name"
-                                    placeholder="Your first name"
-                                    required
-                                    className={styles.field}
-                                />
-                                <Input
-                                    name="last_name"
-                                    label="Last name"
-                                    placeholder="Your last name"
-                                    required
-                                    className={styles.field}
-                                />
-                                <Input
-                                    name="email"
-                                    label="Email"
-                                    type="email"
-                                    placeholder="Your email"
-                                    required
-                                    className={styles.field}
-                                />
-                                <Checkbox name="termsAccepted" writeFalse size="s" className={styles.checkbox}>
-                                    I agree to the{' '}
-                                    <a className={textCn('rs-link')} href={TERMS_URL} target="_blank" rel="noreferrer noopener">
-                                        Terms &amp; Conditions
-                                    </a>{' '}
-                                    and{' '}
-                                    <a className={textCn('rs-link')} href={PRIVACY_URL} target="_blank" rel="noreferrer noopener">
-                                        Privacy Policy
-                                    </a>
-                                    .
-                                </Checkbox>
-                                <Checkbox name="newsletter_opt_in" writeFalse size="s" className={styles.checkbox}>
-                                    Send me helpful educational materials and program news.
-                                </Checkbox>
-                            </div>
-                            <SubmitButton mode="classic" size="l">
-                                Accept invitation
-                            </SubmitButton>
+                            <noscript>Enable JavaScript to use this form.</noscript>
+                            <fieldset disabled={!ready} className={styles.noJsGuard}>
+                                <div className={styles.fields}>
+                                    <Input
+                                        name="first_name"
+                                        label="First name"
+                                        placeholder="Your first name"
+                                        required
+                                        className={styles.field}
+                                    />
+                                    <Input
+                                        name="last_name"
+                                        label="Last name"
+                                        placeholder="Your last name"
+                                        required
+                                        className={styles.field}
+                                    />
+                                    <Input
+                                        name="email"
+                                        label="Email"
+                                        type="email"
+                                        placeholder="Your email"
+                                        required
+                                        className={styles.field}
+                                    />
+                                    <Checkbox name="termsAccepted" writeFalse size="s" className={styles.checkbox}>
+                                        I agree to the{' '}
+                                        <a className={textCn('rs-link')} href={TERMS_URL} target="_blank" rel="noreferrer noopener">
+                                            Terms &amp; Conditions
+                                        </a>{' '}
+                                        and{' '}
+                                        <a className={textCn('rs-link')} href={PRIVACY_URL} target="_blank" rel="noreferrer noopener">
+                                            Privacy Policy
+                                        </a>
+                                        .
+                                    </Checkbox>
+                                    <Checkbox name="newsletter_opt_in" writeFalse size="s" className={styles.checkbox}>
+                                        Send me helpful educational materials and program news.
+                                    </Checkbox>
+                                </div>
+                                <SubmitButton mode="classic" size="l">
+                                    Accept invitation
+                                </SubmitButton>
+                            </fieldset>
                         </Form>
                     </div>
                 </div>
