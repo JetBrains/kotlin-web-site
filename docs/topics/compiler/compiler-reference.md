@@ -558,8 +558,8 @@ exported with the `@JsExport` annotation from JavaScript/TypeScript.
 ### -Xdts-use-unknown-instead-any
 <primary-label ref="experimental-general"/>
 
-Generate the TypeScript [`unknown`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type)
-type in `.d.ts` declaration files for `dynamic`, `Any`, and implicitly exported types.
+Enable the [generation of the TypeScript `unknown` type](whatsnew25.md#export-types-as-typescript-unknown)
+in `.d.ts` declaration files for `dynamic`, `Any`, and implicitly exported types.
 
 ### -Xes-long-as-bigint
 
@@ -569,13 +569,14 @@ This option is required for the `es5` and `es2015` targets only. The `es2020` ta
 ### -Xexport-kdoc
 <primary-label ref="experimental-general"/>
 
-Copy [KDoc](kotlin-doc.md) comments from exported Kotlin declarations into the generated `.d.ts` declaration files.
+Allow [copying KDoc comments](whatsnew25.md#export-of-kdoc-comments-to-typescript-declaration-files)
+from exported Kotlin declarations into the generated `.d.ts` declaration files.
 
 ### -Xinteger-division-check
 <primary-label ref="experimental-general"/>
 
-Enable a runtime check for integer division by zero. The operation throws an `ArithmeticException` error
-instead of silently returning `0`.
+Enable a [runtime check for integer division by zero](whatsnew25.md#check-for-integer-division-by-zero).
+The operation throws an `ArithmeticException` error instead of silently returning `0`.
 
 The check adds a comparison to every integer division, so it comes with a small runtime overhead.
 

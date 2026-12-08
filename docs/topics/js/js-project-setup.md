@@ -263,9 +263,8 @@ kotlin {
 In the JavaScript world, the most common way to manage dependencies is [npm](https://www.npmjs.com/).
 It offers the biggest public repository of JavaScript modules.
 
-The Kotlin Multiplatform Gradle plugin provides a dedicated DSL for declaring npm dependencies in the `dependencies {}`
-block of a source set. The function you call determines which field of the generated `package.json` file receives
-the dependency.
+Starting with [Kotlin 2.5.0](#migrate-from-the-old-dsl), the Kotlin Multiplatform Gradle plugin provides a dedicated DSL
+for declaring npm dependencies in the `dependencies {}` block of a source set.
 
 To declare a regular npm dependency, pass its package name and version to the `npm()` function. You can specify one or
 multiple version ranges based on [npm's semver syntax](https://docs.npmjs.com/about-semantic-versioning):
@@ -299,7 +298,8 @@ kotlin {
 </tab>
 </tabs>
 
-The following functions map npm declarations to `package.json` fields:
+The function you call determines which field of the generated `package.json` file receives
+the dependency. The following functions map npm declarations to `package.json` fields:
 
 | Function         | `package.json` field  | Comments                                      |
 |------------------|-----------------------|-----------------------------------------------|
@@ -309,11 +309,17 @@ The following functions map npm declarations to `package.json` fields:
 | `npmPeer()`      | `peerDependencies`    | Doesn't support file-based dependencies.      |
 
 To learn more about which situations each type of dependency is best suited for, see the official
-[npm documentation for `package.json`](https://docs.npmjs.com/cli/v6/configuring-npm/package-json).
+[npm documentation for `package.json`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json).
 
-The functions also support lazy declarations. A version can be a `Provider<String>`, and a local package can be
-specified with a `File` or `Provider<Directory>` location. For example, you can use a Gradle version catalog for npm
-dependency versions:
+The functions also support lazy declarations and accept `Provider<String>` versions. For local packages, the
+`npm()`, `npmDev()`, and `npmOptional()` functions accept a `File` location.
+
+> The `npmDevDirectory()` and `npmOptionalDirectory()` functions are [Experimental](components-stability.md#stability-levels-explained)
+> and require opt-in. They only accept a `Provider<Directory>` location.
+>
+{style="warning"}
+
+For example, you can use a Gradle version catalog for npm dependency versions:
 
 ```toml
 # gradle/libs.versions.toml
@@ -333,11 +339,31 @@ kotlin {
 }
 ```
 
+By default, the plugin uses a separate instance of the [Yarn](https://yarnpkg.com/lang/en/) package manager to download
+and install npm dependencies. It works out of the box without additional configuration, but you can [tune it to specific needs](#yarn).
+
+Instead of Yarn, you can make the plugin use the [npm](https://www.npmjs.com/) package manager to download and install
+dependencies. In this case, the plugin creates a `package-lock.json` file instead of a `yarn.lock`. To use npm as your
+package manager, in your `gradle.properties` file, set the following property:
+
+```none
+kotlin.js.yarn=false
+```
+
+> Before switching from Yarn to npm, run `./gradlew clean` or manually delete the project's root `build/` directory.
+> Otherwise, npm may create a placement-dependent `package-lock.json` file from a leftover `node_modules` directory,
+> which can fail dependency installation. For more information, see [KT-88943](https://youtrack.jetbrains.com/issue/KT-88943).
+>
+{style="warning"}
+
+Once an npm dependency is installed, you can use its API in your code as described in [Calling JS from Kotlin](js-interop.md).
+
 #### Migrate from the old DSL
 
-If your build script used the old DSL for npm dependencies, migrate first:
+The new DSL for npm dependencies is available since Kotlin 2.5.0. If your build script used the old DSL, migrate first:
 
-1. Remove the deprecated Gradle configuration wrapper, for example `implementation(npm("..."))` → `npm("...")`.
+1. Remove the deprecated Gradle configuration wrapper: `implementation`, `api`, `runtimeOnly`, or `compileOnly`.
+   For example `implementation(npm("..."))` → `npm("...")`.
 
    You can also follow the IDE quick-fix suggestions that remove the configuration wrapper.
 2. Update the deprecated functions as follows:
@@ -352,22 +378,8 @@ Compilation collects npm declarations from all source sets it uses, for example 
 `jsMain`. Because a `package.json` field can list a package only once, the plugin merges duplicate declarations:
 
 * Identical declarations are deduplicated.
-* Different version ranges for the same package are combined into an npm intersection range, such as
-  `"^1.0.0 >=1.1.0"`.
 * Location specifiers like `file:`, `git:`, or tarball URLs can't be merged. In this case, the plugin reports all
   conflicts and their source sets in a single diagnostic.
-
-By default, the plugin uses a separate instance of the [Yarn](https://yarnpkg.com/lang/en/) package manager to download
-and install npm dependencies. It works out of the box without additional configuration, but you can [tune it to specific needs](#yarn).
-
-You can also work with npm dependencies directly using the [npm](https://www.npmjs.com/) package manager instead.
-To use npm as your package manager, in your `gradle.properties` file, set the following property:
-
-```none
-kotlin.js.yarn=false
-```
-
-Once an npm dependency is installed, you can use its API in your code as described in [Calling JS from Kotlin](js-interop.md).
 
 ## run task
 
@@ -809,42 +821,43 @@ The Node.js toolchain runs in a Gradle build service shared by the whole build. 
 
 * Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without configuring
   Gradle repositories.
-* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. You can change the
-  directory with the `kotlin.user.home` Gradle property. Each version and platform is downloaded once and reused by all
-  builds on the machine, including builds that run in parallel.
+* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Downloads each
+  distribution only once per version and platform. All builds on the machine reuse the same distribution, including
+  builds that run in parallel.
 * Sets up an installation only when a task needs a Node.js executable.
 
-To enable the toolchain, set its mode in the `gradle.properties` file:
+To enable the toolchain, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts` file
+and explicitly register a toolchain service.
 
-```properties
-# Downloads and caches a Node.js distribution
-kotlin.js.nodeJsToolchainMode=download
-```
-
-For build-wide DSL configuration, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts`
-file and register a toolchain service. For example, to use the default Node.js toolchain service:
+Because the Node.js toolchain DSL is [Experimental](components-stability.md#stability-levels-explained), opt in with
+`@OptIn(ExperimentalNodeJsToolchainDsl::class)`:
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
+
 plugins {
     id("org.jetbrains.kotlin.ecosystem") version "%kotlinVersion%"
 }
 
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
 kotlin {
     toolchainManagement {
         nodeJs {
-            toolchainService {
-            }
+            toolchainService { } // Enables the default download-based service
         }
     }
 }
 ```
 
-Alternatively, if you use the `kotlin.js.nodeJsToolchainMode=download` property in your `gradle.properties` file, Gradle will automatically
-register the default Node.js toolchain service.
+Alternatively, it's also possible to use the `kotlin.js.nodeJsToolchainMode=download` property in your `gradle.properties`
+file to enable and register the default Node.js toolchain service. If both are applied, the DSL configuration has the priority.
 
 To download Node.js from a custom mirror, configure the `downloadBaseUrl` property:
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
+
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
 kotlin {
     toolchainManagement {
         nodeJs {
@@ -860,8 +873,10 @@ To use a Node.js instance that is already installed on the host, for example in 
 pre-installed toolchain service instead. If you don't set an explicit path, the plugin uses `node` from `PATH`:
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
 import org.jetbrains.kotlin.gradle.dsl.toolchain.nodejs.PreInstalledNodeJsToolchainService
 
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
 kotlin {
     toolchainManagement {
         nodeJs {
@@ -873,20 +888,11 @@ kotlin {
 }
 ```
 
-The same options are available as Gradle properties:
-
-```properties
-kotlin.js.nodeJsToolchainMode=preinstalled
-kotlin.js.nodeJsToolchainPreinstalledExecutable=/usr/local/bin/node
-kotlin.js.nodeJsToolchainInstallationDir=/path/to/installations
-kotlin.js.nodeJsToolchainDownloadBaseUrl=https://my.mirror.example.com/nodejs/dist
-```
-
 Toolchain configuration is available only build-wide, so subprojects can't declare conflicting toolchain options. If you
 previously declared the Ivy repository manually with `repositoriesMode = PREFER_SETTINGS` as a workaround, you can remove it.
 
-Until you enable the toolchain, projects continue to use the [default root-project setup](#use-pre-installed-node-js),
-and the `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
+Until you enable the toolchain, projects continue to use the [default root-project setup](#node-js).
+The `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
 
 ### Change Node.js version
 
@@ -897,7 +903,7 @@ following property to the `gradle.properties` file:
 kotlin.defaultNodeJsVersion=26.2.0
 ```
 
-The property applies to both the [Node.js toolchain](#node-js-toolchain-provisioning) and the [default root-project setup](#use-pre-installed-node-js).
+The property applies to both the [Node.js toolchain](#node-js-toolchain-provisioning) and the [default root-project setup](#node-js).
 
 If you use the default root-project setup and need a different version for a specific subproject,
 add the following lines to the subproject's `build.gradle(.kts)` file. For example:
@@ -923,35 +929,7 @@ project.plugins.withType(org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlu
 </tab>
 </tabs>
 
-To set a version for the entire project, including all subprojects, apply the same code to the `allprojects {}` block. For example:
-
-<tabs group="build-script">
-<tab title="Kotlin" group-key="kotlin">
-
-```kotlin
-allprojects {
-    project.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin> {
-        project.the<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec>().version = "26.2.0"
-    }
-}
-```
-
-</tab>
-<tab title="Groovy" group-key="groovy">
-
-```groovy
-allprojects {
-    project.plugins.withType(org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin) {
-        project.extensions.getByType(org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec).version = "26.2.0"
-    }
-}
-```
-
-</tab>
-</tabs>
-
-The Node.js toolchain ignores the `NodeJsEnvSpec.version` setting. If you need more control, implement your own
-`NodeJsToolchainService`.
+The Node.js toolchain ignores the `NodeJsEnvSpec.version` setting.
 
 ## Yarn
 
@@ -1218,4 +1196,4 @@ When you build the project, this code adds the following block to the `package.j
 }
 ```
 
-Learn more about writing `package.json` files for the npm registry in the [npm docs](https://docs.npmjs.com/cli/v6/configuring-npm/package-json).
+Learn more about writing `package.json` files for the npm registry in the [npm docs](https://docs.npmjs.com/cli/v12/configuring-npm/package-json).

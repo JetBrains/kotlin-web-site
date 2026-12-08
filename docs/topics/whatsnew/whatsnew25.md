@@ -711,7 +711,7 @@ mechanism in a project that **imports** Swift packages. Support for projects tha
 Kotlin 2.5.20. For more information, see [KT-90005](https://youtrack.jetbrains.com/issue/KT-90005).
 
 To enable Swift package generation, use the `export.swift.swiftPackageIntegration` DSL in your build script. For
-details, see the [Swift export documentation](native-swift-export.md).
+details, see the [Swift export documentation](native-swift-export-setup.md#swift-package-generation).
 
 ## Kotlin/Wasm
 
@@ -879,13 +879,11 @@ you call decides which field of the generated `package.json` file the dependency
 ```kotlin
 kotlin {
     sourceSets {
-        jsMain {
-            dependencies {
-                // Goes to dependencies in package.json
-                npm("lodash", "^4.17.21")
-                // Goes to devDependencies in package.json
-                npmDev("webpack-bundle-analyzer", "^4.10.2")
-            }
+        jsMain.dependencies {
+            // Goes to dependencies in package.json
+            npm("lodash", "^4.17.21")
+            // Goes to devDependencies in package.json
+            npmDev("webpack-bundle-analyzer", "^4.10.2")
         }
     }
 }
@@ -901,8 +899,10 @@ consistency:
 | `optionalNpm()`     | `npmOptional()` |                                          |
 | `peerNpm()`           | `npmPeer()`     | Doesn't support file-based dependencies. |
 
-The new functions also accept `Provider<String>` versions, as well as `File` and `Provider<Directory>` locations for
-local packages, so plugin authors and build scripts can resolve them lazily:
+The new functions also accept `Provider<String>` versions. For local packages, the `npm()`, `npmDev()`, and
+`npmOptional()` functions accept `File` locations.
+
+For example, you can use a Gradle version catalog for npm dependency versions:
 
 ```kotlin
 kotlin {
@@ -922,7 +922,6 @@ A compilation now collects the npm declarations from all source sets it uses, su
 follows:
 
 * Identical declarations are deduplicated.
-* Different version ranges for the same package are combined into an npm intersection range, such as `"^1.0.0 >=1.1.0"`.
 * Location specifiers like `file:`, `git:`, or tarball URLs can't be merged, so the plugin reports them in a single
   diagnostic that lists every conflict and its source set.
 
@@ -947,15 +946,15 @@ subproject or for the whole project.
 <primary-label ref="experimental-opt-in"/>
 <secondary-label ref="js"/>
 
-Kotlin 2.5.0 introduces a Node.js toolchain, a new way for the Kotlin Gradle plugin to download and install Node.js,
-modeled on [Gradle's JVM toolchains](https://docs.gradle.org/current/userguide/toolchains.html). The toolchain runs in a
-build service shared by the whole build, which:
+Kotlin 2.5.0 introduces a Node.js toolchain, a new way for the Kotlin Gradle plugin to download and install Node.js.
+The toolchain runs in a Gradle build service shared by the whole build, which:
 
-* Downloads distributions directly over HTTPS from the official Node.js site, without Gradle configurations or Ivy
-  repositories.
-* Installs them into the `~/.kotlin/toolchains/nodejs` at the machine level, so each version and platform is downloaded
-  once and then reused by all builds on the machine, even when they run in parallel.
-* Sets up an installation on demand, only when a task actually needs a Node.js executable.
+* Downloads Node.js distributions directly from the [official Node.js website](https://nodejs.org/dist), without
+  configuring Gradle repositories.
+* Installs distributions in the Kotlin user home directory, `~/.kotlin/toolchains/nodejs` by default. Downloads each
+  distribution only once per version and platform. All builds on the machine reuse the same distribution, including
+  builds that run in parallel.
+* Sets up an installation only when a task needs a Node.js executable.
 
 Previously, the plugin set up Node.js through the root project: subprojects used it at configuration time, and the
 distribution was resolved as a dependency through an ad-hoc Ivy repository that the plugin added and removed on the fly.
@@ -963,22 +962,34 @@ This design breaks isolated projects and conflicts with centralized repository d
 
 #### Enable the Node.js toolchain
 
-The Node.js toolchain is [Experimental](components-stability.md#stability-levels-explained). To try it out, opt in and
-set the toolchain mode in your `gradle.properties` file:
+To enable the Node.js toolchain, apply the `org.jetbrains.kotlin.ecosystem` settings plugin in your `settings.gradle.kts`
+file and explicitly register a toolchain service.
 
-```properties
-# Downloads and caches a Node.js distribution
-kotlin.js.nodeJsToolchainMode=download
-```
-
-Alternatively, enable and configure it at the project build level with the `org.jetbrains.kotlin.ecosystem` settings
-plugin in your `settings.gradle.kts` file. For example, to download Node.js from a custom mirror:
+Because the Node.js toolchain DSL is [Experimental](components-stability.md#stability-levels-explained), opt in with `@OptIn(ExperimentalNodeJsToolchainDsl::class)`:
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
+
 plugins {
     id("org.jetbrains.kotlin.ecosystem") version "2.5.0"
 }
 
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
+kotlin {
+    toolchainManagement {
+        nodeJs {
+            toolchainService { } // enables the default download-based service
+        }
+    }
+}
+```
+
+To download Node.js from a custom mirror, configure the `downloadBaseUrl` property:
+
+```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
+
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
 kotlin {
     toolchainManagement {
         nodeJs {
@@ -994,6 +1005,10 @@ To use a Node.js instance that is already installed on the host, for example, in
 pre-installed service instead. If you don't set an explicit path, the plugin uses `node` from `PATH`:
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
+import org.jetbrains.kotlin.gradle.dsl.toolchain.nodejs.PreInstalledNodeJsToolchainService
+
+@OptIn(ExperimentalNodeJsToolchainDsl::class)
 kotlin {
     toolchainManagement {
         nodeJs {
@@ -1005,36 +1020,27 @@ kotlin {
 }
 ```
 
-The same configuration is available through `gradle.properties`:
+Toolchain configuration is available only at the build level, so subprojects can't declare conflicting toolchain options.
+If you previously declared an Ivy repository manually with `repositoriesMode = PREFER_SETTINGS` as a workaround, you
+can remove it.
 
-```properties
-kotlin.js.nodeJsToolchainMode=preinstalled
-kotlin.js.nodeJsToolchainPreinstalledExecutable=/usr/local/bin/node
-kotlin.js.nodeJsToolchainInstallationDir=/path/to/installations
-kotlin.js.nodeJsToolchainDownloadBaseUrl=https://my.mirror.example.com/nodejs/dist
-```
-
-Configuration is available only at the project build level, so subprojects can't declare conflicting toolchain options.
-If you previously declared an Ivy repository manually with `repositoriesMode = PREFER_SETTINGS` as a workaround, you can
-now remove it.
-
-Existing projects retain the previous mechanism. The `NodeJsEnvSpec` settings, such as `version` and `download = false`,
-continue to work for Kotlin/JS and Kotlin/Wasm targets.
+Until you enable the toolchain, projects continue to use the previous root-project setup.
+The `NodeJsEnvSpec` settings, such as `version` and `download = false`, continue to work for Kotlin/JS and Kotlin/Wasm targets.
 
 #### Select a Node.js version
 
 Kotlin 2.5.0 adds the `kotlin.defaultNodeJsVersion` Gradle property, which changes the default Node.js version for both
-the new toolchain and the previous root-project mechanism:
+the Node.js toolchain and the previous root-project setup:
 
 ```properties
 kotlin.defaultNodeJsVersion=24.22.1
 ```
 
-The toolchain currently ignores the `NodeJsEnvSpec.version` setting, which is still supported by the previous mechanism.
-If you need more control, you can implement your own `NodeJsToolchainService`. In future releases, we plan to allow
-selecting Node.js versions per operation, for example, one version for resolving npm dependencies and another for
-running tests.
+The Node.js toolchain currently ignores the `NodeJsEnvSpec.version` setting, which is still supported by the previous mechanism.
+In future releases, we plan to allow selecting Node.js versions per operation. For example, one version for resolving
+npm dependencies and another for running tests.
 
+For more information, see [Node.js toolchain provisioning](js-project-setup.md#node-js-toolchain-provisioning).
 We would appreciate your feedback in [YouTrack](https://youtrack.jetbrains.com/issue/KT-88882).
 
 ### New diagnostic for implementing suspend function interfaces
@@ -1309,7 +1315,7 @@ Starting with Kotlin 2.5.0, the minimum supported Android Gradle plugin version 
 Kotlin 2.5.0 introduces the new Kotlin settings plugin for Gradle. The plugin simplifies configuring common settings
 across your parent Gradle project and subprojects.
 
-The initial version supports only the experimental [NodeJS toolchain service](#new-node-js-toolchain-provisioning).
+The initial version supports only the experimental [Node.js toolchain service](#new-node-js-toolchain-provisioning).
 Future Kotlin releases will add support for more features.
 
 To use the Kotlin settings plugin, add the following to your `settings.gradle(.kts)` file:
@@ -1597,9 +1603,9 @@ This section highlights important breaking changes and deprecations. For a compl
 * The deprecation level for the `watchosArm32` Kotlin/Native target is raised to an error.
 * The compiler now emits errors when processing the deprecated `macosX64`, `tvosX64`, and `watchosX64` targets.
 * Starting with Kotlin 2.5.0, Android NDK targets, `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, and
-  `androidNativeX64` are deprecated. They haven't been actively developed for a while and have a small user base. We
-  plan to gradually deprecate all Android NDK targets and eventually remove support for them during the Kotlin
-  2.5.0–2.6.0 release cycles.
+  `androidNativeX64` are [deprecated](compatibility-guide-25.md#deprecate-android-ndk-targets). They haven't been actively
+  developed for a while and have a small user base. We plan to gradually deprecate all Android NDK targets and eventually
+  remove support for them during the Kotlin 2.5.0–2.6.0 release cycles.
 * Starting with Kotlin 2.5.0, the compiler no longer consumes `klib` artifacts produced by compiler versions older than
   1.6.0 (ABI version 1.5.0 and earlier). If your project depends on one, update the library or recompile it with a
   supported compiler version.
