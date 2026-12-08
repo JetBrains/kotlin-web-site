@@ -1,4 +1,5 @@
 [//]: # (title: List-specific operations)
+<web-summary>Learn about operations specific to Kotlin lists, such as retrieving elements and parts by index, finding element positions, and modifying lists.</web-summary>
 
 [`List`](collection-types.md#list) is the most popular type of built-in collection in Kotlin. Index access to the elements
 of lists provides a powerful set of operations for lists. 

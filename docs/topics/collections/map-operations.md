@@ -1,4 +1,5 @@
 [//]: # (title: Map-specific operations)
+<web-summary>Learn about operations specific to Kotlin maps, such as retrieving keys and values, filtering, using plus and minus operators, and modifying maps.</web-summary>
 
 In [maps](collection-types.md#map), types of both keys and values are user-defined.
 Key-based access to map entries enables various map-specific processing capabilities from getting a value by key to separate
