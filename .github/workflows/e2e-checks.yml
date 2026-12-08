@@ -18,8 +18,13 @@ on:
       - 'package-lock.json'
       - 'eslint.config.mjs'
       - '.nvmrc'
+      - 'postcss.config.js'
       - 'docker-compose-e2e.yml'
+      - '.github/workflows/e2e-checks.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: e2e-${{ github.event.pull_request.number || github.ref }}
