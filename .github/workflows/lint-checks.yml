@@ -65,3 +65,24 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+  image-size-check:
+    name: Image size check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check changed image sizes
+        if: github.event_name == 'pull_request'
+        run: npm run lint:images
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
