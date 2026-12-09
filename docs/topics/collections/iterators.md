@@ -105,11 +105,11 @@ fun main() {
     // Anonymous function
     numbers.forEach(fun(number: String) {
         println(number)
+        // one
+        // two
+        // three
+        // four
     })
-    // one
-    // two
-    // three
-    // four
 //sampleEnd
 }
 ```
