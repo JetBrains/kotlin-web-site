@@ -65,8 +65,8 @@ symbol-processing-api-%kspVersion%.jar:\
 kotlin-stdlib-%kotlinVersion%.jar:\
 kotlinx-coroutines-core-jvm-%coroutinesVersion%.jar \
 com.google.devtools.ksp.cmdline.KSPJvmMain \
--language-version=2.0 \
--api-version=2.0 \
+-language-version=%languageVersion% \
+-api-version=%apiVersion% \
 -jvm-target=11 \
 -module-name=main \
 -source-roots=project_dir/src/kotlin/main \
