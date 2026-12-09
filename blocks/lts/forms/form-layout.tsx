@@ -5,6 +5,7 @@ import { useTextStyles } from '@rescui/typography';
 
 import { LandingLayout } from '@/components/landing-layout/landing-layout';
 import { KOTLIN_LTS_TITLE, LTS_URL } from '../constants';
+import { LTS_TOP_MENU } from '../navigation';
 import shared from '../lts.module.css';
 import styles from './forms.module.css';
 
@@ -25,9 +26,7 @@ export const FormLayout: FC<FormLayoutProps> = ({ title, eyebrow, intro, childre
             footerTheme="light"
             currentTitle={KOTLIN_LTS_TITLE}
             currentUrl={LTS_URL}
-            topMenuTitle={KOTLIN_LTS_TITLE}
-            topMenuHomeUrl={LTS_URL}
-            topMenuItems={[{ title: 'Support overview', url: LTS_URL }]}
+            {...LTS_TOP_MENU}
         >
             <Head>
                 <meta name="robots" content="noindex, nofollow" />

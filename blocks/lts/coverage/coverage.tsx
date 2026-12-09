@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import cn from 'classnames';
 import { cardCn } from '@rescui/card';
 import { useTextStyles } from '@rescui/typography';
-import { CodeIcon, PackageIcon, ServerIcon, FolderIcon, TabletIcon } from '@rescui/icons';
+import Image from 'next/image';
 
 import { SECTION_IDS } from '../constants';
 import { COVERAGE_ITEMS } from './coverage-data';
@@ -11,12 +11,18 @@ import { useCardEntrance } from '../use-card-entrance';
 import shared from '../lts.module.css';
 import styles from './coverage.module.css';
 
+import kotlinIcon from './images/kotlin.svg';
+import kotlinxIcon from './images/kotlinx.svg';
+import ktorIcon from './images/ktor.svg';
+import exposedIcon from './images/exposed.svg';
+import composeIcon from './images/compose-multiplatform.svg';
+
 const COVERAGE_ICONS = {
-    kotlin: CodeIcon,
-    kotlinx: PackageIcon,
-    ktor: ServerIcon,
-    exposed: FolderIcon,
-    compose: TabletIcon,
+    kotlin: kotlinIcon,
+    kotlinx: kotlinxIcon,
+    ktor: ktorIcon,
+    exposed: exposedIcon,
+    compose: composeIcon,
 };
 
 export const Coverage: FC = () => {
@@ -45,16 +51,14 @@ export const Coverage: FC = () => {
 
                 <ul ref={gridRef} className={styles.grid}>
                     {COVERAGE_ITEMS.map(({ id, title, text }) => {
-                        const Icon = COVERAGE_ICONS[id];
+                        const icon = COVERAGE_ICONS[id];
                         return (
                             <li
                                 key={id}
-                                className={cn(cardCn({ paddings: 24, borderRadius: 16 }), styles.card)}
+                                className={cn(cardCn({ paddings: 24, borderRadius: 8, disableBorder: true }), styles.card)}
                                 data-testid="lts-coverage-item"
                             >
-                                <span className={styles.icon} aria-hidden="true">
-                                    <Icon size="m" />
-                                </span>
+                                <Image src={icon} alt="" className={styles.icon} />
                                 <div className={styles.cardCopy}>
                                     <h3 className={cn(textCn('rs-h3'), styles.cardTitle)}>{title}</h3>
                                     <p className={cn(textCn('rs-text-2', { hardness: 'average' }), styles.cardText)}>

@@ -1,0 +1,16 @@
+<svg width="54" height="64" viewBox="0 0 54 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.3077C0 5.52 5.50432 0 12.2727 0H54V4.92308H12.2727C8.21045 4.92308 4.90909 8.23385 4.90909 12.3077C4.90909 16.3815 8.21045 19.6923 12.2727 19.6923H54V64H12.2727C5.50432 64 0 58.48 0 51.6923V12.3077ZM49.0909 24.6154H12.2727C9.51136 24.6154 6.96477 23.68 4.90909 22.1292V51.6923C4.90909 55.7662 8.21045 59.0769 12.2727 59.0769H49.0909V24.6154Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_3646_4368)"/>
+<path d="M9.81818 9.84615H54V14.7692H9.81818V9.84615Z" fill="url(#paint1_radial_3646_4368)"/>
+<defs>
+<radialGradient id="paint0_radial_3646_4368" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(54 -1.5165e-06) rotate(180) scale(54 64)">
+<stop stop-color="#E44857"/>
+<stop offset="0.504494" stop-color="#C711E1"/>
+<stop offset="1" stop-color="#7F52FF"/>
+</radialGradient>
+<radialGradient id="paint1_radial_3646_4368" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(54 -1.5165e-06) rotate(180) scale(54 64)">
+<stop stop-color="#E44857"/>
+<stop offset="0.504494" stop-color="#C711E1"/>
+<stop offset="1" stop-color="#7F52FF"/>
+</radialGradient>
+</defs>
+</svg>
