@@ -86,6 +86,11 @@ help you with.
         <p>Create a local plugin for custom build tasks, code generation, verification, or packaging.</p>
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-kotlin-toolchain-plugin-authoring" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-kotlin-toolchain-plugin-authoring">AI skill</a>
     </panel>
+    <panel>
+        <title>Migrating a KMP project from Objective-C export to Swift Export</title>
+        <p>Load when migrating a Kotlin Multiplatform iOS app from the Objective-C framework export (SKIE, KMP-NativeCoroutines) to Kotlin Swift Export, or fixing embedSwiftExportForXcode or generated-Swift errors after the switch.</p>
+        <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-native-swift-export-migration" as="button" icon="arrow-right" icon-position="right" id="kotlin-native-swift-export-migration">AI skill</a>
+    </panel>
 </panels>
 
 ## Contribute and share feedback
