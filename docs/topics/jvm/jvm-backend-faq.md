@@ -12,6 +12,7 @@ Declare a single `kotlin.version` property in the parent POM file and reuse it e
 * Set the `kotlin-maven-plugin` version once in your parent `pom.xml` file. To do so, set the Kotlin version in the
   `<properties>` section and reference it as `${kotlin.version}` in `<build><plugins>` or `<build><pluginManagement>` sections.
   For more information, see [Project configuration](mixing-java-kotlin-intellij.md#maven).
+  For a complete multi-module setup, see [Configure a multi-module Maven project](jvm-maven-multimodule.md).
 * Keep the Kotlin library versions aligned through the Kotlin BOM file so that `kotlin-stdlib`, `kotlin-reflect`,
   `kotlin-test`, and other artifacts always resolve to the same release and don't differ from module to module.
   For more information, see [Manage dependencies with a BOM](maven-set-dependencies.md#manage-dependencies-with-a-bom).
