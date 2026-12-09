@@ -46,7 +46,10 @@ test.describe('Kotlin Security Newsletter', () => {
             'href',
             /\/security-newsletter\/$/
         );
-        await expect(page.getByTestId('top-menu')).toHaveCount(0);
+        await expect(page.getByTestId('top-menu').getByRole('link', { name: 'Contact team', exact: true })).toHaveAttribute(
+            'href',
+            '/lts/contact/'
+        );
         await expect(main.getByRole('heading', { level: 1 })).toHaveText(NEWSLETTER_TITLE);
 
         const coverage = main.getByRole('region', { name: 'What you’ll get' });

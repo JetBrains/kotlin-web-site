@@ -6,6 +6,7 @@ import { createTextCn } from '@rescui/typography';
 import { NewsletterForm } from '@/blocks/kotlin-security-newsletter/newsletter-form';
 import styles from '@/blocks/kotlin-security-newsletter/newsletter.module.css';
 import { LTS_URL } from '@/blocks/lts/constants';
+import { LTS_TOP_MENU } from '@/blocks/lts/navigation';
 import { LandingLayout } from '@/components/landing-layout/landing-layout';
 import cubeGraphics from '@/public/images/state-of-kotlin-2026/deco-cube.webp';
 import sphereGraphics from '@/public/images/state-of-kotlin-2026/deco-sphere.webp';
@@ -61,7 +62,7 @@ export default function KotlinSecurityNewsletter() {
             description={DESCRIPTION}
             ogImageName="kotlin-security-newsletter.png"
             theme="light"
-            hideTopMenu
+            {...LTS_TOP_MENU}
         >
             <main>
                 <section className={styles.hero} aria-labelledby="newsletter-title">
@@ -125,9 +126,9 @@ export default function KotlinSecurityNewsletter() {
                         </h2>
                         <ul className={styles.items} role="list">
                             {RESOURCES.map(({ title, href, description }) => (
-                                <li key={title} className={styles.resource}>
+                                <li key={title}>
                                     <h3 className={cn(textCn('rs-h4'), styles.itemTitle)}>
-                                        <a href={href} className={textCn('rs-link')}>
+                                        <a href={href} className={textCn('rs-link', { mode: 'standalone' })}>
                                             {title}
                                         </a>
                                     </h3>

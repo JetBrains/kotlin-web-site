@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { LtsPage } from '../page/lts-page';
 import { testSelector } from '../utils';
-import { CONTACT_TEAM_URL, LTS_URL, PUBLIC_SUPPORT_URL } from '../../blocks/lts/constants';
+import { CONTACT_TEAM_URL, LTS_URL, NEWSLETTER_URL, PUBLIC_SUPPORT_URL } from '../../blocks/lts/constants';
 
 const FORMS_SERVICE_URL = 'https://forms-service.jetbrains.com/feedback';
 const EMAIL_VALIDATION_PATH = '/services/rest/validation/v1/checkEmail';
@@ -49,6 +49,28 @@ for (const viewport of [
                 // The current section is rendered as plain text; the other Solutions items stay links
                 await expect(navbar.getByRole('link', { name: 'Kotlin LTS' })).toHaveCount(0);
                 await expect(navbar.getByRole('link', { name: 'Multiplatform' }).first()).toBeVisible();
+            }
+        });
+
+        test('shows the same top menu on every LTS page', async () => {
+            for (const pageUrl of [LTS_URL, CONTACT_TEAM_URL, NEWSLETTER_URL]) {
+                await lts.page.goto(pageUrl);
+                await lts.page.locator('html.hydrated').waitFor();
+                const menu = lts.page.getByTestId('top-menu');
+                const overview = menu.getByRole('button', { name: 'Overview' });
+                if (await overview.isVisible()) await overview.click();
+                const newsletterLink = lts.page.getByRole('link', { name: 'Security Newsletter', exact: true });
+                if (pageUrl === NEWSLETTER_URL) {
+                    await expect(newsletterLink).toHaveCount(0);
+                    await expect(lts.page.getByText('Security Newsletter', { exact: true }).first()).toBeVisible();
+                } else {
+                    await expect(newsletterLink).toHaveAttribute('href', NEWSLETTER_URL);
+                }
+                await expect(menu.getByRole('link', { name: 'Contact team', exact: true })).toHaveAttribute(
+                    'href',
+                    CONTACT_TEAM_URL
+                );
+                await expect(menu.getByRole('link', { name: /^(Coverage|How it works|FAQ|Support overview)$/ })).toHaveCount(0);
             }
         });
 
@@ -101,6 +123,21 @@ for (const viewport of [
             await expect(code).toContainText('kotlin("jvm") version "2.x.y-lts.N"');
             expect(await lts.expectNoOverflow()).toBe(true);
             await expect(lts.main.getByText('Show handoff notes')).toHaveCount(0);
+        });
+
+        test('shows the public support terms in the Kotlin 2.4 tooltip', async () => {
+            const constraints = lts.page.getByTestId('lts-constraints');
+            await expect(constraints.getByRole('columnheader')).toHaveText([
+                'Kotlin 2.3 and earlier',
+                'Kotlin 2.4 until 31 Dec 2027',
+            ]);
+            const info = constraints.getByRole('button', { name: 'Free public support terms' });
+            await info.focus();
+            await expect(constraints.getByText('18 months of support per language release')).toBeVisible();
+            await expect(constraints.getByRole('link', { name: 'Learn more' })).toHaveAttribute(
+                'href',
+                PUBLIC_SUPPORT_URL
+            );
         });
 
         test('keeps the approved light surfaces and loads the artwork without overflow', async () => {
@@ -426,23 +463,6 @@ for (const viewport of [
             await expect(newsletter).toHaveURL('/lts/');
             await expect(newsletter.getByRole('heading', { level: 1 })).toHaveText('Kotlin Long-Term Security Support');
         });
-
-        test('section navigation reveals the process and closes the mobile menu', async ({ page }) => {
-            await lts.openSection('How it works');
-            await expect(page).toHaveURL(/#how$/);
-            if (viewport.width === 390) {
-                await expect(page.getByRole('link', { name: 'How it works', exact: true })).toHaveCount(0);
-            }
-            const heading = lts.process.getByRole('heading', { level: 2 });
-            await expect(heading).toBeInViewport({ ratio: 1 });
-            await expect
-                .poll(async () => {
-                    const headingBox = await heading.boundingBox();
-                    const navigationBox = await page.getByTestId('top-menu').boundingBox();
-                    return headingBox.y - (navigationBox.y + navigationBox.height);
-                })
-                .toBeGreaterThanOrEqual(0);
-        });
     });
 }
 
@@ -545,7 +565,10 @@ test('keeps the landing page cards and FAQ answers available without JavaScript'
     const page = await context.newPage();
     await page.goto(LTS_URL);
     const lts = new LtsPage(page);
-    await expect(lts.benefits.getByRole('table')).toBeVisible();
+    await expect(lts.benefits.getByRole('heading', { level: 3 })).toHaveText([
+        'Public support (free)',
+        'Paid Kotlin LTS',
+    ]);
     await expect(lts.coverage.getByRole('listitem')).toHaveCount(5);
     for (const card of [
         ...(await lts.coverage.getByRole('listitem').all()),
