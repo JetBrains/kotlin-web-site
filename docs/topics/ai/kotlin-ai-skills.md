@@ -77,6 +77,11 @@ help you with.
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-gradle-to-kotlin-toolchain-plugin" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-gradle-to-kotlin-toolchain-plugin">AI skill</a>
     </panel>
     <panel>
+        <title>Migrate from Objective-C interop to Swift export</title>
+        <p>Migrate a Kotlin Multiplatform project from the interoperability through the Objective-C framework to Swift export.</p>
+        <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-native-swift-export-migration" as="button" icon="arrow-right" icon-position="right" id="kotlin-native-swift-export-migration">AI skill</a>
+    </panel>
+    <panel>
         <title>Build projects with Kotlin Toolchain</title>
         <p>Create, configure, build, test, and package Kotlin and Java projects using Kotlin Toolchain.</p>
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-kotlin-toolchain" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-kotlin-toolchain">AI skill</a>
