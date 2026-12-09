@@ -67,6 +67,11 @@ help you with.
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-native-build-performance" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-native-build-performance">AI skill</a>
     </panel>
     <panel>
+        <title>Migrate from Objective-C interop to Swift export</title>
+        <p>Migrate a Kotlin Multiplatform project from the interoperability through the Objective-C framework to Swift export.</p>
+        <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-native-swift-export-migration" as="button" icon="arrow-right" icon-position="right" id="kotlin-native-swift-export-migration">AI skill</a>
+    </panel>
+    <panel>
         <title>Migrate a Gradle project to Kotlin Toolchain</title>
         <p>Migrate an entire Gradle-based Kotlin project to <a href="https://kotlin-toolchain.org/latest/">Kotlin Toolchain</a>, including its configuration, plugins, and CI workflows.</p>
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-gradle-to-kotlin-toolchain-project" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-gradle-to-kotlin-toolchain-project">AI skill</a>
@@ -75,11 +80,6 @@ help you with.
         <title>Convert a Gradle plugin to a Kotlin Toolchain plugin</title>
         <p>Reimplement an existing Gradle plugin as a local Kotlin Toolchain plugin.</p>
         <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-tooling-gradle-to-kotlin-toolchain-plugin" as="button" icon="arrow-right" icon-position="right" id="kotlin-tooling-gradle-to-kotlin-toolchain-plugin">AI skill</a>
-    </panel>
-    <panel>
-        <title>Migrate from Objective-C interop to Swift export</title>
-        <p>Migrate a Kotlin Multiplatform project from the interoperability through the Objective-C framework to Swift export.</p>
-        <a href="https://github.com/Kotlin/kotlin-agent-skills/tree/main/skills/kotlin-native-swift-export-migration" as="button" icon="arrow-right" icon-position="right" id="kotlin-native-swift-export-migration">AI skill</a>
     </panel>
     <panel>
         <title>Build projects with Kotlin Toolchain</title>
