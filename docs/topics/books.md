@@ -6,6 +6,26 @@ appreciate all their efforts in helping us increase a number of professional Kot
 Here are just a few books we've reviewed and recommend you for learning Kotlin. You can find more books on [our 
 community website](https://kotlin.link/).
 
+## Compose counter test
+
+**Kotlin/JS**
+
+<inline-frame src="/assets/compose-books/js/index.html" width="100%" height="112px"/>
+
+**Kotlin/Wasm**
+
+<inline-frame src="/assets/compose-books/wasmJs/index.html" width="100%" height="112px"/>
+
+**Local preview only, for reference**
+
+**Kotlin/JS**
+
+<inline-frame src="http://localhost:8765/compose-books/js/index.html" width="100%" height="112px"/>
+
+**Kotlin/Wasm**
+
+<inline-frame src="http://localhost:8765/compose-books/wasmJs/index.html" width="100%" height="112px"/>
+
 <table style="none">
 <tr>
 <td>
