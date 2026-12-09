@@ -36,7 +36,7 @@ Here you'll learn how to develop a backend application with Kotlin server-side.
 * **Introduce Kotlin to your Java project:**
 
   * [Configure a Java project to work with Kotlin](mixing-java-kotlin-intellij.md)
-  * [Add Kotlin tests to your Java Maven project](jvm-test-using-junit.md)
+  * [Add Kotlin tests to your Java project](jvm-test-using-junit.md)
 
 * **Create a backend app from scratch with Kotlin:**
 
