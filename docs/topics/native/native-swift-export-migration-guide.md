@@ -16,6 +16,9 @@ from the Objective-C framework to Swift export:
 
 > Explore the [public sample project](https://github.com/Kotlin/swift-export-sample) with Swift export already set up.
 >
+> You can also hand over the migration to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-native-swift-export-migration/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
 {style="tip"}
 
 ## Check the requirements
