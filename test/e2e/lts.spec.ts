@@ -227,6 +227,38 @@ for (const viewport of [
             expect(await lts.expectNoOverflow()).toBe(true);
         });
 
+        test('plays the support timeline once from past to future', async ({ page }) => {
+            await page.emulateMedia({ reducedMotion: 'no-preference' });
+            await page.reload();
+            await page.locator('html.hydrated').waitFor();
+
+            const timeline = page.getByTestId('lts-constraints-timeline');
+            await timeline.scrollIntoViewIfNeeded();
+            const plaques = timeline.getByRole('cell').filter({ hasText: /Standard library|Backported/ });
+            await expect.poll(() => timeline.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
+            await timeline.evaluate((element) =>
+                Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
+            );
+            for (const plaque of await plaques.all()) {
+                await expect(plaque).toBeVisible();
+                await expect(plaque).not.toHaveCSS('clip-path', /inset\(0px 100%/);
+            }
+            await lts.hero.scrollIntoViewIfNeeded();
+            await timeline.scrollIntoViewIfNeeded();
+            expect(await timeline.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
+        });
+
+        test('shows the support timeline without motion when reduced motion is on', async ({ page }) => {
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await page.reload();
+            await page.locator('html.hydrated').waitFor();
+
+            const timeline = page.getByTestId('lts-constraints-timeline');
+            await timeline.scrollIntoViewIfNeeded();
+            await expect(timeline.getByText('Backported security fixes on request')).toBeVisible();
+            expect(await timeline.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
+        });
+
         test('stops active motion and keeps all cards visible with reduced motion', async ({ page }) => {
             await lts.coverage.getByRole('listitem').first().scrollIntoViewIfNeeded();
             await expect

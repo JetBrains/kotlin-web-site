@@ -110,6 +110,92 @@
     white-space: nowrap;
 }
 
+.corner,
+.columnHeader {
+    position: relative;
+}
+
+.isPending .support {
+    clip-path: inset(0 100% 0 0);
+}
+
+.isPlaying .corner::after,
+.isPlaying .columnHeader::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: #7f52ff;
+    transform-origin: left center;
+    animation:
+        lts-timeline-line var(--line-duration) linear var(--line-delay) both,
+        lts-timeline-fade 400ms ease-out 1600ms forwards;
+    content: '';
+}
+
+.isPlaying .corner::after {
+    --line-delay: 0ms;
+    --line-duration: 350ms;
+}
+
+.isPlaying .columnHeader:nth-child(2)::after {
+    --line-delay: 350ms;
+    --line-duration: 500ms;
+}
+
+.isPlaying .columnHeader:nth-child(3)::after {
+    --line-delay: 850ms;
+    --line-duration: 500ms;
+}
+
+.isPlaying .paidSupport {
+    animation: lts-timeline-reveal 1000ms linear 350ms both;
+}
+
+.isPlaying .publicSupport {
+    animation: lts-timeline-reveal 500ms linear 850ms both;
+}
+
+@keyframes lts-timeline-line {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes lts-timeline-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes lts-timeline-reveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .isPending .support {
+        clip-path: none;
+    }
+
+    .isPlaying .corner::after,
+    .isPlaying .columnHeader::after,
+    .isPlaying .support {
+        animation: none;
+        content: none;
+    }
+}
+
 @media (--ktl-ml-down) {
     .comparison {
         grid-template-columns: repeat(2, minmax(0, 1fr));
