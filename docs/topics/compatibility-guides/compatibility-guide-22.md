@@ -366,7 +366,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: Kotlin 2.2.0 deprecates support for:
-> * REPL
+>   * REPL
 >   * JSR-223: Since the [JSR](https://jcp.org/en/jsr/detail?id=223) is in **Withdrawn** state. The JSR-223 implementation continues to work with language version 1.9 but there are no plans to migrate to the K2 compiler in the future.
 >   * The `KotlinScriptMojo` Maven plugin. You will see compiler warnings if you continue to use it.
 >

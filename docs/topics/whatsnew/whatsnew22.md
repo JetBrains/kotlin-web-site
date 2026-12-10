@@ -1331,7 +1331,7 @@ for a complete overview of all breaking changes and deprecations in this release
 * Kotlin scripting remains an important part of Kotlin's ecosystem, but we're focusing on specific use cases such as 
   custom scripting, as well as `gradle.kts` and `main.kts` scripts, to provide a better experience. 
   To learn more, see our updated [blog post](https://blog.jetbrains.com/kotlin/2024/11/state-of-kotlin-scripting-2024/). As a result, Kotlin 2.2.0 deprecates support for:
-* REPL
+  * REPL
   * JSR-223: Since this [JSR](https://jcp.org/en/jsr/detail?id=223) is in the **Withdrawn** state, the JSR-223 
     implementation continues to work with language version 1.9 but won't be migrated to use the K2 compiler in the future.
   * The `KotlinScriptMojo` Maven plugin: We didn't see enough traction with this plugin. You will see compiler warnings if you continue to use it.
