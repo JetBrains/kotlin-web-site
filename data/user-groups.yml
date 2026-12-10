@@ -307,6 +307,12 @@
     position:
       lat: 28.632713
       lng: 77.219739  
+  - name: Kotlin User Group Pune
+    country: India
+    url: https://kugpune.vercel.app
+    position:
+        lat: 18.5204
+        lng: 73.8567
   - name: Azerbaijan KUG
     country: Azerbaijan
     url: https://www.facebook.com/groups/395337754167951/
