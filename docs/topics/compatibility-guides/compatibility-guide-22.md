@@ -366,6 +366,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Incompatible change type**: source
 >
 > **Short summary**: Kotlin 2.2.0 deprecates support for:
+> * REPL
 >   * JSR-223: Since the [JSR](https://jcp.org/en/jsr/detail?id=223) is in **Withdrawn** state. The JSR-223 implementation continues to work with language version 1.9 but there are no plans to migrate to the K2 compiler in the future.
 >   * The `KotlinScriptMojo` Maven plugin. You will see compiler warnings if you continue to use it.
 >
@@ -374,6 +375,7 @@ perspective (for example, from Java) is out of the scope of this document.
 > **Deprecation cycle**:
 >
 > - 2.1.0: deprecate the use of REPL in `kotlinc` with a warning
+> - 2.2.0: deprecate JSR-223, support can be restored by switching to language version 1.9; deprecate the `KotlinScriptMojo` Maven plugin
 > - 2.4.0: remove Kotlin script execution through the `KotlinScriptMojo` Maven plugin
 
 ### Deprecate disambiguation classifier properties
