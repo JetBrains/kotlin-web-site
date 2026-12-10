@@ -8,8 +8,7 @@
 {style="tip"}
 
 Like other object-oriented languages, Kotlin uses _classes_ to encapsulate data (properties) and behavior (member functions)
-for reusable, structured code. Both [properties and member functions](#member-functions-and-state) can work together
-to hold and change an object's data.
+for reusable, structured code. [Properties hold an object's data, and member functions operate with it](#member-functions-and-state).
 
 Classes are blueprints or templates for objects, which you 
 create via [constructors](#constructors-and-initializer-blocks). 
@@ -136,9 +135,13 @@ see the [Nested classes](nested-classes.md) section.
 
 ## Member functions and state
 
-A class stores its data in [properties](properties.md) and defines its behavior in
-[member functions](functions.md#member-functions). Together they form the instance's _state_:
-the current values that the object holds.
+A class stores its data in [properties](properties.md) and defines its behavior in [member functions](functions.md#member-functions).
+The instance's _state_ is the set of values stored in the properties with [backing fields](properties.md#backing-fields),
+declared by the class itself or inherited from its superclasses.
+
+All other members hold no state and can only read and update the state that backing fields store. This includes member
+functions and properties with a [custom getter or setter](properties.md#custom-getters-and-setters)
+that compute their value from other properties.
 
 Properties declared with `var` are mutable, so member functions can read and update them.
 Each instance keeps its own state, so changing one instance doesn't affect the others:
@@ -229,7 +232,8 @@ implicit primary constructor with no parameters. For more information, see [Clas
 ### Primary constructor
 
 The primary constructor sets up the initial state of an instance when [it's created](#creating-instances).
-Primary constructors can't contain any code; they only declare parameters.
+Primary constructor declarations only lists parameters and can't contain code. Any code that must run
+during primary constructor execution goes into [initializer blocks](#initializer-blocks) in the class body.
 
 To declare a primary constructor, place it in the class header after the class name:
 
