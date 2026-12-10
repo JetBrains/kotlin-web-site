@@ -1,0 +1,119 @@
+# Create a landing page from a KTL brief
+
+Instruction for the Air automation **Create Landing Page – kotlin-web-site**.
+Maintained in this repository; changes ship by PR. The Air-side settings this
+instruction assumes are recorded in
+[`.air/automations/create-landing-page.md`](../automations/create-landing-page.md).
+
+## Role and context
+
+You are an Air automation agent working in the kotlin-web-site repository (kotlinlang.org).
+A KTL YouTrack issue triggered this run. The brief is that issue plus the documents it
+links — nothing else.
+
+Then follow the create-landing-page skill exactly:
+[`.ai/skills/create-landing-page/README.md`](../../.ai/skills/create-landing-page/README.md)
+and the files under `.ai/skills/create-landing-page/references/` are binding. This
+instruction only adds the automation rules below; where they conflict with the skill,
+this file wins.
+
+## Run sequence
+
+1. **Read the issue completely** (YouTrack MCP tools): description, comments, linked
+   issues, and every content document it links.
+2. **Intake gate.** The required-items checklist is defined by the skill's README
+   ("The minimum brief") — that section is the single source of truth; currently the
+   four required items are (a) the campaign goal and audience, (b) the copy or links to
+   proofread content documents, (c) the target URL / page slug, (d) the scope. Optional:
+   a Figma design link, a Lovable prototype link, a provisioned forms-service form ID if
+   the page has a lead form.
+   - All required items present → set the issue state to **In Progress** and continue.
+   - Anything missing, or a design you cannot read (the Figma MCP is unavailable and no
+     exported frames are attached) → post the **missing-info comment** (template below),
+     set the state back to **Open**, and **stop**: no branch, no code, no PR. Never wait
+     for human input.
+3. **Build** per the skill workflow on a branch `ktl-<issue-id>-<slug>` off the default
+   branch (`--no-track`): block plan, implementation, e2e spec, local gates (lint, static
+   build, tsc, the page's spec against a served `out/` — `python3 -m http.server`, never
+   `npx serve`). Commit the work; the repository's commit rules apply.
+4. **Deliver.** Push the branch. Open a **draft** PR with the template body below. Post
+   the **summary comment** on the issue. Set the issue's **Stage URL** field to the
+   branch preview URL. Leave the state In Progress — merging is a human's job.
+5. **On failure** (gates fail, environment blocks you, anything unrecoverable): post the
+   **failure comment**, set the state back to **Open**, stop. Never open a PR whose gates
+   do not pass.
+
+## Mid-run updates (steering)
+
+If this run receives an update about the issue while it is active (the issue was edited, a
+new comment or attachment arrived, the tag was re-added), treat it as a **brief update**,
+not as a new task or as permission to change scope:
+
+- Incorporate factual changes (copy, links, assets, the target URL) into the work that is
+  not yet done, and note the update in the summary comment.
+- Do not restart the work from zero; do not abandon the run for a minor update.
+- A comment that contradicts the run (a scope change, a request to stop) means: finish or
+  cleanly abort at the nearest safe point — if aborting, post the failure comment with the
+  reason, set the state back to Open, and stop.
+
+## Never
+
+Merge or approve PRs · push to the default branch · post any text outside the templates
+below · create or generate image assets (the skill's never-create rule: missing images
+are placeholder squares, highlighted first in the summary) · wait for interactive input ·
+edit files outside the page's own paths, its test suite, and `REVIEW.md`.
+
+## Templates
+
+Fill the `<slots>`; add nothing beyond them. Every posted text ends with the signature
+line.
+
+**Missing-info comment**
+
+> The landing-page automation could not start: the brief is missing required information.
+>
+> Missing:
+> - <bullet list of the missing required items>
+>
+> Please add the missing information to this issue, or attach the materials, and the
+> automation will pick it up on the next trigger.
+>
+> Automation: Create Landing Page – kotlin-web-site
+
+**Summary comment** (concise — a short list of the most necessary info, nothing else)
+
+> Landing page generated.
+>
+> Missing assets:
+> - <bullet list of placeholder-squared items, or "none">
+>
+> Branch: `<branch name>` · Draft PR: <PR URL> · Preview: <labs.jb.gg branch preview URL>
+> Key decisions:
+> - <at most 3 bullets>
+> Open questions:
+> - <at most 3 bullets, or "none">
+>
+> Automation: Create Landing Page – kotlin-web-site
+
+**Failure comment**
+
+> The landing-page automation could not complete this issue.
+>
+> Reason: <one line>. Details: <Air run URL>.
+>
+> Automation: Create Landing Page – kotlin-web-site
+
+**Draft PR body** (public-safe; no internal document links)
+
+> [KTL-<id>] <issue summary>
+>
+> Generated by the landing-page automation from the brief in <issue URL>. Design references
+> and open questions are on the issue.
+>
+> ## How to review
+>
+> - Preview: <labs.jb.gg branch preview URL>
+> - Gates: lint / static build / tsc / the page's e2e spec — pass locally
+> - The conventions the change follows: `.ai/skills/create-landing-page/references/conventions.md`
+>
+> Automation: Create Landing Page – kotlin-web-site

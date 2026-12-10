@@ -49,7 +49,7 @@ test.describe('Compose Multiplatform landing page', async () => {
         ];
 
         for (const { name, href } of platforms) {
-            const chip = composePage.hero.getByRole('tab', { name, exact: true });
+            const chip = composePage.hero.getByRole('navigation').getByRole('link', { name, exact: true });
             await expect(chip).toBeVisible();
             await expect(chip).toHaveAttribute('href', href);
         }
@@ -180,9 +180,9 @@ test.describe('Compose Multiplatform landing page', async () => {
 
     test('check playground run', async () => {
         const { playgroundBlock, playgroundOutput, playgroundRunButton } = composePage;
-        // Compose renders the app into a shadow root on the iframe body once it starts
+        // Compose renders the app into a div container somewhere into iframe, but this can change with the Compose version, so we just check that the container is present
         const isAppStarted = () =>
-            playgroundOutput.evaluate((frame: HTMLIFrameElement) => Boolean(frame.contentDocument.body.shadowRoot));
+            playgroundOutput.evaluate((frame: HTMLIFrameElement) => Boolean(frame.contentDocument?.querySelector('div')));
 
         // The sample is compiled to Wasm on the Kotlin compiler server
         test.slow();

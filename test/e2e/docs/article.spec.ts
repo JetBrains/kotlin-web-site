@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import os from 'os';
-import { checkFullPageScreenshot, checkScreenshot, skipProduction, testSelector } from '../../utils';
+import { checkFullPageScreenshot, checkScreenshot, onlyIn, testSelector } from '../../utils';
 import { WebHelpPage } from './page';
 import { ELEMENT_PADDING_OFFSET, RESOLUTIONS } from '../visual-constants';
 
 test.describe('Docs: Test Page appearance', async () => {
-    skipProduction();
+    onlyIn(['full'], 'Test page is available in branch builds only');
 
     test.beforeEach(async ({ page }) => {
         const webHelpPage = new WebHelpPage(page, '/docs/test-page.html');

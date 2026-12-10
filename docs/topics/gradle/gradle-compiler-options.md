@@ -84,7 +84,7 @@ You can configure compiler options for a specific compilation unit or task in a 
 block inside the task configuration:
 
 ```kotlin
-tasks.named<KotlinJvmCompile>("compileKotlin"){
+tasks.named<KotlinJvmCompile>("compileKotlin") {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
     }
@@ -213,7 +213,7 @@ kotlin {
 }
 
 // Example of overriding at compilation unit level
-tasks.named<KotlinJvmCompile>("compileKotlin"){
+tasks.named<KotlinJvmCompile>("compileKotlin") {
     compilerOptions {
         apiVersion = KotlinVersion.fromVersion("%apiVersion%")
     }
@@ -232,7 +232,7 @@ plugins {
 }
 
 kotlin {
-  // Extension level
+    // Extension level
     compilerOptions {
         jvmTarget = JvmTarget.fromTarget("%jvmLTSVersionSupportedByKotlin%")
         languageVersion = KotlinVersion.fromVersion("%languageVersion%")
@@ -434,7 +434,7 @@ For example, if you have:
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += listOf("-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
+    freeCompilerArgs += listOf("-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
 }
 ```
 
@@ -444,7 +444,7 @@ kotlinOptions {
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += ["-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
+    freeCompilerArgs += ["-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
 }
 ```
 
@@ -460,7 +460,7 @@ Migrate to:
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(listOf("-Xcontext-receivers", "-Xinline-classes"))
+        freeCompilerArgs.addAll(listOf("-Xcontext-parameters", "-Xinline-classes"))
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -474,7 +474,7 @@ kotlin {
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(["-Xcontext-receivers", "-Xinline-classes"])
+        freeCompilerArgs.addAll(["-Xcontext-parameters", "-Xinline-classes"])
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -582,10 +582,10 @@ Here is a complete list of Kotlin compiler options available through the Kotlin 
 | Name                  | Description                                                                                                                                                                          | Possible values                                         | Default value |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|---------------|
 | `allWarningsAsErrors` | Report an error if there are any warnings                                                                                                                                            |                                                         | false         |
-| `apiVersion`          | Control which Kotlin APIs your code can use. For more information, see [`-api-version`](compiler-reference.md#api-version-version).                                                  | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL) |               |
+| `apiVersion`          | Control which Kotlin APIs your code can use. For more information, see [`-api-version`](compiler-reference.md#api-version-version).                                                                                         | "2.2", "2.3", "2.4", "2.5", "2.6" (EXPERIMENTAL)        |               |
 | `extraWarnings`       | Enables [additional declaration, expression, and type compiler checks](whatsnew21.md#extra-compiler-checks) that emit warnings if true                                               | `true`, `false`                                         | `false`       |
 | `freeCompilerArgs`    | A list of additional compiler arguments. You can use experimental `-X` arguments here too. See an [example](#example-of-additional-arguments-usage-via-freecompilerargs)             |                                                         | []            |
-| `languageVersion`     | Control which Kotlin language features and syntax are available during compilation. For more information, see [`-language-version`](compiler-reference.md#language-version-version). | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL) |               |
+| `languageVersion`     | Control which Kotlin language features and syntax are available during compilation. For more information, see [`-language-version`](compiler-reference.md#language-version-version).                                             | "2.2", "2.3", "2.4", "2.5", "2.6" (EXPERIMENTAL)        |               |
 | `optIn`               | A property for configuring a list of [opt-in compiler arguments](opt-in-requirements.md)                                                                                             | `listOf( /* opt-ins */ )`                               | `emptyList()` |
 | `progressiveMode`     | Enables the [progressive compiler mode](whatsnew13.md#progressive-mode)                                                                                                              | `true`, `false`                                         | `false`       |
 | `suppressWarnings`    | Don't generate warnings                                                                                                                                                              |                                                         | false         |

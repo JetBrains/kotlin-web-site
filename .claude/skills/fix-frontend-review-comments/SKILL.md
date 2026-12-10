@@ -27,6 +27,6 @@ Inputs it expects (pass whatever the user gave you; the rest have safe defaults)
 
 Two things worth restating because they are the usual failure modes:
 
-- `.ai/guidelines.md` is binding for every edit.
+- `.ai/guidelines.md` (with its topic file `.ai/testing.md` for test work) is binding for every edit.
 - Out-of-scope paths (`docs/`, `data/**`, `redirects/`, `.teamcity/`, `.github/`, `scripts/`,
   dependency versions) are escalated in the report, never edited.
