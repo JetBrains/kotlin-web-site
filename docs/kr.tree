@@ -332,6 +332,11 @@
             <toc-element toc-title="Compiler options" topic="compiler-reference.md"/>
             <toc-element topic="compiler-execution-strategy.md"/>
         </toc-element>
+        <toc-element toc-title="Compiler diagnostics">
+            <toc-element toc-title="Diagnostics overview" topic="diagnostics.md"/>
+            <toc-element topic="diagnostic-return-type-mismatch.md"/>
+            <toc-element topic="diagnostic-argument-type-mismatch.md"/>
+        </toc-element>
         <toc-element toc-title="Kotlin compiler plugins">
             <toc-element toc-title="Overview" topic="compiler-plugins-overview.md"/>
             <toc-element toc-title="All-open" topic="all-open-plugin.md"/>
