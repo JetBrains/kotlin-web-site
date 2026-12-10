@@ -7,11 +7,16 @@ import { InfoOutlineIcon } from '@rescui/icons';
 import { CONTACT_TEAM_URL, PUBLIC_SUPPORT_URL } from '../constants';
 import shared from '../lts.module.css';
 import styles from './constraints.module.css';
+import { useTimelineEntrance } from './use-timeline-entrance';
 
 const tooltipTextCn = createTextCn('dark');
 
 export const Constraints: FC = () => {
     const textCn = useTextStyles();
+    const timelineRef = useTimelineEntrance<HTMLTableElement>({
+        pending: styles.isPending,
+        playing: styles.isPlaying,
+    });
 
     return (
         <section
@@ -32,7 +37,13 @@ export const Constraints: FC = () => {
                         <a className={textCn('rs-link')} href={CONTACT_TEAM_URL}>Get a free assessment of your stack</a>
                     </p>
                 </div>
-                <table role="table" aria-label="Kotlin security support by version" className={cn(textCn('rs-text-2'), styles.comparison)}>
+                <table
+                    ref={timelineRef}
+                    role="table"
+                    aria-label="Kotlin security support by version"
+                    className={cn(textCn('rs-text-2'), styles.comparison)}
+                    data-testid="lts-constraints-timeline"
+                >
                     <thead role="rowgroup" className={styles.rowGroup}>
                         <tr role="row" className={styles.row}>
                             <td role="cell" className={styles.corner} />
