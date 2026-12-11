@@ -1,29 +1,29 @@
 [//]: # (title: Data classes)
-[//]: # (description: Learn what data classes in Kotlin are, when to use them, which members the compiler generates for them, and why named data classes are usually better than Pair and Triple.)
 
-A data class is a kind of class optimized for holding data, as opposed to packing related behavior. This follows the
-data-oriented programming approach that focuses on simple data structures that hold information as plain values and keeps
-the program's logic and behavior in separate functions that operate that data.
-Use data classes for the values that your program passes around and stores, for example:
+<web-summary>Learn how to use data classes in Kotlin, which members the compiler generates, and when to choose named data classes over Pair and Triple.</web-summary>
+
+A _data class_ is a class designed to make it easier to work with the data it holds. This follows the
+_data-oriented programming_ approach. Simple data structures hold information as plain values, and separate functions
+operate on that data. Use data classes for values you store or pass between different parts of your program, for example:
 
 * A user profile or another entity that comes from a database or a server response.
 * A point, a size, or a color in a user interface.
 * The description of a command or event in your system.
 * A result with more than one value, like the quotient and remainder of a division.
 
-The crucial difference with regular classes is that an instance of a data class is in principle determined by the _data_
-it holds, as opposed to the identity of the instance. This is visible in the [pre-generated functions](#generated-functions)
+The difference between data classes and regular classes is that an instance of a data class is determined by the _data_
+it holds, instead of the identity of the instance. This is visible in the [generated functions](#generated-functions)
 that data classes have. Printing an instance of a data class shows all the primary properties, and equality ensures that
 two instances holding the same data are considered equal for all purposes.
 
-Kotlin stores data classes like any other class: an instance of a data class is a regular object, and
-a variable of a data class type holds a reference to it. Kotlin gives no guarantees about stack or heap allocation, and
-a data class is neither a struct nor a value type. If you need a type that wraps a single value, which the compiler can
-represent without creating an object, use an [inline value class](inline-classes.md) instead.
+Like instances of regular classes, data class instances are objects. A variable of a data class type holds a reference
+to an instance. Kotlin gives no guarantees about stack or heap allocation, and a data class is neither a struct nor a
+value type. If you need a type that wraps a single value, which the compiler can represent without creating an object,
+use an [inline value class](inline-classes.md) instead.
 
 ## Declare a data class
 
-To declare a data class, add the `data` keyword before the `class` and declare the data that the class holds
+To declare a data class, add the `data` keyword before `class` and declare the data that the class holds
 as primary constructor parameters:
 
 ```kotlin
@@ -35,14 +35,15 @@ To keep the generated functions consistent and meaningful, a data class has to f
 * The primary constructor must have at least one parameter.
 * All primary constructor parameters must be marked as `val` or `var`.
 * A data class is always `final`, so it [can't be inherited from](#inheritance).
-* No custom implementations of the `componentN()` and `copy()` functions are allowed. But you can still write your own
+* You can't provide custom implementations of the `componentN()` and `copy()` functions. But you can still write your own
   `equals()`, `hashCode()`, and `toString()` functions, which replace the [generated ones](#generated-functions).
 
-You can create instances of a data class the same way as instances of any other class: pass the arguments in the order
-of the constructor parameters, or pass them by name in any order, for example, `User(age = 35, name = "Jane")`.
+You can create instances of a data class the same way as instances of any other [class](classes.md): pass the arguments
+in the order of the constructor parameters, or pass them by name in any order, for example, `User(age = 35, name = "Jane")`.
 
-As with regular classes, you can give constructor parameters default values so that you can omit them at the call site,
-and you can add secondary constructors that build the data from other input and delegate to the primary constructor:
+Like regular classes, data classes can have constructor parameters with default values, so you can omit the corresponding
+arguments at the call site.
+You can also add secondary constructors that build the data from other input and delegate to the primary constructor:
 
 ```kotlin
 data class Point(val x: Int = 0, val y: Int = 0) {
@@ -59,8 +60,8 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> On the JVM, if the generated class needs to have a parameterless constructor, default values for the properties have
-> to be specified (see [Constructors](classes.md#constructors-and-initializer-blocks)):
+> On the JVM, if the generated class needs to have a constructor without parameters, you must specify the default values
+> for the properties. For more information, see [Constructors and initializer blocks](classes.md#constructors-and-initializer-blocks):
 >
 > ```kotlin
 > data class User(val name: String = "", val age: Int = 0)
@@ -68,8 +69,8 @@ fun main() {
 >
 {style="note"}
 
-Just like in regular classes, you can add other class members, such as functions, computed properties, or validation in
-the `init` block:
+Just like in regular classes, you can add other class members, such as functions or computed properties, and validate
+data in the `init` block:
 
 ```kotlin
 data class User(val name: String, val age: Int) {
@@ -84,8 +85,7 @@ data class User(val name: String, val age: Int) {
 }
 ```
 
-Such members don't take part in the [generated functions](#generated-functions), which are derived only from the
-[properties](#properties) of the primary constructor.
+The [generated functions](#generated-functions) only use the [properties](#properties) declared in the primary constructor.
 
 You can also declare [extension functions](extensions.md#extension-functions) for a data class in another file,
 for example, `fun User.canVote(): Boolean = age >= 18`.
@@ -95,12 +95,12 @@ for example, `fun User.canVote(): Boolean = age >= 18`.
 The following table lists all the members that the compiler automatically generates for a data class:
 
 | Member                                                                                   | Description                                                                                                                                      |
-|------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`equals()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/equals.html)      | Returns `true` if the other instance is of the same type and all the properties of the primary constructor are equal. Used by the `==` operator. |
+|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`equals()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/equals.html)      | Returns `true` if the other instance is of the same type and all the properties of the primary constructor are equal. The `==` operator is based on this function. |
 | [`hashCode()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/hash-code.html) | Returns a hash code computed from the properties of the primary constructor, so that instances work as elements of a set and as keys in a map.   |
 | [`toString()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/to-string.html) | Returns a string with the class name and the properties of the primary constructor, such as `User(name=John, age=42)`.                           |
-| [`copy()`](#copying)                                                                     | Returns a new instance with the same properties, except for the ones that you pass as arguments.                                                 |
-| [`componentN()`](destructuring-declarations.md)                                          | Returns the property at the given position, which makes positional [destructuring declarations](#destructuring) possible.                        |
+| [`copy()`](#copying)                                                                     | Returns a new instance with the same properties, except for those that you pass as arguments.                                                 |
+| [`componentN()`](destructuring-declarations.md)                                          | Returns the value of the property at the given position, which makes position-based [destructuring declarations](#destructuring) possible.                |
 
 Here's a short example of the generated functions in action:
 
@@ -111,14 +111,14 @@ fun main() {
     val u1 = User("John", 42)
     val u2 = u1.copy(age = 43)
 
-    // toString()
+    // Prints the instance with the toString() function
     println(u1)
     // User(name=John, age=42)
 
-    // equals() and componentN() (via destructuring)
+    // Compares instances using equals() and destructures the copy with componentN() functions
     println(u1 == User("John", 42))
     // true
-    val (name, age) = u2
+    [val name, val age] = u2
     println("$name is $age")
     // John is 43
 }
@@ -131,7 +131,7 @@ fun main() {
 >
 > For cyclic data structures such as graphs, doubly linked lists, or trees with parent links,
 > keep the links outside the data (for example, using identifiers) or use a regular class with custom implementations that
-> avoid the recursive cycles.
+> avoid infinite recursion.
 >
 {style="warning"}
 
@@ -146,8 +146,8 @@ data class Person(val name: String) {
 }
 ```
 
-In the example below, only the `name` property is used inside the `toString()`, `equals()`, `hashCode()`,
-and `copy()` implementations, and there is only one component function, `component1()`.
+In the example below, the compiler uses only the `name` property to generate the `toString()`, `equals()`, `hashCode()`,
+and `copy()` implementations. It also generates only one component function, `component1()`.
 The `age` property is declared inside the class body and is excluded.
 Therefore, two `Person` objects with the same `name` but different `age` values are considered equal since `equals()`
 only evaluates properties from the primary constructor:
@@ -177,7 +177,7 @@ fun main() {
 
 > Prefer `val` over `var` for the properties in the primary constructor of a data class.
 > Instances that never change are easier to manage, and their `hashCode()` stays stable while they are
-> used in a set or as keys in a map. To change a value, create a new instance with [`copy()`](#copying).
+> used in a set or as keys in a map. To change a value, create a new instance with the [`copy()` function](#copying).
 >
 {style="tip"}
 
@@ -210,8 +210,8 @@ fun main() {
 
 Because `component2()` is private as well, you can only destructure such an instance inside the class that declares it.
 
-Marking a property as `private` doesn't keep its value out of the output of `toString()`.
-If a property holds sensitive data, write `toString()` yourself:
+The generated `toString()` includes the values of private primary constructor properties as well.
+If a property holds sensitive data, override the `toString()` function:
 
 ```kotlin
 data class Credentials(val user: String, private val password: String) {
@@ -221,13 +221,13 @@ data class Credentials(val user: String, private val password: String) {
 
 #### Property accessors
 
-A data class doesn't need any special handling of [property accessors](properties.md#custom-getters-and-setters): a `val`
-property has a generated getter, and a `var` property has a generated getter and setter, exactly as in regular classes.
-On the JVM, this means that `data class User(val name: String, var age: Int)` is visible from Java
-code as `getName()`, `getAge()`, and `setAge()`.
+[Property accessors](properties.md#custom-getters-and-setters) work the same way in data classes as in regular classes.
+By default, a `val` property has a generated getter, and a `var` property has a generated getter and setter.
+On the JVM, this means that `data class User(val name: String, var age: Int)` exposes its properties to Java
+code through `getName()`, `getAge()`, and `setAge()`.
 
-You can't write a custom accessor for a primary constructor property, as `get()` and `set()` are only allowed on
-a property that is declared in the class body. The following code doesn't compile:
+You can't write a custom accessor for a primary constructor property, because `get()` and `set()` are only allowed on
+a property that's declared in the class body. For example, the following code doesn't compile:
 
 ```kotlin
 data class Temperature(val celsius: Double) {
@@ -250,16 +250,15 @@ fun main() {
     println(temperature.fahrenheit)
     // 212.0
 
-    // Only the primary constructor property is printed
+    // Prints only the primary constructor property
     println(temperature)
     // Temperature(celsius=100.0)
 }
 ```
 {kotlin-runnable="true"}
 
-If the callers of your class should see a transformed value instead of the stored one, keep the constructor property
-`private` and expose a property with a custom getter. Keep in mind that the generated functions still use the stored
-property:
+If the callers of your class need a transformed value instead of the stored one, keep the constructor property `private`
+and expose a property with a custom getter. The generated functions still use the stored property:
 
 ```kotlin
 data class Name(private val raw: String) {
@@ -273,7 +272,7 @@ fun main() {
     println(name.value)
     // Jane
 
-    // toString() prints the stored value
+    // Prints the stored value with toString()
     println(name)
     // Name(raw=  Jane  )
 }
@@ -285,10 +284,10 @@ fun main() {
 A data class property can have any type, including collections:
 
 * `List`, `Set`, and `Map` of any element type, including other data classes.
-* `Array` (with limitations).
-* Nullable types, such as `List<String>?`, and empty or default collections, such as `emptyList()`.
+* `Array` (though generated `equals()` and `hashCode()` compare arrays by reference).
+* Nullable collection types, such as `List<String>?`, and empty or default collections, such as `emptyList()`.
 
-You can work with properties that hold a list of objects just like with other collections:
+You can work with a list stored in a property like any other list:
 
 ```kotlin
 data class Article(val title: String, val tags: List<String>)
@@ -296,7 +295,7 @@ data class Article(val title: String, val tags: List<String>)
 fun main() {
     val article = Article("Data classes", listOf("kotlin", "classes"))
 
-    // toString() prints the content of the list
+    // Prints  the list content using toString()
     println(article)
     // Article(title=Data classes, tags=[kotlin, classes])
 
@@ -308,8 +307,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-`Set` and `Map` properties work in exactly the same way, and you can give them a default value so that the caller can
-omit them:
+You can also give `Set` and `Map` properties default values so callers can omit the corresponding constructor arguments:
 
 ```kotlin
 data class Config(
@@ -321,7 +319,7 @@ data class Config(
 fun main() {
     val config = Config("server", setOf("logging", "logging"), mapOf("port" to "8080"))
 
-    // A Set keeps only unique elements
+    // The set keeps only unique elements
     println(config.features)
     // [logging]
     println(config.options["port"])
@@ -361,16 +359,15 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> Prefer read-only collection types, such as `List` and `Set`, over their mutable counterparts: the elements of a
-> mutable collection can change after the instance is created, which changes its `hashCode()`, and the collection is
-> shared between an instance and its [copies](#copying).
+> Prefer read-only collection types, such as `List` and `Set`, over their mutable counterparts. A mutable collection
+> can change after the instance is created, which changes its `hashCode()`. An instance and
+> its [copies](#copying) share the same collection object.
 >
 {style="tip"}
 
-The generated `equals()` and `hashCode()` functions call `equals()` and `hashCode()` of every property.
-`List`, `Set`, and `Map` compare their contents, so two instances that hold equal elements are equal.
-An `Array`, however, is compared by reference, so two instances that hold different arrays with the same elements are
-_not_ equal:
+The generated `equals()` and `hashCode()` functions use the values of the properties declared in the primary constructor.
+`List`, `Set`, and `Map` compare their contents, so two instances that hold equal elements are equal. An `Array`, however,
+is compared by reference, so two instances that hold different arrays with the same elements are **not** equal:
 
 ```kotlin
 data class ListTags(val items: List<String>)
@@ -416,15 +413,15 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-> You don't have to write these functions by hand. In IntelliJ IDEA, place the caret inside the class, go to
-> **Code** | **Generate** (<shortcut>Cmd + N</shortcut>/<shortcut>Alt + Insert</shortcut>), and select `equals()` and `hashCode()`
+> IntelliJ IDEA can generate these functions for you. Place the caret inside the class, go to **Code** | **Generate**
+> (<shortcut>Cmd + N</shortcut>/<shortcut>Alt + Insert</shortcut>), and select `equals()` and `hashCode()`
 > or `toString()`. For array properties, the IDE suggests comparing the content instead of the reference.
 >
 {style="tip"}
 
 ### Equality
 
-In data classes, the `==` operator uses the generated `equals()` function to compare the content, while `===` still
+In data classes, the `==` operator uses the generated `equals()` function to compare the content, while `===`
 compares identity. So two instances that hold the same values are equal but remain two different objects:
 
 ```kotlin
@@ -434,15 +431,16 @@ fun main() {
     val user1 = User("Jane", 35)
     val user2 = User("Jane", 35)
 
-    // The content is equal
+    // Compares property values using equals()
     println(user1 == user2)
     // true
 
-    // But these are two different objects
+    // The instances are different objects
     println(user1 === user2)
     // false
 
-    // Both variables refer to the same object, so the change is visible through both of them
+    // Both variables refer to the same object,
+    // so the change is visible through both of them
     val sameUser = user1
     sameUser.age = 36
     println(user1.age)
@@ -462,7 +460,7 @@ For `data class User(val name: String, val age: Int)`, the generated implementat
 fun copy(name: String = this.name, age: Int = this.age) = User(name, age)
 ```
 
-You can use the `copy()` function as follows:
+Here's an example:
 
 ```kotlin
 data class User(val name: String, val age: Int)
@@ -480,7 +478,7 @@ fun main() {
 {kotlin-runnable="true"}
 
 The `copy()` function creates a _shallow_ copy of the instance. In other words, it doesn't copy components recursively.
-As a result, references to other objects are shared.
+As a result, the original and the copy reference the same objects.
 
 For example, if a property holds a mutable list, changes made through the "original" value are also visible through the copy,
 and changes made through the copy are visible through the original:
@@ -502,8 +500,8 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-* As you can see, modifying the `duplicate.roles` property also changes the `original.roles` property because both properties share the same list reference.
-* To copy nested data as well, copy it explicitly, for example, with `original.copy(roles = original.roles.toMutableList())`.
+Modifying the `duplicate.roles` list also changes the `original.roles` list because both properties share the same list
+reference. You can also copy the nested data explicitly, for example, with `original.copy(roles = original.roles.toMutableList())`.
 
 To update instances in generic code, declare an interface with the functions that you need and implement them with
 `copy()` in each data class:
@@ -527,7 +525,7 @@ fun main() {
 {kotlin-runnable="true"}
 
 The compiler generates `copy()` for each data class separately, and the function doesn't come from a common supertype.
-This means that you can't call it on a value whose type is a [type parameter](generics.md):
+This means that you can't call it on a value whose type is an unconstrained [type parameter](generics.md):
 
 ```kotlin
 // Error: unresolved reference 'copy'
@@ -536,7 +534,7 @@ fun <T> duplicate(value: T): T = value.copy()
 
 ### Destructuring
 
-The `componentN()` functions generated for data classes make it possible to use them in [destructuring declarations](destructuring-declarations.md).
+The generated `componentN()` functions make it possible to use data class instances in [position-based destructuring](destructuring-declarations.md).
 This way, you can unpack an instance into separate variables in one line:
 
 ```kotlin
@@ -544,13 +542,13 @@ data class User(val name: String, val age: Int)
 
 fun main() {
     val jane = User("Jane", 35)
-    val (name, age) = jane
+    [val name, val age] = jane
     println("$name, $age years of age")
     // Jane, 35 years of age
 
     // Destructuring also works in a loop
     val users = listOf(User("Jane", 35), User("John", 42))
-    for ((userName, userAge) in users) {
+    for ([userName, userAge] in users) {
         println("$userName: $userAge")
     }
     // Jane: 35
@@ -560,9 +558,8 @@ fun main() {
 {kotlin-runnable="true"}
 
 > Kotlin also supports [name-based destructuring](destructuring-declarations.md#name-based-destructuring), where
-> variables match properties by name instead of by position. It's currently
-> [Experimental](components-stability.md#stability-levels-explained) and requires an opt-in, but it's planned to become
-> the recommended way of destructuring data classes.
+> variables match properties by name instead of by position. To keep position-based destructuring explicit, use the
+> square-bracket syntax. It remains position-based even after name-based destructuring becomes the default.
 >
 {style="tip"}
 
@@ -582,12 +579,12 @@ Since data classes are `final`, the following limitations apply:
 * A data class can't be marked as `open`, `abstract`, or `sealed`.
 * A data class can't be the supertype of another class, not even of another data class.
 
-This keeps the generated `equals()`, `hashCode()`, and `copy()` functions consistent: a subclass could add
-properties that these functions don't know about.
+This keeps the generated `equals()`, `hashCode()`, and `copy()` functions consistent.
+A subclass could add properties that these functions don't include.
 
-In the other direction, a data class can have a supertype, but the generated functions only use the properties of its
-own primary constructor. Properties that come from a superclass or an interface are ignored by `toString()`,
-`equals()`, `hashCode()`, `copy()`, and the `componentN()` functions:
+A data class can have a supertype, but the generated functions only use the properties of its own primary constructor.
+The compiler excludes other properties inherited from a superclass or an interface when generating the `toString()`,
+`equals()`, `hashCode()`, `copy()`, and `componentN()` functions:
 
 ```kotlin
 open class Entity {
@@ -606,17 +603,17 @@ fun main() {
     println(note1)
     // Note(text=Buy milk)
 
-    // ... or of equals(), so the two notes are equal
+    // Compares only text, so the two notes are equal
     println(note1 == note2)
     // true
 }
 ```
 {kotlin-runnable="true"}
 
-If a value has to take part in comparison and printing, declare it in the primary constructor of the data class,
+To include a property in comparison and printing, declare it in the primary constructor of the data class,
 for example, by overriding a property of the supertype.
 
-To share data or behavior between data classes, declare a supertype that they have in common or put the shared data
+To share data or behavior between data classes, declare a common supertype or put the shared data
 inside another data class as a property:
 
 ```kotlin
@@ -635,19 +632,19 @@ So, while nothing can extend a data class, a data class itself can have supertyp
 * Extend an [`open` or `abstract` class](inheritance.md).
 * Extend a [sealed class](sealed-classes.md).
 
-When a supertype declares some of the functions that a data class usually generates, the compiler decides about each
-of the generated functions separately, following these rules:
+When a supertype declares some of the functions that a data class usually generates, the compiler handles each
+function separately, following these rules:
 
 * An explicit implementation of the `equals()`, `hashCode()`, or `toString()` functions in the data class body replaces the
   generated one. The remaining functions are still generated. For example, if you write only `equals()`, the
   compiler still generates `hashCode()` and `toString()`.
 * A `final` implementation of `equals()`, `hashCode()`, or `toString()` in a superclass also prevents the generation
-  of that particular function, and the inherited implementation is used instead.
-* An `open` implementation in a superclass doesn't prevent generation. The generated function overrides the one of the
-  superclass.
-* If a supertype has `componentN()` functions that are `open` and return compatible types, the
-  corresponding functions are generated for the data class and override those of the supertype. If the functions of the
-  supertype cannot be overridden because of incompatible signatures or because they are final, an error is reported.
+  of that particular function, and the data class uses the inherited implementation instead.
+* An `open` implementation in a superclass doesn't prevent generation. The generated function overrides the superclass
+  implementation.
+* If a supertype has `componentN()` functions that are `open` and return compatible types, the compiler generates the
+  corresponding functions for the data class and overrides those of the supertype. If the compiler can't generate valid
+  overrides because of incompatible signatures or `final` supertype functions, it reports an error.
 
 The following example shows the difference between an `open` and a `final` implementation in a superclass:
 
@@ -680,8 +677,7 @@ fun main() {
 A [sealed class or interface](sealed-classes.md) describes a limited set of cases, and data classes are a natural way
 to declare those cases with the data that belongs to each of them. Because the compiler knows all the subclasses of a
 sealed supertype, you can handle them in a [`when` expression](control-flow.md#when-expressions-and-statements)
-without an `else` branch. The exhaustiveness and the smart casts come from the sealed hierarchy, not from the
-subclasses being data classes:
+without an `else` branch. The sealed hierarchy enables exhaustiveness checking, and `is` checks enable smart casts:
 
 ```kotlin
 sealed class Result
@@ -706,7 +702,7 @@ fun main() {
     println(describe(Loading))
     // Loading...
 
-    // The generated functions work as usual in the subclasses
+    // Uses the generated toString() and equals() functions
     println(Failure(404, "Not found"))
     // Failure(code=404, message=Not found)
     println(Success("Hello") == Success("Hello"))
@@ -719,12 +715,12 @@ If a case holds no data, declare it as an `object` instead of a data class, like
 The primary constructor of a data class must have at least one parameter, so a data class can't be empty.
 For a readable `toString()` in such cases, use a [data object](object-declarations.md#data-objects).
 
-Sealed interfaces work in the same way, and a data class can implement one. Unlike a sealed class, a sealed interface
-allows a class to implement multiple supertypes and doesn't participate in the implementing class's constructor.
+Sealed interfaces work in the same way. A data class can implement a sealed interface, which allows a class to have
+multiple supertypes. Sealed interfaces don't implement class's constructor.
 Direct subclasses of a sealed class or interface must be declared in the same package and module.
 
-> Instances of two different data classes are never equal, even if they hold the same values and share a supertype,
-> because the generated `equals()` accepts only instances of the exact same type.
+> The generated `equals()` function returns `false` when comparing instances of different data classes, even if they hold
+> the same values and share a supertype because the generated `equals()` accepts only instances of the exact same type.
 >
 {style="note"}
 
@@ -746,7 +742,7 @@ class SearchCache {
         results[Key(query, page)] = value
     }
 
-    // The generated equals() and hashCode() make the key work in a map
+    // Looks up cached results using the generated equals() and hashCode()
     fun get(query: String, page: Int): List<String>? = results[Key(query, page)]
 }
 
@@ -762,7 +758,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-The enclosing class can be a data class as well, and the nested data class can be `private` there too:
+You can declare a data class inside another data class. Nested data class can also be `private`:
 
 ```kotlin
 data class Request(val url: String) {
@@ -779,20 +775,20 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Such a [nested class](nested-classes.md) has no access to the members of the outer class. A data class can't be `inner`
+Such a [nested class](nested-classes.md) has no implicit access to the members of the outer class. A data class can't be `inner`
 either, so it can never hold a reference to an instance of the outer class.
 
-## Standard data classes
+## `Pair` and `Triple` data classes
 
 The standard library provides two ready-made data classes for grouping values without declaring a class:
 [`Pair`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/), which holds two values, and
 [`Triple`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-triple/), which holds three.
-As all data classes, they have generated functions: `toString()`, `equals()`, `hashCode()`, and `copy()` and support destructuring:
+Like other data classes, they provide `toString()`, `equals()`, `hashCode()`, and `copy()` functions and support destructuring:
 
 ```kotlin
 fun main() {
     val pair = Pair("Jane", 35)
-    // The to() infix function also creates a Pair
+    // The .to() infix function also creates a Pair
     val samePair = "Jane" to 35
     val triple = Triple("Jane", 35, "Berlin")
 
@@ -806,7 +802,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-The drawback is that `Pair` and `Triple` describe only _how many_ values they hold, not _what_ those values mean.
+The drawback is that `Pair` and `Triple` describe only **how many** values they hold, not **what** those values mean.
 Their properties are called `first`, `second`, and `third`, so the reader has to guess the meaning from the context:
 
 ```kotlin
@@ -827,9 +823,9 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-Use `Pair` and `Triple` for short-lived values where the meaning is clear from the surrounding code,
-for example, returning two values from a small local function, or creating map entries with `to`. In most cases,
-it's recommended to use named data classes instead.
+Use `Pair` and `Triple` for short-lived values where the meaning is clear from the surrounding code, for example,
+returning two values from a small local function, or creating key-value pairs for a map with `to`. In most cases,
+prefer named data classes instead.
 
 ## What's next?
 
