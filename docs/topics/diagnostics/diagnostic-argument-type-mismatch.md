@@ -9,7 +9,7 @@ The compiler reports the error like this:
 Main.kt:6:25: error: [ARGUMENT_TYPE_MISMATCH] Expression '"11"' of type 'String' does not conform to value parameter 'years' of type 'Int'.
 ```
 
-For example, this program does not compile:
+This is the program that produces it:
 
 ```kotlin
 fun celebrate(name: String, years: Int) {
@@ -39,7 +39,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-If every caller passes the same different type, change the parameter type instead. Otherwise, the right fix depends on why the types disagree:
+If every caller passes the same different type, change the parameter type instead. Otherwise, the right fix depends on why the types disagree.
 
 ### The value can be null
 
@@ -112,7 +112,6 @@ fun main() {
 Match the lambda signature to the expected function type, in this case `{ println("done") }`.
 
 > You can't hide this error with `@Suppress`: `ARGUMENT_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow suppressing it. Fix the call instead — hiding the message doesn't make the code compile.
-> {style="note"}
 
 ## Related diagnostics
 

@@ -9,7 +9,7 @@ The compiler reports the error like this:
 Main.kt:2:12: error: [RETURN_TYPE_MISMATCH] Return type mismatch in function 'greeting': expected 'String', actual 'Int'.
 ```
 
-For example, this program does not compile:
+This is the program that produces it:
 
 ```kotlin
 fun greeting(): String {
@@ -35,7 +35,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-The right fix depends on why the types disagree:
+If this fix doesn't fit your code, the right fix depends on why the types disagree.
 
 ### The value can be null
 
@@ -90,7 +90,6 @@ The compiler reports `expected 'T (of fun <T> firstOrDefault)', actual 'String'`
 > {style="note"}
 
 > You can't hide this error with `@Suppress`: `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow suppressing it. Fix the type mismatch instead — hiding the message doesn't make the code compile.
-> {style="note"}
 
 ## Related diagnostics
 
