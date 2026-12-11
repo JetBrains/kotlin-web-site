@@ -1,4 +1,4 @@
-[//]: # (title: ARGUMENT_TYPE_MISMATCH: the argument has the wrong type)
+[//]: # (title: The argument has the wrong type)
 <web-summary>ARGUMENT_TYPE_MISMATCH means a Kotlin call passes an argument of the wrong type. Learn which argument fails, why the mismatch happens, and how to fix the call.</web-summary>
 
 The `ARGUMENT_TYPE_MISMATCH` error means that a call passes an argument of one type where a different type is expected. It is one of the most common Kotlin compiler errors, and the fix is usually a small change at the call site.
@@ -156,7 +156,7 @@ No. `ARGUMENT_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow su
 
 ## Related diagnostics
 
-- [RETURN_TYPE_MISMATCH](diagnostic-return-type-mismatch.md) — the same mismatch on the other side: what a function returns.
+- [The function returns the wrong type](diagnostic-return-type-mismatch.md) — the same mismatch on the other side: what a function returns.
 - `TYPE_MISMATCH` — the general form of a type mismatch.
 - `TOO_MANY_ARGUMENTS` — the call passes more arguments than the function declares.
 - `NAMED_PARAMETER_NOT_FOUND` — the call names a parameter that doesn't exist.

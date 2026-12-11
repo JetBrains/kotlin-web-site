@@ -1,4 +1,4 @@
-[//]: # (title: RETURN_TYPE_MISMATCH: the function returns the wrong type)
+[//]: # (title: The function returns the wrong type)
 <web-summary>RETURN_TYPE_MISMATCH means a Kotlin function returns a value of the wrong type. Learn why the return type mismatches and how to fix it with short examples.</web-summary>
 
 The `RETURN_TYPE_MISMATCH` error means that a function returns a value of one type, while its declaration promises a different type. It is one of the most common Kotlin compiler errors, and in most cases the fix is a one-line change.
@@ -105,7 +105,7 @@ No. `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow supp
 
 ## Related diagnostics
 
-- [ARGUMENT_TYPE_MISMATCH](diagnostic-argument-type-mismatch.md) — the same mismatch, but in a call argument.
+- [The argument has the wrong type](diagnostic-argument-type-mismatch.md) — the same mismatch, but in a call argument.
 - `TYPE_MISMATCH` — the general form of a type mismatch.
 - `INITIALIZER_TYPE_MISMATCH` — a property initializer doesn't match the property type.
 - `CONDITION_TYPE_MISMATCH` — an `if` or `while` condition is not a `Boolean`.
