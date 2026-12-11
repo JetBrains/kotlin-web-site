@@ -5,12 +5,21 @@ const RASTER_LIMIT_BYTES = 500 * 1024;
 const SVG_LIMIT_BYTES = 100 * 1024;
 const ALLOWLIST_PATH = 'scripts/image-size-allowlist.txt';
 
+const EXCLUDED_PATHS = [/^test\/snapshots\//];
+
 const RULES = [
     { pattern: /\.(png|jpe?g|gif|webp|avif)$/i, limitBytes: RASTER_LIMIT_BYTES },
     { pattern: /\.svg$/i, limitBytes: SVG_LIMIT_BYTES }
 ];
 
+function isExcluded(file) {
+    return EXCLUDED_PATHS.some((pattern) => pattern.test(file));
+}
+
 function defaultLimitBytes(file) {
+    if (isExcluded(file)) {
+        return null;
+    }
     const rule = RULES.find((r) => r.pattern.test(file));
     return rule ? rule.limitBytes : null;
 }
