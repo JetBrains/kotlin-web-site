@@ -18,18 +18,18 @@ async function validateWorkEmail(email: string): Promise<string | null> {
             headers: { Accept: 'application/json' },
             signal: AbortSignal.timeout?.(10_000),
         });
-        if (!response.ok) throw new Error('Work email validation failed');
+        if (!response.ok) throw new Error('Email validation failed');
 
         const result = await response.json();
-        if (result.isFree || result.isDisposable || result.isEducational) {
-            return 'Enter your work email address.';
+        if (result.isDisposable) {
+            return 'Enter another email address.';
         }
         if (result.isValid !== true || result.isUnderPurchaseSanctions) {
-            return 'Enter a valid work email address.';
+            return 'Enter a valid email address.';
         }
         return null;
     } catch {
-        return 'We couldn’t verify your work email address. Please try again.';
+        return 'We couldn’t verify your email address. Please try again.';
     }
 }
 
