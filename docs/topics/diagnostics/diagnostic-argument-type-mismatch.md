@@ -1,5 +1,5 @@
 [//]: # (title: ARGUMENT_TYPE_MISMATCH: the argument has the wrong type)
-<web-summary>ARGUMENT_TYPE_MISMATCH means a Kotlin call passes an argument of the wrong type. Learn which argument fails, why it happens, and how to fix the call.</web-summary>
+<web-summary>ARGUMENT_TYPE_MISMATCH means a Kotlin call passes an argument of the wrong type. Learn which argument fails, why the mismatch happens, and how to fix the call.</web-summary>
 
 The `ARGUMENT_TYPE_MISMATCH` error means that a call passes an argument of one type where a different type is expected. It is one of the most common Kotlin compiler errors, and the fix is usually a small change at the call site.
 
@@ -52,6 +52,10 @@ fun main() {
 Choose this when the value arrives as a different type — for example, from user input or a configuration file. Convert it at the call site:
 
 ```kotlin
+fun celebrate(name: String, years: Int) {
+    println("$name is $years years old!")
+}
+
 fun main() {
     val years = "11"
     celebrate("Kotlin", years.toInt())
@@ -93,7 +97,7 @@ fun main() {
 }
 ```
 
-The compiler reports that `String?` doesn't conform to `String`. Pass a non-null value, for example `nickname ?: "guest"`, or make the parameter nullable. Values that come from Java have platform types, such as `String!`, and can turn out to be null. For more, see [Java-to-Kotlin interoperability](java-to-kotlin-interop.md) and [Null-safety](null-safety.md).
+The compiler reports that `String?` doesn't conform to `String`. Pass a non-null value, for example `nickname ?: "guest"`, or make the parameter nullable. Values that come from Java have platform types, such as `String!`, and can turn out to be null. For more information, see [Calling Java from Kotlin](java-interop.md) and [Null safety](null-safety.md).
 
 ### Numbers that don't widen
 
@@ -127,7 +131,7 @@ fun main() {
 }
 ```
 
-If the function only reads the collection, accept the covariant read-only interface instead: a parameter of type `List<Any>` accepts a `MutableList<String>` argument. For more, see [Generics](generics.md).
+If the function only reads the collection, accept the covariant read-only interface instead: a parameter of type `List<Any>` accepts a `MutableList<String>` argument. For more information, see [Generics: in, out, where](generics.md).
 
 ### A lambda with a different signature
 
@@ -161,6 +165,6 @@ No. `ARGUMENT_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow su
 ## Read more
 
 - [Functions](functions.md) — parameters, arguments, and named arguments.
-- [Null-safety](null-safety.md) — nullable and non-null types.
-- [Generics](generics.md) — variance: why `MutableList<String>` is not `MutableList<Any>`.
-- [Java-to-Kotlin interoperability](java-to-kotlin-interop.md) — platform types.
+- [Null safety](null-safety.md) — nullable and non-null types.
+- [Generics: in, out, where](generics.md) — variance: why `MutableList<String>` is not `MutableList<Any>`.
+- [Calling Java from Kotlin](java-interop.md) — platform types.

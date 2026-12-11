@@ -11,7 +11,7 @@ This page shows the fix first, then explains what is going on.
 Main.kt:2:12: error: [RETURN_TYPE_MISMATCH] Return type mismatch in function 'greeting': expected 'String', actual 'Int'.
 ```
 
-The message names the function (`greeting`), the type it promised to return (`String`), and the type it actually returned (`Int`).
+The message names the function (`greeting()`), the type it promised to return (`String`), and the type it actually returned (`Int`).
 
 ## The problem
 
@@ -75,7 +75,7 @@ fun displayName(user: User): String {
 }
 ```
 
-The compiler reports `expected 'String', actual 'String?'`. Return a non-null value, for example `user.name ?: "unknown"`, or declare the function as returning `String?`. For more about the difference, see [Null-safety](null-safety.md).
+The compiler reports `expected 'String', actual 'String?'`. Return a non-null value, for example `user.name ?: "unknown"`, or declare the function as returning `String?`. For more information about the difference, see [Null safety](null-safety.md).
 
 ### A generic function returning a concrete type
 
@@ -88,7 +88,7 @@ fun <T> firstOrDefault(values: List<T>, default: T): T {
 }
 ```
 
-The compiler reports `expected 'T (of fun <T> firstOrDefault)', actual 'String'`. The function promises to work with any type `T`, but the empty string only fits when `T` is `String`. Return a value that exists for every `T`, in this case the `default` parameter. For more about type parameters, see [Generics](generics.md).
+The compiler reports `expected 'T (of fun <T> firstOrDefault)', actual 'String'`. The function promises to work with any type `T`, but the empty string only fits when `T` is `String`. Return a value that exists for every `T`, in this case the `default` parameter. For more information about type parameters, see [Generics: in, out, where](generics.md).
 
 ### Property accessors
 
@@ -114,5 +114,5 @@ No. `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow supp
 ## Read more
 
 - [Functions](functions.md) — how return types work in Kotlin.
-- [Null-safety](null-safety.md) — nullable and non-null types.
-- [Generics](generics.md) — generic type parameters.
+- [Null safety](null-safety.md) — nullable and non-null types.
+- [Generics: in, out, where](generics.md) — generic type parameters.
