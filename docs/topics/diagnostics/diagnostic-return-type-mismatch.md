@@ -1,21 +1,15 @@
 [//]: # (title: The function returns the wrong type)
 <web-summary>RETURN_TYPE_MISMATCH means a Kotlin function returns a value of the wrong type. Learn why the return type mismatches and how to fix it with short examples.</web-summary>
 
-The `RETURN_TYPE_MISMATCH` error means that a function returns a value of one type, while its declaration promises a different type. It is one of the most common Kotlin compiler errors, and in most cases the fix is a one-line change.
+The `RETURN_TYPE_MISMATCH` error means that a function returns a value of one type, while its declaration promises a different type. It is one of the most common Kotlin compiler errors, and the fix is usually a one-line change.
 
-This page shows the fix first, then explains what is going on.
-
-## What the compiler says
+The compiler reports the error like this:
 
 ```text
 Main.kt:2:12: error: [RETURN_TYPE_MISMATCH] Return type mismatch in function 'greeting': expected 'String', actual 'Int'.
 ```
 
-The message names the function (`greeting()`), the type it promised to return (`String`), and the type it actually returned (`Int`).
-
-## The problem
-
-This program does not compile:
+For example, this program does not compile:
 
 ```kotlin
 fun greeting(): String {
@@ -25,9 +19,9 @@ fun greeting(): String {
 
 The function declares `String` as its return type, but the expression after `return` has the type `Int`.
 
-## The fix
+## How to fix it
 
-Make the returned expression match the declared return type. In this example, the function returns a text greeting:
+Make the returned expression and the declared type agree. In this example, the function returns a text greeting:
 
 ```kotlin
 fun greeting(): String {
@@ -41,31 +35,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## Other ways to fix it
+The right fix depends on why the types disagree:
 
-### Change the declared return type
+### The value can be null
 
-Choose this when the returned expression is correct and the declaration is wrong. If the function computes a number, declare the number type:
-
-```kotlin
-fun answer(): Int {
-    return 42
-}
-```
-
-### Return the same type from all branches
-
-Choose this when the branches of an `if` or `when` expression produce different types. Make every branch produce the declared type:
-
-```kotlin
-fun statusCode(ok: Boolean): Int {
-    return if (ok) 200 else 404
-}
-```
-
-## Where you'll usually see it
-
-### A nullable value returned from a non-null function
+The value you return can be null, while the function promises a non-null type:
 
 ```kotlin
 data class User(val name: String?)
@@ -77,7 +51,29 @@ fun displayName(user: User): String {
 
 The compiler reports `expected 'String', actual 'String?'`. Return a non-null value, for example `user.name ?: "unknown"`, or declare the function as returning `String?`. For more information about the difference, see [Null safety](null-safety.md).
 
-### A generic function returning a concrete type
+### The declared type is wrong
+
+The returned expression is correct and the declaration is wrong. If the function computes a number, declare the number type:
+
+```kotlin
+fun answer(): Int {
+    return 42
+}
+```
+
+### The branches return different types
+
+When the branches of an `if` or `when` expression produce different types, their common type may not match the declared return type. Make every branch produce the declared type:
+
+```kotlin
+fun statusCode(ok: Boolean): Int {
+    return if (ok) 200 else 404
+}
+```
+
+### A generic type parameter doesn't fit
+
+The function promises to work with any type `T`, but the returned expression only fits one concrete type:
 
 ```kotlin
 fun <T> firstOrDefault(values: List<T>, default: T): T {
@@ -88,20 +84,13 @@ fun <T> firstOrDefault(values: List<T>, default: T): T {
 }
 ```
 
-The compiler reports `expected 'T (of fun <T> firstOrDefault)', actual 'String'`. The function promises to work with any type `T`, but the empty string only fits when `T` is `String`. Return a value that exists for every `T`, in this case the `default` parameter. For more information about type parameters, see [Generics: in, out, where](generics.md).
+The compiler reports `expected 'T (of fun <T> firstOrDefault)', actual 'String'`. Return a value that exists for every `T`, in this case the `default` parameter. For more information about type parameters, see [Generics: in, out, where](generics.md).
 
-### Property accessors
+> Getters and setters are functions too. The same error inside a property accessor says `in the getter of property '…'` instead of `in function '…'`.
+> {style="note"}
 
-Getters and setters are functions too. A mismatch inside an accessor is reported for the accessor, for example:
-
-```kotlin
-val count: Int
-    get() = "42" // RETURN_TYPE_MISMATCH in the getter of property 'count'
-```
-
-## Can you suppress it?
-
-No. `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow suppressing it with `@Suppress`. Fix the type mismatch instead — hiding the message doesn't make the code compile.
+> You can't hide this error with `@Suppress`: `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow suppressing it. Fix the type mismatch instead — hiding the message doesn't make the code compile.
+> {style="note"}
 
 ## Related diagnostics
 
