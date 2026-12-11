@@ -105,7 +105,7 @@ No. `RETURN_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow supp
 
 ## Related diagnostics
 
-- [The argument has the wrong type](diagnostic-argument-type-mismatch.md) — the same mismatch, but in a call argument.
+- [ARGUMENT_TYPE_MISMATCH](diagnostic-argument-type-mismatch.md) — the same mismatch, but in a call argument.
 - `TYPE_MISMATCH` — the general form of a type mismatch.
 - `INITIALIZER_TYPE_MISMATCH` — a property initializer doesn't match the property type.
 - `CONDITION_TYPE_MISMATCH` — an `if` or `while` condition is not a `Boolean`.

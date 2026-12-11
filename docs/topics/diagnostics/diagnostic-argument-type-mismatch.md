@@ -156,7 +156,7 @@ No. `ARGUMENT_TYPE_MISMATCH` is a compilation error, and Kotlin doesn't allow su
 
 ## Related diagnostics
 
-- [The function returns the wrong type](diagnostic-return-type-mismatch.md) — the same mismatch on the other side: what a function returns.
+- [RETURN_TYPE_MISMATCH](diagnostic-return-type-mismatch.md) — the same mismatch on the other side: what a function returns.
 - `TYPE_MISMATCH` — the general form of a type mismatch.
 - `TOO_MANY_ARGUMENTS` — the call passes more arguments than the function declares.
 - `NAMED_PARAMETER_NOT_FOUND` — the call names a parameter that doesn't exist.
