@@ -32,7 +32,7 @@ if (b != null && b.length > 0) {
     print("Empty string")
 }
 // Kotlin smart-casts b to a non-null value after an != null check.
-// It makes code clearer and easier tofor debugging and maintainenance.
+// This makes the code clearer and easier to debug and maintain.
 `,
     },
     {
