@@ -247,7 +247,8 @@ for (const viewport of [
             const emailChecks: string[] = [];
             const inquiries: unknown[] = [];
             const personalEmail = 'lts-form-test@personal.example';
-            const workEmail = 'lts-form-test@company.example';
+            const educationEmail = 'lts-form-test@education.example';
+            const disposableEmail = 'lts-form-test@disposable.example';
             const unexpectedRequests: string[] = [];
             let acceptInquiry: () => void;
             const acceptance = new Promise<void>((resolve) => {
@@ -267,7 +268,12 @@ for (const viewport of [
                 emailChecks.push(email);
                 return route.fulfill({
                     headers: CORS_HEADERS,
-                    json: { isValid: true, isFree: email === personalEmail },
+                    json: {
+                        isValid: true,
+                        isFree: email === personalEmail,
+                        isEducational: email === educationEmail,
+                        isDisposable: email === disposableEmail,
+                    },
                 });
             });
             await page.route('https://forms-service.jetbrains.com/**', async (route) => {
@@ -343,24 +349,24 @@ for (const viewport of [
             await expect(form.getByText('E-mail address is not correct')).toBeVisible();
             expect(emailChecks).toEqual([]);
 
-            await emailField.fill(personalEmail);
+            await emailField.fill(disposableEmail);
             await submit.click();
-            await expect(form.getByText('Enter your work email address.')).toBeVisible();
+            await expect(form.getByText('Enter another email address.')).toBeVisible();
             await expect(emailField).toHaveAttribute('aria-invalid', 'true');
-            expect(emailChecks).toEqual([personalEmail]);
+            expect(emailChecks).toEqual([disposableEmail]);
             expect(inquiries).toEqual([]);
 
-            await emailField.fill(workEmail);
+            await emailField.fill(educationEmail);
             await submit.click();
             await expect(form.getByRole('alert')).toHaveText('Request rejected');
-            await expect(emailField).toHaveValue(workEmail);
+            await expect(emailField).toHaveValue(educationEmail);
             await expect(country).toHaveValue('Germany');
             await expect(status).toHaveCount(0);
             const requiredPayload = {
                 formid: 'consent/10118',
                 firstName: 'Test',
                 lastName: 'Inquiry',
-                email: workEmail,
+                email: educationEmail,
                 company: 'Example Company',
                 Role__c: 'Individual Contributor',
                 country: 'Germany',
@@ -374,13 +380,16 @@ for (const viewport of [
 
             await components.fill('Kotlin 2.3 and Ktor 3.2');
             await form.getByLabel('Job title (optional)').fill('Platform engineer');
+            await emailField.fill(personalEmail);
             const completePayload = {
                 ...requiredPayload,
+                email: personalEmail,
                 title: 'Platform engineer',
                 codeReviewTool: 'Kotlin 2.3 and Ktor 3.2',
             };
             await submit.click();
             await expect(form.getByRole('alert')).toHaveText('Something went wrong. Please try again');
+            await expect(emailField).toHaveValue(personalEmail);
             await expect(components).toHaveValue('Kotlin 2.3 and Ktor 3.2');
             await expect(status).toHaveCount(0);
 
@@ -399,7 +408,7 @@ for (const viewport of [
             await expect(form).toHaveCount(0);
             await expect(page).toHaveURL(new RegExp(`${CONTACT_TEAM_URL}$`));
             expect(inquiries).toEqual([requiredPayload, completePayload, completePayload]);
-            expect(emailChecks).toEqual([personalEmail, workEmail, workEmail, workEmail]);
+            expect(emailChecks).toEqual([disposableEmail, educationEmail, personalEmail, personalEmail]);
             expect(unexpectedRequests).toEqual([]);
         });
 
