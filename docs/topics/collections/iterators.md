@@ -4,53 +4,16 @@
 To iterate a collection means to visit its elements one by one. For example, you can print each value or add all the values up.
 Kotlin provides the following ways to iterate over a collection:
 
-* `iterator()`: use it to obtain an iterator and control when to move to the next element.
-* `for` loop: use it to run a block of code for each element.
-* `forEach()`: use it to pass an action to run for each element.
+* [`for` loop](#use-a-for-loop-and-foreach): use it to run a block of code for each element.
+* [`forEach()`](#use-a-for-loop-and-foreach): use it to pass an action to run for each element.
+* [`iterator()`](#use-iterators): use it to obtain an iterator and control when to move to the next element.
 
 You can also iterate lists in both directions with [list iterators](#list-iterators), make your own types iterable
 with [custom iterators](#implement-iterable), and [generate values](#generate-values) on demand.
 
-To learn about mutable iterators, see [](collection-write.md#change-collections-while-iterating).
-
-## Use iterators
-
-Iterators provide access to the elements sequentially without exposing the underlying structure of the collection.
-An iterator keeps track of which element to return next, so you can go through a collection without knowing how it stores its elements.
-
-Use an iterator directly when you need to decide when to take the next item. For example, with two iterators,
-you can take one item from each of two collections before moving on to the next pair.
-
-The example below prints each element in a list. It calls `numbers.iterator()` to get an iterator and then repeats the
-following steps:
-
-1. Call [`hasNext()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterator/has-next.html) to check if there is another item. The check leaves the iterator in place.
-2. If there is another item, call [`next()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterator/next.html) to get it and move the iterator to the next element. The first call returns `one`, the second
-   returns `two`, and so on.
-   
-After `next()` returns `four`, `hasNext()` returns `false` and the loop ends. If you call `next()` when there are no
-items left, `next()` throws `NoSuchElementException`. To iterate through the collection again, create a new iterator.
-
-```kotlin
-fun main() {
-//sampleStart
-    val numbers = listOf("one", "two", "three", "four")
-    val numbersIterator = numbers.iterator()
-    while (numbersIterator.hasNext()) {
-        println(numbersIterator.next())
-        // one
-        // two
-        // three
-        // four
-    }
-//sampleEnd
-}
-```
-{kotlin-runnable="true"}
-
-`Set` and `List` implement [`Iterable<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/) through `Collection<T>`. If you call `iterator()` on an
-`Iterable<T>`, it returns `Iterator<T>`. For example, `listOf("one", "two").iterator()` and `setOf("one", "two").iterator()`
-both return `Iterator<String>`.
+> To learn about mutable iterators, see [](collection-write.md#change-collections-while-iterating).
+> 
+{style="tip"}
 
 ## Use a `for` loop and `forEach()`
 
@@ -115,7 +78,46 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-## List iterators
+## Use iterators
+
+Iterators provide access to the elements sequentially without exposing the underlying structure of the collection.
+An iterator keeps track of which element to return next, so you can go through a collection without knowing how it stores its elements.
+
+Use an iterator directly when you need to decide when to take the next item. For example, with two iterators,
+you can take one item from each of two collections before moving on to the next pair.
+
+The example below prints each element in a list. It calls `numbers.iterator()` to get an iterator and then repeats the
+following steps:
+
+1. Call [`hasNext()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterator/has-next.html) to check if there is another item. The check leaves the iterator in place.
+2. If there is another item, call [`next()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterator/next.html) to get it and move the iterator to the next element. The first call returns `one`, the second
+   returns `two`, and so on.
+
+After `next()` returns `four`, `hasNext()` returns `false` and the loop ends. If you call `next()` when there are no
+items left, `next()` throws `NoSuchElementException`. To iterate through the collection again, create a new iterator.
+
+```kotlin
+fun main() {
+//sampleStart
+    val numbers = listOf("one", "two", "three", "four")
+    val numbersIterator = numbers.iterator()
+    while (numbersIterator.hasNext()) {
+        println(numbersIterator.next())
+        // one
+        // two
+        // three
+        // four
+    }
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+`Set` and `List` implement [`Iterable<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/) through `Collection<T>`. If you call `iterator()` on an
+`Iterable<T>`, it returns `Iterator<T>`. For example, `listOf("one", "two").iterator()` and `setOf("one", "two").iterator()`
+both return `Iterator<String>`.
+
+### List iterators
 
 For lists, Kotlin provides a special iterator implementation: [`ListIterator<T>`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list-iterator/index.html).
 It allows you to iterate lists both forwards and backwards:
@@ -188,6 +190,68 @@ fun main() {
 > Use an object declaration if callers should use a single shared instance.
 >
 {style="tip"}
+
+### Iterate primitive values
+
+Since `Iterator<T>` is a generic interface, the `next()` function returns an object. Therefore, if your type holds values of
+a primitive type, each call to `next()` on `Iterator<Int>` wraps the value into an object. This is called _boxing_.
+On the JVM, boxing can allocate an extra object for every element, which can slow down iteration over large collections.
+
+To avoid boxing, return one of the specialized primitive iterators from `iterator()` instead of `Iterator<T>`.
+The standard library provides one for each primitive type:
+
+* [`ByteIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-byte-iterator/),
+  [`ShortIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-short-iterator/),
+  [`IntIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-int-iterator/),
+  [`LongIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-long-iterator/)
+* [`FloatIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-float-iterator/),
+  [`DoubleIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-double-iterator/)
+* [`BooleanIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-boolean-iterator/)
+* [`CharIterator`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-char-iterator/)
+* [Primitive-type arrays](arrays.md#primitive-type-arrays) already return specialized iterators from their `iterator()` functions.
+
+Each of the specialized primitive iterators is an abstract class that implements `Iterator<T>` for its type and declares a function that returns
+the primitive value directly, such as `nextInt()` or `nextByte()`. 
+
+> The compiler avoids boxing only when it knows that `iterator()` returns a primitive iterator. If you iterate through a
+> variable of type `Iterable<Int>` or use functions declared for `Iterable<T>`, the values are boxed.
+>
+{style="note"}
+
+The following code rewrites the example from [](#implement-iterable) with `IntIterator`. A `for` loop over `Countdown`
+now calls `nextInt()` and works with primitive values:
+
+```kotlin
+class Countdown(private val start: Int) : Iterable<Int> {
+    // Declares IntIterator as the return type instead of Iterator<Int>
+    override fun iterator(): IntIterator = object : IntIterator() {
+        private var remaining = start
+
+        override fun hasNext(): Boolean = remaining > 0
+
+        // Returns a primitive Int without boxing
+        override fun nextInt(): Int {
+            if (!hasNext()) {
+                throw NoSuchElementException("Countdown is done")
+            }
+            val number = remaining
+            remaining--
+            return number
+        }
+    }
+}
+
+fun main() {
+    val countdown = Countdown(3)
+    for (number in countdown) {
+        println(number)
+        // 3
+        // 2
+        // 1
+    }
+}
+```
+{kotlin-runnable="true"}
 
 ## Generate values
 
