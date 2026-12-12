@@ -37,7 +37,7 @@ object LibraryReferenceLatestDocs : BuildType({
 
     dependencies {
         HISTORICAL_DOCS_BUILDS.forEach {
-            artifacts(it.buildType) {
+            artifacts(it) {
                 buildRule = lastSuccessful()
                 artifactRules = "all-versions.zip!** => %docsPreviousVersionsDir%"
             }

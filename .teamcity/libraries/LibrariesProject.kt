@@ -21,14 +21,14 @@ object LibrariesProject : Project({
 
     HISTORICAL_DOCS_BUILDS.forEach {
         vcsRoot(it.vcsRoot)
-        buildType(it.buildType)
+        buildType(it)
     }
 
     vcsRoot(LatestDocsVcs)
     buildType(LibraryReferenceLatestDocs)
     buildType(LibraryReferenceRebuildHistoricalDocs)
 
-    buildTypesOrder = HISTORICAL_DOCS_BUILDS.map { it.buildType } +
+    buildTypesOrder = HISTORICAL_DOCS_BUILDS +
         LibraryReferenceRebuildHistoricalDocs +
         LibraryReferenceLatestDocs
 })

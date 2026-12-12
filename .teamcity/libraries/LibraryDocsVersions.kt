@@ -23,31 +23,5 @@ enum class DocsGradleTasks(val tasks: String) {
     V2_LATEST("clean dokkaGenerate -PisLatest=true"),
 }
 
-/**
- * A build that produces `previous/all-libs/<version>` directories for [versions].
- *
- * @param release Kotlin release whose libraries are documented. Used as `deployVersion`
- *   (artifacts come from Maven Central) and as `githubRevision` (source links point to the release branch).
- * @param branch Branch of JetBrains/kotlin with the docs build for this release.
- */
-class HistoricalDocsVersion(
-    val versions: String,
-    val release: String,
-    val branch: String,
-    val tasks: DocsGradleTasks,
-)
-
-val HISTORICAL_DOCS_VERSIONS = listOf(
-    HistoricalDocsVersion("1.0-1.6", "1.6.20", "rrr/1.6.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("1.7", "1.7.20", "rrr/1.7.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("1.8", "1.8.20", "rrr/1.8.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("1.9", "1.9.20", "rrr/1.9.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.0", "2.0.20", "rrr/2.0.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.1", "2.1.20", "rrr/2.1.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.2", "2.2.20", "rrr/2.2.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.3", "2.3.20", "rrr/2.3.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.4", "2.4.20", "2.4.20", DocsGradleTasks.V2_PREVIOUS),
-)
-
 /** The latest version is built from the current release branch and includes all historical versions. */
 const val LATEST_DOCS_RELEASE = KOTLIN_RELEASE_TAG

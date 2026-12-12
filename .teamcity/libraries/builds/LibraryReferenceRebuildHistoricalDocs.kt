@@ -21,6 +21,6 @@ object LibraryReferenceRebuildHistoricalDocs : BuildType({
     }
 
     dependencies {
-        HISTORICAL_DOCS_BUILDS.forEach { snapshot(it.buildType) {} }
+        HISTORICAL_DOCS_BUILDS.forEach { snapshot(it) {} }
     }
 })
