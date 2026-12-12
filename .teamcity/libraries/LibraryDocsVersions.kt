@@ -42,7 +42,7 @@ val HISTORICAL_DOCS_VERSIONS = listOf(
     HistoricalDocsVersion("1.7", "1.7.20", "rrr/1.7.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
     HistoricalDocsVersion("1.8", "1.8.20", "rrr/1.8.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
     HistoricalDocsVersion("1.9", "1.9.20", "rrr/1.9.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
-    HistoricalDocsVersion("2.0", "2.0.20", "whyoleg/dokka2-sync-stdlib-2.0.20", DocsGradleTasks.V1_ALL_VERSIONS),
+    HistoricalDocsVersion("2.0", "2.0.20", "rrr/2.0.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
     HistoricalDocsVersion("2.1", "2.1.20", "rrr/2.1.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
     HistoricalDocsVersion("2.2", "2.2.20", "rrr/2.2.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
     HistoricalDocsVersion("2.3", "2.3.20", "rrr/2.3.20/core-docs", DocsGradleTasks.V1_ALL_VERSIONS),
