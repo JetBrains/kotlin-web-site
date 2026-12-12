@@ -1,4 +1,5 @@
 [//]: # (title: Collection types)
+<web-summary>Learn about the main Kotlin collection types, List, Set, and Map, as well as ArrayDeque, and how to choose the right one for your data.</web-summary>
 
 Kotlin provides three main collection types: [List](#list), [Set](#set), and [Map](#map).
 Choose a collection type based on how you need to store and access data.

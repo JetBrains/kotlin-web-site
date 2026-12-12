@@ -1,4 +1,5 @@
 [//]: # (title: Aggregate collections)
+<web-summary>Learn how to aggregate Kotlin collections and compute a single value from them.</web-summary>
 
 Kotlin collections contain functions for commonly used _aggregate operations_ – operations that return a single value based
 on the collection content. Most of them are well known and work the same way as they do in other languages:

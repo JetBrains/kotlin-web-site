@@ -1,4 +1,5 @@
 [//]: # (title: Filter collections)
+<web-summary>Learn how to filter Kotlin collections with predicates, partition them into two groups, and test whether elements match a condition.</web-summary>
 
 Filtering is one of the most popular tasks in collection processing.
 In Kotlin, filtering conditions are defined by _predicates_ – lambda functions that take a collection element and return
