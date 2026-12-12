@@ -23,7 +23,7 @@ for any library whose Dokka output lives under a `core/` module (`core/build/dok
 `core/dokka-templates`). For a single-module library whose Dokka output is at the repo root,
 mirror **kotlinx-io** instead (`build/dokka/html`, root `dokka-templates`).
 
-> Follow `.ai/guidelines.md` at all times (required by `CLAUDE.md`).
+> Follow `.ai/guidelines.md` and `.ai/ci-cd.md` at all times (required by `CLAUDE.md`).
 
 ## When to use
 

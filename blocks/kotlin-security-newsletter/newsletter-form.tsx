@@ -1,9 +1,10 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC } from 'react';
 import cn from 'classnames';
 import { useTextStyles } from '@rescui/typography';
 import { createFormServiceSubmitter, Form, Hidden, Input, PrivacyNotice, SubmitButton } from '@webteam/forms';
 
 import { CONSENT_ID, FORM_ID } from './constants';
+import { useHydrated } from '@/hooks';
 import styles from './newsletter.module.css';
 
 const SubmitMessage: FC = () => {
@@ -19,9 +20,8 @@ const SubmitMessage: FC = () => {
 const submitter = createFormServiceSubmitter('https://forms-service.jetbrains.com/feedback');
 
 export const NewsletterForm: FC = () => {
-    const [ready, setReady] = useState(false);
-
-    useEffect(() => setReady(true), []);
+    // disabled the form for non-JS users
+    const ready = useHydrated();
 
     return (
         <Form

@@ -1,10 +1,10 @@
 import { expect, test as base } from '@playwright/test';
-import { createCookieBannerContext, skipNonProduction } from '../utils';
+import { createCookieBannerContext, onlyIn } from '../utils';
 
 // The CookieHub banner and the "dismiss on background click" behaviour are
 // provided in production via Google Tag Manager, so these tests are skipped
 // everywhere else.
-skipNonProduction('CookieHub cookie banner is only present on production');
+onlyIn(['live'], 'CookieHub cookie banner is only present on production');
 
 const test = base.extend({
     page: async ({ browser }, use) => {

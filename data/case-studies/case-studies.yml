@@ -490,6 +490,25 @@ items:
       - desktop
     link: /case-studies/autodesk/
   #------------------------------------------------------------------------
+  - id: radio-france
+    type: multiplatform
+    description: >-
+      "Radio France chose Kotlin Multiplatform to unify development of its podcast and streaming app,
+      used by more than 2.2M listeners every month. Around 93% of each app’s code comes from a shared codebase
+      and Swift makes up less than 3% of the iOS app. Our team now ships features to mobile phones, cars, TV and watches,
+      while still building iOS-specific features like Liquid Glass. iOS and Android are now at feature parity,
+      bugs in shared logic are fixed once for both platforms, crash-free sessions stay above 99.95%,
+      and our squad has become more collaborative and efficient."
+    logo:
+      - /images/case-studies/radio-france-logo.svg
+    platforms:
+      - android
+      - ios
+      - frontend
+      - compose-multiplatform
+    link: https://www.radiofrance.fr/
+    linkText: Company website
+  #------------------------------------------------------------------------
   - id: feres
     type: multiplatform
     description: >-
