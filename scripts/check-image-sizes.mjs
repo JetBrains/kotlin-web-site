@@ -66,6 +66,10 @@ function parseAllowlist(content) {
             errors.push(`${ALLOWLIST_PATH}: entry "${match[1]}" has no justification comment`);
             continue;
         }
+        if (/^\[stub comment\]$/i.test(comment)) {
+            errors.push(`${ALLOWLIST_PATH}: entry "${match[1]}" has placeholder comment "[STUB COMMENT]", write a real justification`);
+            continue;
+        }
         entries.set(match[1], { limitBytes: parseInt(match[2], 10) * 1024, comment });
         comment = '';
     }
@@ -130,7 +134,7 @@ function updateAllowlist() {
         process.exit(1);
     }
     const additions = [];
-    for (const file of gitFiles()) {
+    for (const file of targetFiles()) {
         const defaultBytes = defaultLimitBytes(file);
         if (defaultBytes === null || entries.has(file) || !existsSync(file)) {
             continue;
