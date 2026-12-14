@@ -846,6 +846,27 @@ items:
       type: image
       path: /images/case-studies/music-work-card-preview.png
   #------------------------------------------------------------------------
+  - id: viewtube
+    type: multiplatform
+    description: >-
+      **ViewTube**, a video player with 100K+ installs on Google Play, was rebuilt from the ground up with
+      Kotlin Multiplatform and Compose Multiplatform, which also brought it to iOS. More than 90% of each app's
+      code is shared, including almost all of the UI, the database and the equalizer's filter design. Swift makes
+      up less than 1% of the iOS app. Playback stays native, with Media3 ExoPlayer on Android and AVPlayer on iOS
+      behind a single Kotlin API.
+    signature:
+      name: Meet Miyani
+      position: Founder of Avinya
+    platforms:
+      - android
+      - ios
+      - compose-multiplatform
+    isExternal: true
+    link: https://avinya.dev/work/viewtube/
+    media:
+      type: image
+      path: /images/case-studies/viewtube-card-preview.png
+  #------------------------------------------------------------------------
   - id: fastwork
     type: multiplatform
     description: >-
