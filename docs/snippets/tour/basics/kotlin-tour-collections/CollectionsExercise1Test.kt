@@ -6,7 +6,7 @@ import kotlin.test.Test
 class CollectionsExercise1Test {
 
     @Test
-    fun `print the total of both lists`() = when {
+    fun `Print the total of both lists`() = when {
         output.toIntOrNull() == greenNumbers.count() + redNumbers.count() ->
             passed(showOutput = true)
 

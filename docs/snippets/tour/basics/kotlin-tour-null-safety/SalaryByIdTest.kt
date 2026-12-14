@@ -5,7 +5,7 @@ class SalaryByIdTest {
         expect("salaryById($id)", expected) { salaryById(id) }
 
     @Test
-    fun `return each salary and 0 for a missing employee`() {
+    fun `Return each salary and 0 for a missing employee`() {
         val checks = listOf(
             salaryOf(1, expected = 20),
             salaryOf(2, expected = 0),

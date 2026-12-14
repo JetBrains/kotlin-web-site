@@ -4,7 +4,7 @@ class GetActiveUsernamesTest {
     private fun usernames(users: List<User>): Any? = getActiveUsernames(users)
 
     @Test
-    fun `return active usernames`() {
+    fun `Return active usernames`() {
         val mixed = listOf(
             User("dana", true),
             User("eli", false),

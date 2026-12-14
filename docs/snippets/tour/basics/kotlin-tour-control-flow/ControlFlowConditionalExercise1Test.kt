@@ -9,7 +9,7 @@ private const val LOSE = "You lose :("
 class ControlFlowConditionalExercise1Test {
 
     @Test
-    fun `print a win only when the dice match`() {
+    fun `Print a win only when the dice match`() {
         val rawRuns = List(100) { runMain(echo = false) }
         val runs = rawRuns.map { it.trim() }
         val wins = runs.count { it == WIN }

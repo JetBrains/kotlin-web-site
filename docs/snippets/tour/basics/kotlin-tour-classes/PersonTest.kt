@@ -4,7 +4,7 @@ class PersonTest {
     private val hashed = Regex("([A-Za-z_]\\w*)@[0-9a-fA-F]+")
 
     @Test
-    fun `print a person with all nested property values`() {
+    fun `Print a person with all nested property values`() {
         val values = listOf("John", "Smith", "123 Fake Street", "Springfield", "US")
 
         when {

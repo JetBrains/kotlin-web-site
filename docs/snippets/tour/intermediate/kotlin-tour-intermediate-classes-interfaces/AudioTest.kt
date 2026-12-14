@@ -9,7 +9,7 @@ class AudioTest {
         Media::class.java.methods.firstOrNull { it.name == name }
 
     @Test
-    fun `play audio using its own title and composer`() {
+    fun `Play audio using its own title and composer`() {
         val titleGetter = mediaMember("getTitle") ?: hint(
             if (mediaMember("play") == null)
                 "Declare the title property and the play() function in the " +

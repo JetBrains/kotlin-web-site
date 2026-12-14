@@ -14,7 +14,7 @@ private const val EXPECTED = "2 is spelled as 'two'"
 class CollectionsExercise3Test {
 
     @Test
-    fun `define number2word with the spelling of 1, 2 and 3`() {
+    fun `Define number2word with the spelling of 1, 2 and 3`() {
         val check = expect("number2word", EXPECTED_MAP) { number2word }
 
         when {
@@ -32,7 +32,7 @@ class CollectionsExercise3Test {
     }
 
     @Test
-    fun `print the spelling of 2 as 'two'`() = when {
+    fun `Print the spelling of 2 as 'two'`() = when {
         output == EXPECTED -> passed(showOutput = true)
 
         actualOutput.isEmpty() ->

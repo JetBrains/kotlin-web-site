@@ -19,7 +19,7 @@ class SmartDeviceTest {
     }
 
     @Test
-    fun `turn on SmartThermostat, adjust its temperature, and turn it off`() {
+    fun `Turn on SmartThermostat, adjust its temperature, and turn it off`() {
         val (thermostat, report) = try {
             thermostatReport("Hallway Thermostat", 23)
         } catch (e: Throwable) {

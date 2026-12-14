@@ -8,7 +8,7 @@ private const val EXPECTED = "Mary is 20 years old"
 class HelloWorldTest {
 
     @Test
-    fun `print something`() = when {
+    fun `Print something`() = when {
         output.isNotEmpty() -> passed()
 
         actualOutput.isEmpty() ->
@@ -18,7 +18,7 @@ class HelloWorldTest {
     }
 
     @Test
-    fun `print the expected output`() = when {
+    fun `Print the expected output`() = when {
 
     output == EXPECTED -> passed(showOutput = true)
 

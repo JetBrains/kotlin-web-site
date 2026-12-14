@@ -13,7 +13,7 @@ private val outputLines: List<String> by lazy {
 class ControlFlowLoopsExercise3Test {
 
     @Test
-    fun `print only the words that start with l`() {
+    fun `Print only the words that start with l`() {
         val lines = outputLines
         val missingWord = EXPECTED_WORDS.firstOrNull { it !in lines }
 

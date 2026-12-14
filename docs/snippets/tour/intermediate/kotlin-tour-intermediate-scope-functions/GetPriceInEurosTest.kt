@@ -5,7 +5,7 @@ class GetPriceInEurosTest {
         expect("product.getPriceInEuros()", 85.0) { Product().getPriceInEuros() }
 
     @Test
-    fun `return the price in euros`() {
+    fun `Return the price in euros`() {
         when (val failed = listOf(euros()).firstMismatch()) {
             null ->
                 if ("Price in Euros: \u20AC85.0" in output.lines()) passed(showOutput = true) else hint(

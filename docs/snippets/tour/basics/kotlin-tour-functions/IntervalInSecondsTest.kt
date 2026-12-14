@@ -19,7 +19,7 @@ private class Check(
 class IntervalInSecondsTest {
 
     @Test
-    fun `supports default and named arguments`() {
+    fun `Supports default and named arguments`() {
         val checks = listOf(
             Check("intervalInSeconds(1, 20, 15)", intervalInSeconds(1, 20, 15), 4815, false),
             Check("intervalInSeconds(minutes = 1, seconds = 25)", intervalInSeconds(minutes = 1, seconds = 25), 85, true),

@@ -6,7 +6,7 @@ class SmartMessengerTest {
     private fun smartMessengerOf(): Any = SmartMessenger(BasicMessenger())
 
     @Test
-    fun `send a message through BasicMessenger`() {
+    fun `Send a message through BasicMessenger`() {
         val created = try {
             smartMessengerOf()
         } catch (e: Throwable) {

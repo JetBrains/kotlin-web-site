@@ -21,7 +21,7 @@ class BudgetTest {
     }
 
     @Test
-    fun `warn when the remaining budget is below 20% and report increases`() {
+    fun `Warn when the remaining budget is below 20% and report increases`() {
         val lines = try {
             scenario()
         } catch (e: Throwable) {

@@ -8,7 +8,7 @@ private const val EXPECTED = "Support for smtp: false"
 class CollectionsExercise2Test {
 
     @Test
-    fun `print the support message for smtp`() = when {
+    fun `Print the support message for smtp`() = when {
         output == EXPECTED -> passed(showOutput = true)
 
         firedTodo != null ->

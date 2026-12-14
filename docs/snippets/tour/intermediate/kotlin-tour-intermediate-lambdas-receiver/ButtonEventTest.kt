@@ -2,7 +2,7 @@ import kotlin.test.Test
 
 class ButtonEventTest {
     @Test
-    fun `print Double click! for a double-click event`() {
+    fun `Print Double click! for a double-click event`() {
         when {
             "Double click!" in output.lines() -> passed(showOutput = true)
 

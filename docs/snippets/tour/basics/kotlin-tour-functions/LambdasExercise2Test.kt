@@ -10,7 +10,7 @@ private val outputLines: List<String> by lazy {
 class LambdasExercise2Test {
 
     @Test
-    fun `repeat an action and print Hello five times`() {
+    fun `Repeat an action and print Hello five times`() {
         var count3 = 0
         repeatN(3) { count3++ }
 

@@ -16,7 +16,7 @@ private fun Double.isAbout(expected: Double): Boolean = abs(this - expected) < 1
 class CircleAreaTest {
 
     @Test
-    fun `calculate the area for any radius`() = when {
+    fun `Calculate the area for any radius`() = when {
         areaOf(1).isAbout(PI) && areaOf(2).isAbout(4 * PI) && areaOf(5).isAbout(25 * PI) ->
             passed(showOutput = true)
 

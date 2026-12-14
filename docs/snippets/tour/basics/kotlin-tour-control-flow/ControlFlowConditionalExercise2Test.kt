@@ -16,7 +16,7 @@ private val EXPECTED_ACTIONS = listOf(
 class ControlFlowConditionalExercise2Test {
 
     @Test
-    fun `print Yes for button press`() {
+    fun `Print Yes for button press`() {
         val originalButton = button
         val runs = try {
             EXPECTED_ACTIONS.map { (pressed, expected) ->

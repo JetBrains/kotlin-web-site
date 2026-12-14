@@ -14,7 +14,7 @@ class RandomEmployeeGeneratorTest {
         }
 
     @Test
-    fun `keep every generated salary within the current limits`() {
+    fun `Keep every generated salary within the current limits`() {
         val gen = RandomEmployeeGenerator(10, 30)
         val first = generate(gen, 40)
 

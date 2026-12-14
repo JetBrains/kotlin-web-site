@@ -7,7 +7,7 @@ class IncrementedTest {
         }
 
     @Test
-    fun `return a list with each element increased by 1`() {
+    fun `Return a list with each element increased by 1`() {
         val checks = listOf(
             incrementedOf(listOf(1, 2, 3), expected = listOf(2, 3, 4)),
             incrementedOf(listOf(4, 7), expected = listOf(5, 8)),

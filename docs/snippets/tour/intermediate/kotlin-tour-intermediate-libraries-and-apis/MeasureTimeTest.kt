@@ -5,7 +5,7 @@ class MeasureTimeTest {
         Regex("""\d+(\.\d+)?(ns|us|ms|s|m|h|d)( \d+(\.\d+)?(ns|us|ms|s|m|h|d))*""")
 
     @Test
-    fun `print processed data and its duration`() {
+    fun `Print processed data and its duration`() {
         val lines = output.lines()
         val timeLine = lines.lastOrNull() ?: ""
         val timeValue = timeLine.removePrefix("Time taken: ").trim()
