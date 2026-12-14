@@ -44,7 +44,14 @@
     padding: 24px 24px 24px 0;
 }
 
-.headerWithInfo {
+.supportStatus {
+    display: block;
+    max-inline-size: 21ch;
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+.dateWithInfo {
     white-space: nowrap;
 }
 
@@ -78,7 +85,6 @@
 .support {
     display: grid;
     align-content: start;
-    gap: 6px;
     padding: 24px;
     border-radius: 8px;
 }
@@ -90,10 +96,6 @@
 .paidSupport {
     grid-column: 2 / span 2;
     background: #7f52ff;
-    color: #fff;
-}
-
-.paidSupport .supportText {
     color: #fff;
 }
 
@@ -210,6 +212,10 @@
         grid-column: 1 / -1;
         padding: 12px 0 0;
         font-weight: 500;
+    }
+
+    .supportStatus {
+        max-inline-size: none;
     }
 
     .paidSupport {
