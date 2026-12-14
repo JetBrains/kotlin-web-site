@@ -16,4 +16,4 @@ checks:
         value: '\babstract\s+fun\s+turnOn\s*\('
       - type: source-matches
         value: '\babstract\s+fun\s+turnOff\s*\('
-    message: "Leaves the implementations to each subclass."
+    message: "Leave the implementations to each subclass."

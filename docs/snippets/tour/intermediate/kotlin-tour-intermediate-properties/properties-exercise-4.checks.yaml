@@ -8,4 +8,4 @@ checks:
         value: "Property must be initialized or be abstract"
       - type: source-not-matches
         value: '\bby\s+observable\s*\('
-    message: "Give the `remainingBudget` an observable delegate with the initial budget."
+    message: "Give the `remainingBudget` property an observable delegate with the initial budget."

@@ -16,7 +16,7 @@ checks:
   - type: source-matches
     title: "Declare the type of c explicitly"
     value: '\bv(?:al|ar)\s+c\b\s*:\s*Double\b'
-    message: "Declare the type of `c` explicitly: it holds a fractional number, so use [`Double`](https://kotlinlang.org/docs/numbers.html#floating-point-types)."
+    message: "`c` needs a type that can hold a fractional number."
   - type: source-matches
     title: "Declare the type of d explicitly"
     value: '\bv(?:al|ar)\s+d\b\s*:\s*Long\b'
@@ -26,6 +26,6 @@ checks:
     value: '\bv(?:al|ar)\s+e\b\s*:\s*Boolean\b'
     message: "`e` needs a type that can hold a truth value."
   - type: source-matches
-    title: "`f` needs a type that can hold characters."
+    title: "Declare the type of f explicitly"
     value: '\bv(?:al|ar)\s+f\b\s*:\s*Char\b'
-    message: "Declare the type of `f` explicitly: it holds a single character, so use [`Char`](https://kotlinlang.org/docs/characters.html)."
+    message: "`f` needs a type that can hold a single character."

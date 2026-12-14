@@ -8,7 +8,7 @@ checks:
         value: "Unresolved reference 'circleArea'"
       - type: source-not-matches
         value: '\bfun\s+circleArea\b'
-    message: "This exercise starts with no code at all. Declare the `circleArea` function again but as a [single-expression](https://kotlinlang.org/docs/kotlin-tour-functions.html#single-expression-functions)."
+    message: "This exercise starts with no code at all. Declare the `circleArea` function again but as a [single expression](https://kotlinlang.org/docs/kotlin-tour-functions.html#single-expression-functions)."
   - type: source-matches
     title: "Rewrite circleArea"
     value: 'fun\s+circleArea\s*\([^)]*\)[^{;]*='

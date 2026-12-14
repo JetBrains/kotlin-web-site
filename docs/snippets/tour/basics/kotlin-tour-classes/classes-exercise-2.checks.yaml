@@ -8,4 +8,4 @@ checks:
         value: "Unresolved reference '(Name|Address|City)'"
       - type: source-not-matches
         value: '\bclass\s+Address\b'
-    message: "The `Person` data class uses`Name`, `Address`, and `City` types, but they aren't declared yet. Complete the data class declaration in the code comments and follow the same approach for the other types."
+    message: "The `Person` data class uses `Name`, `Address`, and `City` types, but they aren't declared yet. Complete the data class declaration in the code comments and follow the same approach for the other types."

@@ -4,4 +4,4 @@ checks:
   - type: source-matches
     title: "Build the sentence with a string template"
     value: '\$[a-zA-Z{]'
-    message: "Instead of typing out the whole text: use `$` before a variable to insert its value."
+    message: "Instead of typing out the whole text, use `$` before a variable to insert its value."

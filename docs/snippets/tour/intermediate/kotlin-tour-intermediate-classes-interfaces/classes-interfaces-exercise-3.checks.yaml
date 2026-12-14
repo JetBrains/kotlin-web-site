@@ -8,7 +8,7 @@ checks:
         value: "Too many arguments for 'constructor(): CreditCard'"
       - type: source-not-matches
         value: '\bclass\s+CreditCard\s*\('
-    message: "Make sure that the `CreditCard` class implements the `Refundable` interface and `PaymentMethod` abstract class with its name property."
+    message: "Make sure that the `CreditCard` class implements the `Refundable` interface and `PaymentMethod` abstract class with its `name` property."
   - type: and
     title: "Declare the functions in PaymentMethod"
     checks:
