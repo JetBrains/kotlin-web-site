@@ -225,7 +225,7 @@ test.describe('Kotlin Security Newsletter without JavaScript', () => {
         expect(await fallback.textContent()).toBe('Enable JavaScript to use this form.');
 
         const resources = page.getByRole('region', { name: 'More Kotlin security resources' });
-        await resources.getByRole('link', { name: 'Kotlin Long-Term Security Support', exact: true }).click();
+        await resources.getByRole('link', { name: 'Kotlin Long-Term Security Support' }).click();
         await expect(page).toHaveURL('/lts/');
     });
 });
