@@ -11,14 +11,14 @@ operate on that data. Use data classes for values you store or pass between diff
 * The description of a command or event in your system.
 * A result with more than one value, like the quotient and remainder of a division.
 
-The difference between data classes and regular classes is that an instance of a data class is determined by the _data_
-it holds, instead of the identity of the instance. This is visible in the [generated functions](#generated-functions)
+The difference between data classes and [regular classes](classes.md) is that an instance of a data class is determined
+by the _data_ it holds, instead of the identity of the instance. This is visible in the [generated functions](#generated-functions)
 that data classes have. Printing an instance of a data class shows all the primary properties, and equality ensures that
 two instances holding the same data are considered equal for all purposes.
 
 Like instances of regular classes, data class instances are objects. A variable of a data class type holds a reference
 to an instance. Kotlin gives no guarantees about stack or heap allocation, and a data class is neither a struct nor a
-value type. If you need a type that wraps a single value, which the compiler can represent without creating an object,
+value type. If you need a type that wraps a single value that the compiler can represent without creating an object,
 use an [inline value class](inline-classes.md) instead.
 
 ## Declare a data class
@@ -61,11 +61,13 @@ fun main() {
 {kotlin-runnable="true"}
 
 > On the JVM, if the generated class needs to have a constructor without parameters, you must specify the default values
-> for the properties. For more information, see [Constructors and initializer blocks](classes.md#constructors-and-initializer-blocks):
+> for the properties:
 >
 > ```kotlin
 > data class User(val name: String = "", val age: Int = 0)
 > ```
+>
+> For more information, see [Constructors and initializer blocks](classes.md#constructors-and-initializer-blocks).
 >
 {style="note"}
 
@@ -284,7 +286,7 @@ fun main() {
 A data class property can have any type, including collections:
 
 * `List`, `Set`, and `Map` of any element type, including other data classes.
-* `Array` (though generated `equals()` and `hashCode()` compare arrays by reference).
+* `Array` (though the generated `equals()` and `hashCode()` functions compare arrays by reference).
 * Nullable collection types, such as `List<String>?`, and empty or default collections, such as `emptyList()`.
 
 You can work with a list stored in a property like any other list:
@@ -295,7 +297,7 @@ data class Article(val title: String, val tags: List<String>)
 fun main() {
     val article = Article("Data classes", listOf("kotlin", "classes"))
 
-    // Prints  the list content using toString()
+    // Prints the list content using toString()
     println(article)
     // Article(title=Data classes, tags=[kotlin, classes])
 
@@ -480,7 +482,7 @@ fun main() {
 The `copy()` function creates a _shallow_ copy of the instance. In other words, it doesn't copy components recursively.
 As a result, the original and the copy reference the same objects.
 
-For example, if a property holds a mutable list, changes made through the "original" value are also visible through the copy,
+For example, if a property holds a mutable list, changes made through the original value are also visible through the copy,
 and changes made through the copy are visible through the original:
 
 ```kotlin
@@ -534,7 +536,7 @@ fun <T> duplicate(value: T): T = value.copy()
 
 ### Destructuring
 
-The generated `componentN()` functions make it possible to use data class instances in [position-based destructuring](destructuring-declarations.md).
+The generated `componentN()` functions make it possible to use data class instances in [position-based destructuring](destructuring-declarations.md#position-based-destructuring).
 This way, you can unpack an instance into separate variables in one line:
 
 ```kotlin
@@ -558,8 +560,7 @@ fun main() {
 {kotlin-runnable="true"}
 
 > Kotlin also supports [name-based destructuring](destructuring-declarations.md#name-based-destructuring), where
-> variables match properties by name instead of by position. To keep position-based destructuring explicit, use the
-> square-bracket syntax. It remains position-based even after name-based destructuring becomes the default.
+> variables match properties by name instead of by position.
 >
 {style="tip"}
 
@@ -716,11 +717,11 @@ The primary constructor of a data class must have at least one parameter, so a d
 For a readable `toString()` in such cases, use a [data object](object-declarations.md#data-objects).
 
 Sealed interfaces work in the same way. A data class can implement a sealed interface, which allows a class to have
-multiple supertypes. Sealed interfaces don't implement class's constructor.
+multiple supertypes. Interfaces cannot have constructors.
 Direct subclasses of a sealed class or interface must be declared in the same package and module.
 
 > The generated `equals()` function returns `false` when comparing instances of different data classes, even if they hold
-> the same values and share a supertype because the generated `equals()` accepts only instances of the exact same type.
+> the same values and share a supertype, because the generated `equals()` accepts only instances of the exact same type.
 >
 {style="note"}
 
@@ -758,7 +759,7 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-You can declare a data class inside another data class. Nested data class can also be `private`:
+You can declare a data class inside another data class. A nested data class can also be `private`:
 
 ```kotlin
 data class Request(val url: String) {
