@@ -23,7 +23,7 @@ class LambdasExercise2Test {
             count3 == 3 && count0 == 0 && lines == List(5) { "Hello" } -> passed(showOutput = true)
 
             count3 == 0 -> hint(
-                "Call action() inside repeatN. " +
+                "Call action() inside repeatN(). " +
                         "Use a loop to run the action n times.",
                 ""
             )
@@ -35,7 +35,7 @@ class LambdasExercise2Test {
             )
 
             count3 != 3 -> hint(
-                "Check the loop inside repeatN." +
+                "Check the loop inside repeatN()." +
                         "For n = 3, the action runs $count3 times instead of 3.",
                 ""
             )
