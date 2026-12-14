@@ -4,12 +4,12 @@ checks:
   - type: source-matches
     title: "Measure the block with measureTime"
     value: '\bmeasureTime\s*[\({]'
-    message: "Use the [`measureTime()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/measure-time.html) function to track the time it took to run."
+    message: "Use the [`measureTime()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/measure-time.html) function to track the time it took to run: it runs the block and returns a `Duration`."
   - type: not-and
     title: "Import measureTime from kotlin.time"
     checks:
       - type: error-contains
         value: "Unresolved reference 'measureTime'"
       - type: source-not-matches
-        value: 'import\s+kotlin\.time'
+        value: 'import\s+kotlin\.time\.measureTime'
     message: "The [`measureTime()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/measure-time.html) function is available in the `kotlin.time` package. Import it at the beginning of the code."

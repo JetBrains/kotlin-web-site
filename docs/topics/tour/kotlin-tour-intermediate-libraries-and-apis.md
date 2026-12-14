@@ -233,10 +233,12 @@ You want to measure the time it takes to perform multiple data processing tasks 
 to add the correct import statements and functions from the [`kotlin.time`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/) package:
 
 ```kotlin
+import kotlin.time.Duration
+
 // Write your code here
 
 fun main() {
-    val timeTaken = /* Write your code here */ {
+    val timeTaken: Duration = /* Write your code here */ {
         // Simulate some data processing
         val data = List(1000) { it * 2 }
         val filteredData = data.filter { it % 3 == 0 }
@@ -252,10 +254,11 @@ fun main() {
 {kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-libraries-and-apis/libraries-exercise-2.checks.yaml" id="kotlin-tour-libraries-exercise-2"}
 
 ```kotlin
+import kotlin.time.Duration
 import kotlin.time.measureTime
 
 fun main() {
-    val timeTaken = measureTime {
+    val timeTaken: Duration = measureTime {
         // Simulate some data processing
         val data = List(1000) { it * 2 }
         val filteredData = data.filter { it % 3 == 0 }
