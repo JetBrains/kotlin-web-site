@@ -51,6 +51,8 @@ test.describe('Kotlin Security Newsletter', () => {
             '/lts/contact/'
         );
         await expect(main.getByRole('heading', { level: 1 })).toHaveText(NEWSLETTER_TITLE);
+        const hero = main.getByRole('region', { name: NEWSLETTER_TITLE });
+        await expect(hero.getByRole('link', { name: 'Kotlin Long-Term Security Support' })).toHaveCount(0);
 
         const coverage = main.getByRole('region', { name: 'What you’ll get' });
         await expect(

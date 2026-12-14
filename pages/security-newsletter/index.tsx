@@ -12,7 +12,6 @@ import cubeGraphics from '@/public/images/state-of-kotlin-2026/deco-cube.webp';
 import sphereGraphics from '@/public/images/state-of-kotlin-2026/deco-sphere.webp';
 
 const TITLE = 'Kotlin Security Newsletter';
-const LTS_TITLE = 'Kotlin Long-Term Security Support';
 const DESCRIPTION =
     'A monthly email digest to help you find the security fixes that matter to your Kotlin projects';
 const textCn = createTextCn('light');
@@ -37,7 +36,7 @@ const COVERAGE = [
 
 const RESOURCES = [
     {
-        title: LTS_TITLE,
+        title: 'Kotlin Long-Term Security Support',
         href: LTS_URL,
         description: 'A paid subscription that delivers targeted security fixes for your Kotlin stack',
     },
@@ -68,9 +67,6 @@ export default function KotlinSecurityNewsletter() {
                 <section className={styles.hero} aria-labelledby="newsletter-title">
                     <div className={cn('ktl-layout-v2', 'ktl-layout--center', styles.container, styles.heroContent)}>
                         <div>
-                            <a href={LTS_URL} className={cn(textCn('rs-text-2'), textCn('rs-link'), styles.ltsLink)}>
-                                {LTS_TITLE}
-                            </a>
                             <h1 id="newsletter-title" className={cn(textCn('rs-hero'), styles.title)}>
                                 {TITLE}
                             </h1>
