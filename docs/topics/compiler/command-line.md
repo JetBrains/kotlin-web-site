@@ -114,11 +114,6 @@ kotlinr -classpath hello.jar HelloKt
 >
 {style="note"}
 
-## Run the REPL
-
-Run the compiler with the [`-Xrepl` compiler option](compiler-reference.md#xrepl) to have an interactive shell. In this shell, you can type any valid Kotlin code
-and see the results.
-
 ## Run scripts
 
 You can use Kotlin as a scripting language.

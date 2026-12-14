@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { parse } from 'path';
-import { checkScreenshot, testSelector } from '../../utils';
+import { checkScreenshot, skipIn, testSelector } from '../../utils';
 import { RESOLUTIONS } from '../visual-constants';
 import { WebHelpPage } from './page';
 
@@ -11,6 +11,8 @@ for (let index = 0, docsLength = DOCS_URLS.length; index < docsLength; index++) 
 
     for (const [resolutionName, resolution] of Object.entries(RESOLUTIONS)) {
         test.describe(`Docs: ${parse(docsUrl).dir}/ on ${resolutionName}`, () => {
+            skipIn(['nextjs'], 'Docs are not part of next.js builds');
+
             test.beforeEach(async ({ page }) => {
                 await page.setViewportSize(resolution);
 

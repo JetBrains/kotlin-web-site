@@ -18,6 +18,7 @@ data class LandingConfiguration(
   val autoDeployToProduction: Boolean = false
 ) {
   val id: String get() = sanitizeId(name)
+  val basePath: String get() = "/lp/$name/"
 }
 
 /**
@@ -28,5 +29,17 @@ val landingConfigurations = listOf(
   LandingConfiguration(
     name = "kotlin-spring-ai-tutorial",
     repositoryUrl = "git@github.com:jetbrains-lovable/kotlin-ai-tutorial.git"
+  ),
+  LandingConfiguration(
+    name = "kotlin-webflux",
+    repositoryUrl = "git@github.com:jetbrains-lovable/webflux-kotlin-draft.git"
+  ),
+  LandingConfiguration(
+    name = "shipaton",
+    repositoryUrl = "git@github.com:jetbrains-lovable/template-tastic-page.git"
+  ),
+  LandingConfiguration(
+    name = "multiplatform-startups",
+    repositoryUrl = "git@github.com:jetbrains-lovable/brightstart-project-kit.git"
   )
 )

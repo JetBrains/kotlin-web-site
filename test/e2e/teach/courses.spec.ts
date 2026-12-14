@@ -44,7 +44,7 @@ test.describe('Courses page appearance and functionality', async () => {
         await expect(mapViewTab).toHaveAttribute('data-test', 'tab');
 
         // CoursesList should be visible in the table view
-        await expect(page.locator('.ktl-courses-list')).toBeVisible();
+        await expect(page.locator('[class*="courses-list_list__"]')).toBeVisible();
 
         // Switch to the map view
         await mapViewTab.click();
@@ -54,7 +54,7 @@ test.describe('Courses page appearance and functionality', async () => {
         await expect(mapViewTab).toHaveAttribute('data-test', 'tab tab-selected');
 
         // TeachMap should be visible in the map view
-        await expect(page.locator('.teach-map .gm-style')).toBeVisible();
+        await expect(page.locator('[class*="teach-map_map__"] .gm-style')).toBeVisible();
 
         // Switch back to the table view
         await tableViewTab.click();
@@ -64,7 +64,7 @@ test.describe('Courses page appearance and functionality', async () => {
         await expect(mapViewTab).toHaveAttribute('data-test', 'tab');
 
         // CoursesList should be visible again
-        await expect(page.locator('.ktl-courses-list')).toBeVisible();
+        await expect(page.locator('[class*="courses-list_list__"]')).toBeVisible();
     });
 
     test('Should display university list in table view', async ({ page }) => {
@@ -73,20 +73,20 @@ test.describe('Courses page appearance and functionality', async () => {
         await tableViewTab.click();
 
         // Check if the course list is visible
-        const coursesList = page.locator('.ktl-courses-list');
+        const coursesList = page.locator('[class*="courses-list_list__"]');
         await expect(coursesList).toBeVisible();
 
         // Check and verify the headers of the course list
-        const headers = coursesList.locator('.ktl-courses-list-header .ktl-courses-list-cell');
+        const headers = coursesList.locator('[class*="courses-list_header__"] [class*="courses-list_cell"]');
         expect(await headers.count()).toBe(3);
         expect(await headers.nth(0).textContent()).toBe('University title');
         expect(await headers.nth(1).textContent()).toBe('Location');
         expect(await headers.nth(2).textContent()).toBe('Teaching Kotlin');
 
         // Check if there are universities in the list
-        const universities = coursesList.locator('.ktl-courses-list__item');
+        const universities = coursesList.locator('[class*="courses-list_item__"]');
         expect(await universities.count()).toBeGreaterThan(0);
-        expect(await universities.first().locator('.ktl-courses-list-cell').count())
+        expect(await universities.first().locator('[class*="courses-list_cell"]').count())
             .toBe(3);
     });
 
@@ -96,7 +96,7 @@ test.describe('Courses page appearance and functionality', async () => {
         await mapViewTab.click();
 
         // Check if the map is visible
-        const map = page.locator('.teach-map');
+        const map = page.locator('[class*="teach-map_map__"]');
         await checkTeachMap(page, map);
     });
 

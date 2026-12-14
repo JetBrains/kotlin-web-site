@@ -64,6 +64,7 @@ as identifiers in other contexts:
      - [delegates the implementation of the accessors for a property to another object](delegated-properties.md).
  * `catch` begins a block that [handles a specific exception type](exceptions.md).
  * `constructor` declares a [primary or secondary constructor](classes.md#constructors-and-initializer-blocks).
+ * `context` declares [context parameters](context-parameters.md) for functions and properties.
  * `delegate` is used as an [annotation use-site target](annotations.md#annotation-use-site-targets).
  * `dynamic` references a [dynamic type](dynamic-type.md) in Kotlin/JS code.
  * `field`
@@ -148,7 +149,7 @@ Kotlin supports the following operators and special symbols:
  * `!!` [asserts that an expression is non-nullable](null-safety.md#not-null-assertion-operator).
  * `?.` performs a [safe call](null-safety.md#safe-call-operator) (calls a method or accesses a property if the receiver is non-nullable).
  * `?:` takes the right-hand value if the left-hand value is null (the [elvis operator](null-safety.md#elvis-operator)).
- * `::` creates a [member reference](reflection.md#function-references) or a [class reference](reflection.md#class-references).
+ * `::` creates a [member reference](lambdas.md#function-references) or a [class reference](reflection.md#obtain-a-runtime-class).
  * `.`
      - accesses [members](classes.md), including [nested classes](nested-classes.md) and [enum entries](enum-classes.md#working-with-enum-constants).
      - defines and calls [extensions](extensions.md).
@@ -171,6 +172,6 @@ Kotlin supports the following operators and special symbols:
  * `$` references a variable or expression in a [string template](strings.md#string-templates).
  * `_`
      - substitutes an unused parameter in a [lambda expression](lambdas.md#underscore-for-unused-variables).
-     - substitutes an unused parameter in a [destructuring declaration](destructuring-declarations.md#underscore-for-unused-variables).
+     - substitutes an unused parameter in a [destructuring declaration](destructuring-declarations.md#unused-variables).
 
 For operator precedence, see [this reference](https://kotlinlang.org/grammar/#expressions) in Kotlin grammar.

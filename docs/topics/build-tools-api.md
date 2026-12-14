@@ -1,10 +1,10 @@
 [//]: # (title: Build tools API)
 
-<primary-label ref="experimental-general"/>
+<primary-label ref="beta"/>
 
-<tldr>Currently, the BTA supports Kotlin/JVM only.</tldr>
+<tldr>The BTA supports Kotlin/JVM, Kotlin/JS, and Kotlin/Wasm.<p/>  It currently doesn't support Kotlin/Native.</tldr>
 
-Kotlin has an experimental Build tools API (BTA) that simplifies how build systems integrate with the 
+Kotlin has the Build tools API (BTA) that simplifies how build systems integrate with the 
 Kotlin compiler.
 
 Adding full Kotlin support to a build system (like incremental compilation, Kotlin compiler plugins, 
@@ -13,15 +13,23 @@ a unified API between build systems and the Kotlin compiler ecosystem.
 
 The BTA defines a single entry point that build systems can implement. This removes the need to deeply integrate with internal compiler details.
 
-> The BTA itself is not yet publicly available for direct use in your own build tool integrations.
-> If you're interested in the proposal or want to share feedback, see the [KEEP](https://github.com/Kotlin/KEEP/issues/421).
+The stability level differs per target: the BTA is Beta for Kotlin/JVM, and Alpha for Kotlin/JS and Kotlin/Wasm.
+For more details, see [](components-stability.md#build-tools-api-bta). Using the BTA requires an opt-in with
+`@OptIn(ExperimentalBuildToolsApi::class)`.
+
+> If you're interested in the proposal or want to share feedback, see the [KEEP](https://github.com/Kotlin/KEEP/blob/build-tools-api/proposals/extensions/build-tools-api.md).
 > Follow the status of its implementation in [YouTrack](https://youtrack.jetbrains.com/issue/KT-76255).
 > 
-{style="warning"}
+{style="note"}
 
 ## Integration with Gradle
 
-The Kotlin Gradle plugin (KGP) has experimental support for the BTA. The KGP uses the BTA by default for Kotlin/JVM compilation.
+The Kotlin Gradle plugin (KGP) uses the BTA by default when compiling:
+
+* Kotlin/JVM
+* Kotlin/JS
+* Kotlin metadata
+* Kotlin/Wasm
 
 > We'd appreciate your feedback on your experience with the KGP in [YouTrack](https://youtrack.jetbrains.com/issue/KT-56574).
 > 
@@ -29,19 +37,39 @@ The Kotlin Gradle plugin (KGP) has experimental support for the BTA. The KGP use
 
 ### Configure different compiler versions
 
-With the BTA, you can now use a different Kotlin compiler version than the version used by the KGP. This is useful when:
+With the BTA, you can now use a different Kotlin compiler version than the version used by the KGP. This is useful when you:
 
-* You want to try new Kotlin features but haven't updated your build scripts yet.
-* You need the latest plugin fixes but want to stay on an older compiler version for now.
+* Want to try new Kotlin features but haven't updated your build scripts yet.
+* Need the latest plugin fixes but want to stay on an older compiler version for now.
 
-Here's an example of how to configure this in your `build.gradle.kts` file:
+#### Compatible Kotlin compiler and KGP versions
+
+The BTA supports:
+
+* The three previous Kotlin release lines.
+* One Kotlin release line forward.
+
+For example, with KGP 2.4.0, the supported Kotlin release lines are:
+
+* 2.1.x
+* 2.2.x
+* 2.3.x
+* 2.4.x
+* 2.5.x
+
+#### Configure the Kotlin compiler version
+
+<tabs group="kotlin-projects">
+<tab title="Kotlin/JVM" group-key="kotlin-jvm">
+
+For a Kotlin/JVM project, set the `compilerVersion` property in your `build.gradle.kts`:
 
 ```kotlin
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
-    kotlin("jvm") version "2.2.0"
+    kotlin("jvm") version "2.5.0"
 }
 
 group = "org.jetbrains.example"
@@ -52,31 +80,109 @@ repositories {
 }
 
 kotlin {
-    jvmToolchain(8)
+    jvmToolchain(17)
     @OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
-    compilerVersion.set("2.1.21") // <-- different version than 2.2.0
+    compilerVersion.set("2.4.21") // different version than 2.5.0
 }
 ```
 
-#### Compatible Kotlin compiler and KGP versions
+</tab>
+<tab title="Kotlin/JS and Kotlin/Wasm" group-key="kotlin-js-wasm">
 
-The BTA supports:
+For projects with Kotlin/JS or Kotlin/Wasm targets, set the `compilerVersion` and [`coreLibrariesVersion`](https://kotlinlang.org/api/kotlin-gradle-plugin/kotlin-gradle-plugin-api/org.jetbrains.kotlin.gradle.dsl/-kotlin-top-level-extension-config/core-libraries-version.html)
+properties to the same version in your `build.gradle.kts`. This example has only the Kotlin/JS target, but the same configuration applies
+to Kotlin/Wasm targets:
 
-* The three previous major Kotlin compiler versions.
-* One major version forward.
+```kotlin
+import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
-For example, in KGP 2.2.0, the supported Kotlin compiler versions are:
+plugins {
+    kotlin("multiplatform") version "2.5.0"
+}
 
-* 1.9.25
-* 2.0.x
-* 2.1.x
-* 2.2.x
-* 2.3.x
+group = "org.jetbrains.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+// Keep the compiler and core libraries on the same version
+val kotlinCompilerVersion = "2.4.21"
+
+kotlin {
+    js {
+        browser()
+    }
+
+    @OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
+    compilerVersion.set(kotlinCompilerVersion) // different version
+                                               // than 2.5.0
+
+    // Aligns kotlin-stdlib and dependencies declared with kotlin()
+    coreLibrariesVersion = kotlinCompilerVersion
+
+    sourceSets {
+        commonTest.dependencies {
+            // coreLibrariesVersion sets the version for kotlin("test")
+            implementation(kotlin("test"))
+        }
+    }
+}
+```
+
+> The `coreLibrariesVersion` property doesn't override dependencies with explicitly declared versions, such as in a
+> version catalog. Set these dependencies to the same version as `compilerVersion`.
+>
+{style="note"}
+
+</tab>
+</tabs>
 
 #### Limitations
 
-Using different compiler versions together with compiler plugins may lead to Kotlin compiler exceptions. The Kotlin team
-plans to address this in future Kotlin releases.
+Using different compiler versions together with compiler plugins may lead to Kotlin compiler exceptions. You may need to
+align their versions separately. The following example configures all `org.jetbrains.kotlin` dependencies in configurations
+whose names start with `kotlinCompilerPluginClasspath` to use the same version as `compilerVersion`:
+
+```kotlin
+import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+
+plugins {
+    kotlin("jvm") version "2.4.20"
+}
+
+group = "org.jetbrains.example"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+kotlin {
+    jvmToolchain(17)
+    @OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
+    compilerVersion.set("2.3.21") // different version 
+                                  // than 2.4.20
+}
+
+@OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
+configurations
+    .matching { it.name.startsWith("kotlinCompilerPluginClasspath") }
+    .configureEach {
+        resolutionStrategy.eachDependency {
+            // Aligns each dependency with the Kotlin compiler version
+            if (requested.group == "org.jetbrains.kotlin") {
+                useVersion(kotlin.compilerVersion.get())
+            }
+        }
+    }
+```
+{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example"}
+
+The Kotlin team plans to address this in future Kotlin releases.
 
 ### Enable incremental compilation with "in process" strategy
 

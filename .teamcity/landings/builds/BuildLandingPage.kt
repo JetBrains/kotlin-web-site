@@ -11,11 +11,11 @@ import landings.createVcsRootForLanding
 /**
  * Build type for building a Vite landing page.
  * This build:
- * 1. Checks out the landing page repository
- * 2. Patches the Vite config to set the correct base path
- * 3. Installs npm dependencies
- * 4. Builds the static page
- * 5. Publishes the dist folder as an artifact
+ * - Checks out the landing page repository
+ * - Exposes the publishing base path as the VITE_BASE_PATH env variable
+ * - Installs npm dependencies
+ * - Builds the static page
+ * - Publishes the dist folder as an artifact
  */
 class BuildLandingPage(val config: LandingConfiguration) : BuildType({
   id(idFor(config))
@@ -23,19 +23,20 @@ class BuildLandingPage(val config: LandingConfiguration) : BuildType({
 
   params {
     param("LANDING_NAME", config.name)
+    param("LANDING_BASE_PATH", config.basePath)
     param("AUTO_DEPLOY_TO_PRODUCTION", config.autoDeployToProduction.toString())
+    param("env.VITE_BASE_PATH", "%LANDING_BASE_PATH%")
   }
 
   vcs {
     root(createVcsRootForLanding(config))
-    root(vcsRoots.KotlinLangOrg, "+:scripts => kotlin-web-site-scripts")
     cleanCheckout = true
   }
 
   triggers {
     vcs {
       enabled = !isProjectPlayground()
-      branchFilter = "+:${config.branch}"
+      branchFilter = "+:<default>"
     }
   }
 
@@ -49,13 +50,13 @@ class BuildLandingPage(val config: LandingConfiguration) : BuildType({
 
   steps {
     script {
-      name = "Patch Vite config and build"
+      name = "Build landing page"
       scriptContent = """
         #!/bin/sh
         set -e -x -u
 
-        # Patch Vite config
-        node kotlin-web-site-scripts/patch-vite-base.mjs ${config.name}
+        # vite.config.ts expects VITE_BASE_PATH.
+        echo "VITE_BASE_PATH=${'$'}VITE_BASE_PATH"
 
         # Install dependencies
         npm ci

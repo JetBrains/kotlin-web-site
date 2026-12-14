@@ -16,7 +16,7 @@ which includes tools for launching coroutines, handling concurrency, working wit
 If you're new to coroutines in Kotlin, start with the [Coroutine basics](coroutines-basics.md) guide before diving into more complex topics.
 This guide introduces the key concepts of suspending functions, coroutine builders, and structured concurrency through simple examples:
 
-<a href="coroutines-basics.md"><img src="get-started-coroutines.svg" width="700" alt="Get started with coroutines" style="block"/></a>
+<a href="coroutines-basics.md" as="button" mode="rock" icon="arrow-right" icon-position="right">Get started with coroutines</a>
 
 > Check out the [KotlinConf app](https://github.com/JetBrains/kotlinconf-app) for a sample project to see how coroutines are used in practice.
 > 
@@ -35,7 +35,7 @@ To launch new coroutines, use coroutine builders like [`.launch()`](https://kotl
 These builders are extension functions on [`CoroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/),
 which defines the coroutine's lifecycle and provides the coroutine context.
 
-You can learn more about these builders in [Coroutine basics](coroutines-basics.md) and [Composing suspend functions](coroutines-and-channels.md).
+You can learn more about these builders in [Coroutine basics](coroutines-basics.md) and [Composing suspend functions](composing-suspending-functions.md).
 
 ### Coroutine context and behavior
 
@@ -64,7 +64,7 @@ To safely manage shared mutable state, use [`StateFlow`](https://kotlinlang.org/
 Then, you can update it from one coroutine and collect its latest value from others.
 <!-- Learn more in [Shared mutable state and concurrency](shared-mutable-state-and-concurrency.md). -->
 
-For more information, see [Flows](coroutines-flow.md), [Channels](channels.md), and the [Coroutines and channels tutorial](coroutines-and-channels.md).
+For more information, see [Flows](coroutines-flow.md), [Channels](channels.md), and the [Coroutines and flows tutorial](coroutines-and-flows-tutorial.md).
 
 ## What's next
 

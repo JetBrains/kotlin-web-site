@@ -3,6 +3,7 @@ package references.builds.kgp
 import common.ReferenceProject
 import common.extensions.apiReference
 import common.extensions.dokkaBuildHtml
+import jetbrains.buildServer.configs.kotlin.Requirements
 
 private const val KGP_TITLE = "Kotlin Gradle Plugin"
 
@@ -15,10 +16,20 @@ class KotlinGradleAPI(init: KotlinGradleAPI.() -> Unit) : ReferenceProject("kotl
     fun addV1Version(version: String, tagsOrBranch: String) =
         addVersion(version, tagsOrBranch, ":gradle:documentation:dokkaKotlinlangDocumentation")
 
-    fun addVersion(version: String, tagsOrBranch: String) =
+    fun addV2Version(version: String, tagsOrBranch: String) =
         addVersion(version, tagsOrBranch, ":gradle:documentation:dokkaGenerate")
 
-    private fun addVersion(version: String, tagsOrBranch: String, task: String? = null) = addReference(version) {
+    fun addVersion(version: String, tagsOrBranch: String) =
+        addVersion(version, tagsOrBranch, ":gradle:documentation:dokkaGenerate") {
+            equals("teamcity.agent.jvm.os.arch", "aarch64")
+        }
+
+    private fun addVersion(
+        version: String,
+        tagsOrBranch: String,
+        task: String? = null,
+        requirements: (Requirements.() -> Unit)? = null,
+    ) = addReference(version) {
         apiReference(
             version = version,
             gitBranch = tagsOrBranch,
@@ -26,6 +37,7 @@ class KotlinGradleAPI(init: KotlinGradleAPI.() -> Unit) : ReferenceProject("kotl
             templateDir = "build/api-reference/templates",
             pagesDir = "libraries/tools/gradle/documentation/build/documentation/kotlinlang",
             previousVersionDir = "libraries/tools/gradle/documentation/build/documentation/kotlinlangOld",
+            requirements = requirements,
         ) {
             dokkaBuildHtml(version) {
                 tasks = task

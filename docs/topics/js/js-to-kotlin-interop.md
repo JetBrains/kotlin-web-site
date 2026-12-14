@@ -102,7 +102,7 @@ Note that there are some cases in which the Kotlin compiler does not apply mangl
 - Any overridden functions in non-`external` classes inheriting from `external` classes are not mangled.
 
 The parameter of `@JsName` is required to be a constant string literal which is a valid identifier.
-The compiler will report an error on any attempt to pass non-identifier string to `@JsName`.
+The compiler will report an error on any attempt to pass a non-identifier string to `@JsName`.
 The following example produces a compile-time error:
 
 ```kotlin
@@ -140,7 +140,7 @@ The `@JsExport` annotation is also available:
   This helps to resolve ambiguities in exports (like overloads for functions with the same name).
 * At the file level using `@file:JsExport`.
 
-#### Support for value class export
+#### Export value classes
 
 You can export Kotlin's [inline value classes](inline-classes.md) as regular TypeScript classes.
 
@@ -160,7 +160,7 @@ class AuthService {
 }
 ```
 
-From the TypeScript side, it looks like a regular class:
+On the TypeScript side, it looks like a regular class:
 
 ```typescript
 // TypeScript
@@ -171,6 +171,77 @@ console.log(await auth.login(new Email("jane@example.com")));
 // "Welcome, jane@example.com!"
 console.log(await auth.login(new Email("not-an-email"))); 
 // "Invalid email"
+```
+
+#### Export suspending lambdas
+
+You can export Kotlin's [suspending lambda expressions](lambdas.md#lambda-expressions-and-anonymous-functions) as
+JavaScript [async functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function):
+
+1. To enable this feature, add the following compiler option to your `build.gradle.kts` file:
+
+    ```kotlin
+    kotlin {
+        js {
+            compilations.all {
+                compileTaskProvider.configure {
+                    compilerOptions {
+                        freeCompilerArgs.add("-Xsuspend-lambda-exporting")
+                    }
+                }
+            }
+        }
+    }
+    ```
+
+2. Mark the relevant Kotlin declarations with the `@JsExport` annotation:
+
+    ```kotlin
+    // Kotlin
+    @JsExport
+    class TaskRunner {
+        suspend fun runTask(task: suspend () -> String): String {
+            return task()
+        }
+    }
+    ```
+
+3. On the TypeScript side, the `suspend` lambda will be mapped to a regular `async` function:
+
+    ```typescript
+    // TypeScript
+    import { TaskRunner } from "..."
+    
+    const runner = new TaskRunner();
+    const result = await runner.runTask(async () => "done");
+    console.log(result); // "done"
+    ```
+
+#### Export type aliases
+
+You can export a Kotlin [type alias](type-aliases.md) to TypeScript if the type it points to is exportable.
+The compiler generates a matching TypeScript type alias.
+
+To export a type alias, mark it with the `@JsExport` annotation on the Kotlin side:
+
+```kotlin
+// Kotlin
+@JsExport
+class Product(val id: String, val title: String)
+
+@JsExport
+typealias Catalog = Array<Product>
+
+@JsExport
+fun firstProduct(catalog: Catalog): Product = catalog.first()
+```
+
+On the TypeScript side, it keeps the same name for the `Catalog` type alias:
+
+```typescript
+// TypeScript
+declare type Catalog = Array<Product>;
+declare function firstProduct(catalog: Catalog): Product;
 ```
 
 ### `@JsNoRuntime` annotation
@@ -334,35 +405,74 @@ kotlin {
 This feature is [Experimental](components-stability.md#stability-levels-explained). Share your feedback in our issue tracker,
 [YouTrack](https://youtrack.jetbrains.com/issue/KT-79284/Use-BigInt64Array-for-LongArray).
 
+## Implement suspend function interfaces
+
+Kotlin/JS doesn't fully support classes that implement a suspend function interface, such as `suspend () -> Unit`.
+The compiler reports a warning for such classes.
+
+Calling the instance directly works as expected, but upcasting it to the suspend function interface makes JavaScript
+treat the value as a plain function, and the call throws a `TypeError` at runtime:
+
+```kotlin
+class BackgroundTask : suspend () -> Unit {
+    override suspend fun invoke() {
+        println("Running")
+    }
+}
+
+suspend fun execute(task: suspend () -> Unit) {
+    // Throws TypeError: task is not a function
+    task()
+}
+
+suspend fun main() {
+    val task = BackgroundTask()
+    task()                     // Works correctly
+    execute(BackgroundTask())  // Fails, upcasts to suspend () -> Unit
+}
+```
+
+Use an ordinary class with a regular method or a suspend lambda instead. If your code never upcasts the instance,
+suppress the warning:
+
+```kotlin
+@Suppress("IMPLEMENTING_SUSPEND_FUNCTION_INTERFACE")
+class BackgroundTask : suspend () -> Unit {
+    override suspend fun invoke() {
+        println("Running")
+    }
+}
+```
+
 ## Kotlin types in JavaScript
 
 See how Kotlin types are mapped to JavaScript ones:
 
-| Kotlin                                                           | JavaScript                | Comments                                                                                                |
-|------------------------------------------------------------------|---------------------------|---------------------------------------------------------------------------------------------------------|
-| `Byte`, `Short`, `Int`, `Float`, `Double`                        | `Number`                  |                                                                                                         |
-| `Char`                                                           | `Number`                  | The number represents the character's code.                                                             |
-| `Long`                                                           | `BigInt`                  | Needs the [`-Xes-long-as-bigint` compiler option](compiler-reference.md#xes-long-as-bigint) configured. |
-| `Boolean`                                                        | `Boolean`                 |                                                                                                         |
-| `String`                                                         | `String`                  |                                                                                                         |
-| `Array`                                                          | `Array`                   |                                                                                                         |
-| `ByteArray`                                                      | `Int8Array`               |                                                                                                         |
-| `ShortArray`                                                     | `Int16Array`              |                                                                                                         |
-| `IntArray`                                                       | `Int32Array`              |                                                                                                         |
-| `CharArray`                                                      | `UInt16Array`             | Carries the property `$type$ == "CharArray"`.                                                           |
-| `FloatArray`                                                     | `Float32Array`            |                                                                                                         |
-| `DoubleArray`                                                    | `Float64Array`            |                                                                                                         |
-| `LongArray`                                                      | `BigInt64Array`           |                                                                                                         |
-| `BooleanArray`                                                   | `Int8Array`               | Carries the property `$type$ == "BooleanArray"`.                                                        |
-| `List`, `MutableList`                                            | `KtList`, `KtMutableList` | Exposes an `Array` via `KtList.asJsReadonlyArrayView` or `KtMutableList.asJsArrayView`.                 |
-| `Map`, `MutableMap`                                              | `KtMap`, `KtMutableMap`   | Exposes an ES2015 `Map` via `KtMap.asJsReadonlyMapView` or `KtMutableMap.asJsMapView`.                  |
-| `Set`, `MutableSet`                                              | `KtSet`, `KtMutableSet`   | Exposes an ES2015 `Set` via `KtSet.asJsReadonlySetView` or `KtMutableSet.asJsSetView`.                  |
-| `Unit`                                                           | Undefined                 | Exportable when used as return type, but not when used as parameter type.                               |
-| `Any`                                                            | `Object`                  |                                                                                                         |
-| `Throwable`                                                      | `Error`                   |                                                                                                         |
-| `enum class Type`                                                | `Type`                    | Enum entries are exposed as static class properties (`Type.ENTRY`).                                     |
-| Nullable `Type?`                                                 | `Type                     | null                                                                                                    | undefined` |                                                                                            |
-| All other Kotlin types, except for those marked with `@JsExport` | Not supported             | Includes Kotlin's [unsigned integer types](unsigned-integer-types.md).                                  |
+| Kotlin                                                           | JavaScript                | Comments                                                                                                       |
+|------------------------------------------------------------------|---------------------------|----------------------------------------------------------------------------------------------------------------|
+| `Byte`, `Short`, `Int`, `Float`, `Double`                        | `Number`                  |                                                                                                                |
+| `Char`                                                           | `Number`                  | The number represents the character's code.                                                                    |
+| `Long`                                                           | `BigInt`                  | Set [`target = "es2020"`](js-project-setup.md#set-an-ecmascript-target) or configure the [`-Xes-long-as-bigint` compiler option](compiler-reference.md#xes-long-as-bigint).          |
+| `Boolean`                                                        | `Boolean`                 |                                                                                                                |
+| `String`                                                         | `String`                  |                                                                                                                |
+| `Array`                                                          | `Array`                   |                                                                                                                |
+| `ByteArray`                                                      | `Int8Array`               |                                                                                                                |
+| `ShortArray`                                                     | `Int16Array`              |                                                                                                                |
+| `IntArray`                                                       | `Int32Array`              |                                                                                                                |
+| `CharArray`                                                      | `UInt16Array`             | Carries the property `$type$ == "CharArray"`.                                                                  |
+| `FloatArray`                                                     | `Float32Array`            |                                                                                                                |
+| `DoubleArray`                                                    | `Float64Array`            |                                                                                                                |
+| `LongArray`                                                      | `BigInt64Array`           | Set [`target = "es2020"`](js-project-setup.md#set-an-ecmascript-target) or configure the [`-Xes-long-as-bigint` compiler option](compiler-reference.md#xes-long-as-bigint).          |
+| `BooleanArray`                                                   | `Int8Array`               | Carries the property `$type$ == "BooleanArray"`.                                                               |
+| `List`, `MutableList`                                            | `KtList`, `KtMutableList` | Exposes an `Array` via `KtList.asJsReadonlyArrayView` or `KtMutableList.asJsArrayView`.                        |
+| `Map`, `MutableMap`                                              | `KtMap`, `KtMutableMap`   | Exposes an ES2015 `Map` via `KtMap.asJsReadonlyMapView` or `KtMutableMap.asJsMapView`.                         |
+| `Set`, `MutableSet`                                              | `KtSet`, `KtMutableSet`   | Exposes an ES2015 `Set` via `KtSet.asJsReadonlySetView` or `KtMutableSet.asJsSetView`.                         |
+| `Unit`                                                           | `undefined`                 | Exportable when used as return type, but not when used as parameter type.                                      |
+| `Any`                                                            | `Object`                  |                                                                                                                |
+| `Throwable`                                                      | `Error`                   |                                                                                                                |
+| `enum class Type`                                                | `Type`                    | Enum entries are exposed as static class properties (`Type.ENTRY`).                                            |
+| Nullable `Type?`                                                 | `Type`, ` null`, or `undefined` |                                                                                                                |
+| All other Kotlin types, except for those marked with `@JsExport` | Not supported             | Includes Kotlin's [unsigned integer types](unsigned-integer-types.md).                                                              |
 
 Additionally, it is important to know that:
 

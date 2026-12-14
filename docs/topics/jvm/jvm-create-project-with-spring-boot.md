@@ -2,11 +2,6 @@
 
 <web-summary>Create a Spring Boot application with Kotlin using IntelliJ IDEA.</web-summary>
 
-<tldr>
-    <p>This is the first part of the <strong>Get started with Spring Boot and Kotlin</strong> tutorial:</p><br/>
-    <p><img src="icon-1.svg" width="20" alt="First step"/> <strong>Create a Spring Boot project with Kotlin</strong><br/><img src="icon-2-todo.svg" width="20" alt="Second step"/> Add a data class to the Spring Boot project<br/><img src="icon-3-todo.svg" width="20" alt="Third step"/> Add database support for the Spring Boot project<br/><img src="icon-4-todo.svg" width="20" alt="Fourth step"/> Use Spring Data CrudRepository for database access<br/></p>
-</tldr>
-
 The first part of the tutorial shows how to create a Spring Boot project with Gradle in IntelliJ IDEA using the Project Wizard.
 
 > This tutorial doesn't require using Gradle as the build system. You can follow the same steps if you use Maven.
@@ -82,7 +77,7 @@ Create a new Spring Boot project with Kotlin by using the Project Wizard in Inte
 
 Open the `build.gradle.kts` file: it is the Gradle Kotlin build script, which contains a list of the dependencies required for the application.
 
-The Gradle file is standard for Spring Boot, but it also contains necessary Kotlin dependencies, including the kotlin-spring Gradle plugin – `kotlin("plugin.spring")`.
+The Gradle file is standard for Spring Boot, but it also contains necessary Kotlin dependencies, including the [`kotlin-spring` Gradle plugin](kotlin-spring-plugin.md) – `kotlin("plugin.spring")`.
 
 Here is the full script with the explanation of all parts and dependencies:
 
@@ -138,7 +133,7 @@ As you can see, there are a few Kotlin-related artifacts added to the Gradle bui
 
    * The `kotlin("jvm")` plugin defines the version of Kotlin to be used in the project.
    * The Kotlin Spring compiler plugin, `kotlin("plugin.spring")`, adds the `open` modifier to Kotlin classes to make
-     them compatible with Spring Framework features
+     them compatible with Spring Framework features.
 
 2. In the `dependencies` block, a few Kotlin-related modules are listed:
 
@@ -278,4 +273,8 @@ The Spring application is now ready to run:
 
 In the next part of the tutorial, you'll learn about Kotlin data classes and how you can use them in your application.
 
-**[Proceed to the next chapter](jvm-spring-boot-add-data-class.md)**
+<list id="tour-nav">
+  <li>
+    <a as="button" href="jvm-spring-boot-add-data-class.md" mode="classic" icon="arrow-right" icon-position="right">Next step</a>
+  </li>
+</list>

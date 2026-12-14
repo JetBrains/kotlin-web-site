@@ -1,6 +1,6 @@
 [//]: # (title: Debug Kotlin/Wasm code)
 
-<primary-label ref="beta"/> 
+<web-summary>Debug a Kotlin/Wasm app in IntelliJ IDEA or a browser. Set breakpoints, step through Kotlin code, and inspect variables.</web-summary>
 
 This tutorial demonstrates how to use IntelliJ IDEA and the browser 
 to debug your [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)
@@ -11,11 +11,7 @@ application built with Kotlin/Wasm.
 1. [Set up your environment for Kotlin Multiplatform development](https://kotlinlang.org/docs/multiplatform/quickstart.html#set-up-the-environment).
 2. Follow the instructions to [create a Kotlin Multiplatform project targeting Kotlin/Wasm](wasm-get-started.md#create-a-project).
 
-> * Debugging Kotlin/Wasm code in IntelliJ IDEA is available starting from version 2025.3 of the IDE, currently in the [Early Access Program (EAP)](https://www.jetbrains.com/resources/eap/)
-> and on the way to becoming stable. If you created the
-> `WasmDemo` project in a different version of IntelliJ IDEA, switch to version 2025.3 and open the project there
-> to continue this tutorial.
-> * To debug Kotlin/Wasm code in IntelliJ IDEA, you must have the JavaScript Debugger plugin installed. [See more information
+> To debug Kotlin/Wasm code in IntelliJ IDEA, you must have the JavaScript Debugger plugin installed. [See more information
 > about the plugin and how to install it.](https://www.jetbrains.com/help/idea/debugging-javascript-in-chrome.html#ws_js_debugging_chrome_before_you_start)
 >
 {style="note"}
@@ -83,7 +79,7 @@ If you previously added this configuration
 to your `build.gradle.kts` file, you should remove it to avoid conflicts.
 
 > This tutorial uses the Chrome browser, but you should be able to follow these steps with other browsers. For more information,
-> see [Browser versions](wasm-configuration.md#browser-versions).
+> see [Browser versions](wasm-faq.md#which-browsers-support-kotlin-wasm).
 >
 {style="tip"}
 

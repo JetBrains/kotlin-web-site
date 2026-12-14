@@ -120,16 +120,6 @@ When passing arguments, follow these rules:
 * Use the minus sign `-` **only** before the arguments `Xmx`, `XX:MaxMetaspaceSize`, and `XX:ReservedCodeCacheSize`.
 * Separate arguments with commas (`,`) _without_ spaces. Arguments that come after a space will be used for the Gradle daemon, not for the Kotlin daemon.
 
-> Gradle ignores these properties if all the following conditions are satisfied:
-> * Gradle is using JDK 1.9 or higher.
-> * The version of Gradle is between 7.0 and 7.1.1 inclusively.
-> * Gradle is compiling Kotlin DSL scripts.
-> * The Kotlin daemon isn't running.
->
-> To overcome this, upgrade Gradle to the version 7.2 (or higher) or use the `kotlin.daemon.jvmargs` property – see the following section.
->
-{style="warning"}
-
 #### kotlin.daemon.jvmargs property
 
 You can add the `kotlin.daemon.jvmargs` property in the `gradle.properties` file:
@@ -223,7 +213,7 @@ The Kotlin daemon has the following default JVM arguments:
 * `-XX:+UseCodeCacheFlushing`
 * `-Djava.awt.headless=true`
 * `-D{java.servername.property}={localhostip}`
-* `--add-exports=java.base/sun.nio.ch=ALL-UNNAMED`. This argument is only applied for JDK versions 16 or higher.
+* `--add-exports=java.base/sun.nio.ch=ALL-UNNAMED`
 
 > The list of default JVM arguments for the Kotlin daemon may vary between versions. You can use a tool like [VisualVM](https://visualvm.github.io/) to check the actual settings of a running JVM process, like the Kotlin daemon.
 >
@@ -233,12 +223,14 @@ The Kotlin daemon has the following default JVM arguments:
 
 From Kotlin 2.0.0, the K2 compiler is used by default.
 
-To use the previous compiler from Kotlin 2.0.0 onwards, either:
+To use the previous compiler in Kotlin 2.0.0–2.3.21, either:
 
 * In your `build.gradle.kts` file, [set your language version](gradle-compiler-options.md#example-of-setting-languageversion) to `1.9`.
 
   OR
 * Use the following compiler option: `-language-version 1.9`.
+
+From Kotlin 2.4.0 onward, you can't roll back to the previous compiler.
 
 To learn more about the benefits of the K2 compiler, see the [K2 compiler migration guide](k2-compiler-migration-guide.md).
 
@@ -293,7 +285,7 @@ The following values and their combinations are available for the output:
 | `single_file` | Saves build reports in a format of an object to a specified local file.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `build_scan`  | Saves build reports in the `custom values` section of the [build scan](https://scans.gradle.com/). Note that the Gradle Enterprise plugin limits the number of custom values and their length. In big projects, some values could be lost.                                                                                                                                                                                                                                                                |
 | `http`        | Posts build reports using HTTP(S). The POST method sends metrics in JSON format. You can see the current version of the sent data in the [Kotlin repository](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/report/data/GradleCompileStatisticsData.kt). You can find samples of HTTP endpoints in [this blog post](https://blog.jetbrains.com/kotlin/2022/06/introducing-kotlin-build-reports/#enable_build_reports) |
-| `json`        | Saves build reports in JSON format to a local file. Set the location for your build reports in `kotlin.build.report.json.directory` (see below). By default, it's name is `${project_name}-build-<date-time>-<index>.json`.                                                                                                                                                                                                                                                                               |
+| `json`        | Saves build reports in JSON format to a local file. By default, it's `${project_folder}/build/reports/kotlin-build/${project_name}-build-<date-time>-<index>.json`.                                                                                                                                                                                                                                                                                                                                       |
 
 Here's a list of available options for `kotlin.build.report`:
 
@@ -305,10 +297,7 @@ kotlin.build.report.output=file,single_file,http,build_scan,json
 # Use instead of the deprecated `kotlin.internal.single.build.metrics.file` property
 kotlin.build.report.single_file=my/directory/path/some_filename
 
-# Mandatory if json output is used. Where to put reports 
-kotlin.build.report.json.directory=my/directory/path
-
-# Optional. Output directory for file-based reports. Default: build/reports/kotlin-build/
+# Optional. Output directory for file-based or JSON reports. Default: build/reports/kotlin-build/
 kotlin.build.report.file.output_dir=kotlin-reports
 
 # Optional. Label for marking your build report (for example, debug parameters)

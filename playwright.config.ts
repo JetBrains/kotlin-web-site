@@ -3,13 +3,17 @@ import { defineConfig, devices, ReporterDescription } from '@playwright/test';
 const MAX_DIFF_PIXEL_RATIO = 0.025 as const;
 
 const isDevelopment = !process.env.CI;
+const isTeamCity = !!process.env.TEAMCITY_VERSION;
 
-const reporter: ReporterDescription[] = isDevelopment ? [['list']] : [
+const reporter: ReporterDescription[] = isDevelopment ? [['list']] : isTeamCity ? [
     ['html', { open: 'never' }],
     ['playwright-teamcity-reporter', {
         'testMetadataArtifacts': 'test-results',
         logConfig: false
     }]
+] : [
+    ['list'],
+    ['html', { open: 'never' }]
 ];
 
 const retries = isDevelopment ? 0 : 2;

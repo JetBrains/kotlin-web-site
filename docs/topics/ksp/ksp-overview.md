@@ -1,103 +1,60 @@
 [//]: # (title: Kotlin Symbol Processing API)
 
-Kotlin Symbol Processing (KSP) is a source code generation framework for Kotlin. With the KSP API, you can create 
-processors that generate code based on [annotations](annotations.md) in your source code.
+<web-summary>Learn what Kotlin Symbol Processing (KSP) is, how KSP runs symbol processors that generate code during 
+compilation, and which popular libraries support KSP.</web-summary>
 
-KSP aims to simplify the creation of lightweight compiler plugins. Its well-defined API hides compiler changes, 
-so you don't need to spend much effort maintaining your processors. However, this approach comes with trade-offs. 
-For example, KSP-based processors can't examine expressions or statements, and they can't modify the source code.
+Kotlin Symbol Processing (KSP) is a framework for Kotlin source code generation. With the KSP API, you can create
+processors that inspect static information about your source code and generate new code from it. The most common use case
+is generating code based on [annotations](annotations.md).
 
-Typical use cases for KSP-based plugins include: 
+KSP aims to simplify the creation of lightweight compiler plugins. A compiler plugin built with KSP is called a _symbol
+processor_, or _processor_ for short. KSP's well-defined API hides compiler changes, so you don't need to spend much effort
+maintaining your processors. However, this approach comes with trade-offs. For example, KSP-based processors can't
+examine expressions or statements, and they can't modify the source code.
+
+Typical use cases for KSP-based processors include:
+
 * Dependency injection ([Dagger](https://dagger.dev/dev-guide/ksp))
 * Serialization ([Moshi](https://github.com/square/moshi))
-* Database management ([Room](https://developer.android.com/jetpack/androidx/releases/room#2.3.0-beta02))
+* Database management ([Room](https://developer.android.com/training/data-storage/room))
 
-To learn how to create your first KSP-based processor, see the [KSP quickstart](ksp-quickstart.md).
+To learn how to create your first KSP-based processor, see [Getting started with KSP](ksp-quickstart.md).
 
+## Requirements
 
-## Overview
+The latest KSP version, %kspVersion%, supports the following dependency versions:
 
-The KSP API processes Kotlin programs idiomatically. KSP understands Kotlin-specific features, such as extension functions,
-declaration-site variance, and local functions. It also models types explicitly and provides basic type checking,
-such as equivalence and assign-compatibility.
+| Dependency                  | Supported versions                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kotlin Gradle plugin (KGP)  | 2.3.20–2.4.x                                                                                                                                                      |
+| Android Gradle plugin (AGP) | 8.13.0 or later                                                                                                                                                   |
+| Gradle                      | 8.13 or later. For Android projects, also check the [AGP and Gradle compatibility table](https://developer.android.com/build/releases/about-agp#updating-gradle). |
+| JDK                         | 17 or later                                                                                                                                                       |
 
-The API models Kotlin program structures at the symbol level according to [Kotlin grammar](https://kotlinlang.org/grammar/).
-When KSP-based plugins process source programs, constructs like classes, class members, functions, and associated parameters 
-are accessible for the processors, while things like `if` blocks and `for` loops are not.
+## How KSP works during compilation
 
-Conceptually, KSP is similar to [KType](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.reflect/-k-type/) in Kotlin reflection.
-The API allows processors to navigate from class declarations to corresponding types with specific type arguments and vice versa.
-You can also substitute type arguments, specify variances, apply star projections, and mark nullabilities of types.
+KSP represents Kotlin source code as a hierarchy of symbols based on the [Kotlin grammar](https://kotlinlang.org/grammar/).
+Processors then use these symbols to inspect declarations such as classes, functions, properties, and types.
 
-Another way to think of KSP is as a preprocessor framework of Kotlin programs. By considering KSP-based plugins as
-_symbol processors_, or simply _processors_, the data flow in a compilation can be described in the following steps:
+> KSP models declarations and type information, but doesn't give processors access to expressions or
+> function bodies.
+>
+{style="note"}
 
-1. Processors read and analyze source programs and resources.
-2. Processors generate code or other forms of output.
-3. The Kotlin compiler compiles the source programs together with the generated code.
+KSP fits into the compilation process as follows:
 
-Unlike a full-fledged compiler plugin, processors cannot modify the code.
-A compiler plugin that changes language semantics can sometimes be very confusing.
-KSP avoids that by treating the source programs as read-only.
+1. KSP loads the processors and runs them.
+2. Processors use KSP to analyze the source code and its dependencies. They inspect symbols and types and generate 
+   new files, such as source files and resources. Importantly, they cannot modify existing files.
+3. The Kotlin compiler compiles the original source code together with the generated code.
 
-You can also get an overview of KSP in this video:
+To learn more about KSP, watch this video:
 
 <video src="https://www.youtube.com/v/bv-VyGM3HCY" title="Kotlin Symbol Processing (KSP)"/>
 
+## How KSP runs a processor
 
-## How KSP looks at source files
-
-Most processors navigate through the various program structures of the input source code.
-Before diving into usage of the API, let's see at how a file might look from KSP's point of view:
-
-```text
-KSFile
-  packageName: KSName
-  fileName: String
-  annotations: List<KSAnnotation>  (File annotations)
-  declarations: List<KSDeclaration>
-    KSClassDeclaration // class, interface, object
-      simpleName: KSName
-      qualifiedName: KSName
-      containingFile: String
-      typeParameters: KSTypeParameter
-      parentDeclaration: KSDeclaration
-      classKind: ClassKind
-      primaryConstructor: KSFunctionDeclaration
-      superTypes: List<KSTypeReference>
-      // contains inner classes, member functions, properties, etc.
-      declarations: List<KSDeclaration>
-    KSFunctionDeclaration // top level function
-      simpleName: KSName
-      qualifiedName: KSName
-      containingFile: String
-      typeParameters: KSTypeParameter
-      parentDeclaration: KSDeclaration
-      functionKind: FunctionKind
-      extensionReceiver: KSTypeReference?
-      returnType: KSTypeReference
-      parameters: List<KSValueParameter>
-      // contains local classes, local functions, local variables, etc.
-      declarations: List<KSDeclaration>
-    KSPropertyDeclaration // global variable
-      simpleName: KSName
-      qualifiedName: KSName
-      containingFile: String
-      typeParameters: KSTypeParameter
-      parentDeclaration: KSDeclaration
-      extensionReceiver: KSTypeReference?
-      type: KSTypeReference
-      getter: KSPropertyGetter
-        returnType: KSTypeReference
-      setter: KSPropertySetter
-        parameter: KSValueParameter
-```
-
-This view lists common things that are declared in the file: classes, functions, properties, and so on.
-
-## SymbolProcessorProvider: the entry point
-
-KSP expects an implementation of the `SymbolProcessorProvider` interface to instantiate `SymbolProcessor`:
+KSP uses an implementation of `SymbolProcessorProvider` as the entry point for creating a `SymbolProcessor` instance:
 
 ```kotlin
 interface SymbolProcessorProvider {
@@ -105,89 +62,55 @@ interface SymbolProcessorProvider {
 }
 ```
 
-While `SymbolProcessor` is defined as:
+The `SymbolProcessor` interface contains the processing logic. KSP calls the `process()` function and provides a
+`Resolver`, which the processor uses to access symbols in the source code:
 
 ```kotlin
 interface SymbolProcessor {
-    fun process(resolver: Resolver): List<KSAnnotated> // Let's focus on this
+    fun process(resolver: Resolver): List<KSAnnotated>
     fun finish() {}
     fun onError() {}
 }
 ```
 
-A `Resolver` provides `SymbolProcessor` with access to compiler details such as symbols.
-A processor that finds all top-level functions and non-local functions in top-level classes might look something like
-the following:
-
-```kotlin
-class HelloFunctionFinderProcessor : SymbolProcessor() {
-    // ...
-    val functions = mutableListOf<KSFunctionDeclaration>()
-    val visitor = FindFunctionsVisitor()
-
-    override fun process(resolver: Resolver) {
-        resolver.getAllFiles().forEach { it.accept(visitor, Unit) }
-    }
-
-    inner class FindFunctionsVisitor : KSVisitorVoid() {
-        override fun visitClassDeclaration(classDeclaration: KSClassDeclaration, data: Unit) {
-            classDeclaration.getDeclaredFunctions().forEach { it.accept(this, Unit) }
-        }
-
-        override fun visitFunctionDeclaration(function: KSFunctionDeclaration, data: Unit) {
-            functions.add(function)
-        }
-
-        override fun visitFile(file: KSFile, data: Unit) {
-            file.declarations.forEach { it.accept(this, Unit) }
-        }
-    }
-    // ...
-    
-    class Provider : SymbolProcessorProvider {
-        override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor = TODO()
-    }
-}
-```
-
-## Resources
-
-* [Quickstart](ksp-quickstart.md)
-* [Examples](ksp-examples.md)
-* [How KSP models Kotlin code](ksp-additional-details.md)
-* [Reference for Java annotation processor authors](ksp-reference.md)
-* [Incremental processing notes](ksp-incremental.md)
-* [Multiple round processing notes](ksp-multi-round.md)
-* [KSP on multiplatform projects](ksp-multiplatform.md)
-* [Running KSP from command line](ksp-command-line.md)
-* [FAQ](ksp-faq.md)
+For a step-by-step guide on how to implement and register a processor, see [Getting started with KSP](ksp-quickstart.md).
 
 ## Supported libraries
 
-The table includes a list of popular libraries on Android and their various stages of support for KSP:
+The following table lists popular libraries and their various stages of support for KSP:
 
-| Library          | Status                                                                                            |
-|------------------|---------------------------------------------------------------------------------------------------|
-| Room             | [Officially supported](https://developer.android.com/jetpack/androidx/releases/room#2.3.0-beta02) |
-| Moshi            | [Officially supported](https://github.com/square/moshi/)                                          |
-| RxHttp           | [Officially supported](https://github.com/liujingxing/rxhttp)                                     |
-| Kotshi           | [Officially supported](https://github.com/ansman/kotshi)                                          |
-| Lyricist         | [Officially supported](https://github.com/adrielcafe/lyricist)                                    |
-| Lich SavedState  | [Officially supported](https://github.com/line/lich/tree/master/savedstate)                       |
-| gRPC Dekorator   | [Officially supported](https://github.com/mottljan/grpc-dekorator)                                |
-| EasyAdapter      | [Officially supported](https://github.com/AmrDeveloper/EasyAdapter)                               |
-| Koin Annotations | [Officially supported](https://github.com/InsertKoinIO/koin-annotations)                          |
-| Glide            | [Officially supported](https://github.com/bumptech/glide)                                         | 
-| Micronaut        | [Officially supported](https://micronaut.io/2023/07/14/micronaut-framework-4-0-0-released/)       |
-| Epoxy            | [Officially supported](https://github.com/airbnb/epoxy)                                           |
-| Paris            | [Officially supported](https://github.com/airbnb/paris)                                           |
-| Auto Dagger      | [Officially supported](https://github.com/ansman/auto-dagger)                                     |
-| SealedX          | [Officially supported](https://github.com/skydoves/sealedx)                                       |
-| Ktorfit          | [Officially supported](https://github.com/Foso/Ktorfit)                                           |
-| Mockative        | [Officially supported](https://github.com/mockative/mockative)                                    |
-| Kotest           | [Officially supported](https://github.com/kotest/kotest)                                          |
-| DeeplinkDispatch | [Supported via airbnb/DeepLinkDispatch#323](https://github.com/airbnb/DeepLinkDispatch/pull/323)  |
-| Dagger           | [Alpha](https://dagger.dev/dev-guide/ksp)                                                         |
-| Motif            | [Alpha](https://github.com/uber/motif)                                                            |
-| Hilt             | [In progress](https://dagger.dev/dev-guide/ksp)                                                   |
-| Auto Factory     | [Not yet supported](https://github.com/google/auto/issues/982)                                    |
+| Library          | Status                                                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Room 2.x         | [Officially supported](https://developer.android.com/jetpack/androidx/releases/room#declaring_dependencies)                |
+| Room 3.x         | [Officially supported, KSP required](https://developer.android.com/jetpack/androidx/releases/room3#declaring_dependencies) |
+| Moshi            | [Officially supported](https://github.com/square/moshi#codegen)                                                            |
+| RxHttp           | [Officially supported](https://github.com/liujingxing/rxhttp#required)                                                     |
+| Kotshi           | [Officially supported](https://github.com/ansman/kotshi#download)                                                          |
+| Lyricist         | [Officially supported](https://github.com/adrielcafe/lyricist#import-to-your-project)                                      |
+| Lich SavedState  | [Officially supported](https://github.com/line/lich/tree/master/savedstate#set-up)                                         |
+| gRPC Dekorator   | [Officially supported](https://github.com/mottljan/grpc-dekorator#installation)                                            |
+| EasyAdapter      | [Officially supported](https://github.com/AmrDeveloper/EasyAdapter/blob/master/docs/install.md)                            |
+| Glide            | [Officially supported](https://bumptech.github.io/glide/doc/download-setup.html#kotlin---ksp)                              |
+| Micronaut        | [Officially supported](https://docs.micronaut.io/5.2.x/core/#core-ksp)                                                     |
+| Epoxy            | [Officially supported](https://github.com/airbnb/epoxy#kotlin-with-ksp-recommended)                                        |
+| Paris            | [Officially supported](https://github.com/airbnb/paris#installation)                                                       |
+| Auto Dagger      | [Officially supported](https://auto-dagger.ansman.se/latest/getting-started/#installation)                                 |
+| SealedX          | [Officially supported](https://github.com/skydoves/sealedx#1-enable-ksp-in-your-module)                                    |
+| Ktorfit          | [Officially supported](https://foso.github.io/Ktorfit/installation/#gradle-plugins)                                        |
+| Mockative        | [Officially supported](https://github.com/mockative/mockative#installation-for-multiplatform-projects)                     |
+| Kotest           | [Officially supported](https://kotest.io/docs/framework/project-setup.html)                                                |
+| Dagger           | [Officially supported](https://dagger.dev/dev-guide/ksp)                                                                   |
+| Hilt             | [Officially supported](https://dagger.dev/dev-guide/ksp)                                                                   |
+| DeepLinkDispatch | [Officially supported](https://github.com/airbnb/DeepLinkDispatch#ksp)                                                     |
+| Motif            | [Alpha](https://github.com/uber/motif/blob/main/CHANGELOG.md#040-alpha01)                                                  |
+| Auto Factory     | [Not yet supported](https://github.com/google/auto/issues/982)                                                             |
+| Koin Annotations | [KSP processor is deprecated in favor of the Koin Compiler Plugin](https://insert-koin.io/docs/setup/annotations-ksp/)                      |
+
+## See also
+
+* Learn how to [add a processor to your project or create your own](ksp-quickstart.md).
+* Learn how [KSP represents source code as symbols and when to resolve types](ksp-kotlin-model.md).
+* Learn how to [use KSP in a Kotlin Multiplatform project](ksp-multiplatform.md).
+* Find the [KSP equivalents of Java annotation processing APIs](ksp-reference.md).
+* Learn how to [migrate your annotation processors from kapt to KSP](ksp-kapt-migration.md).
+* Explore the [example projects](https://github.com/google/ksp/tree/main/examples) in the KSP repository.

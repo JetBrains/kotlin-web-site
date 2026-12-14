@@ -44,7 +44,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="if-else-if-kotlin"}
+{kotlin-runnable="true" id="if-else-if-kotlin"}
 
 Each branch in an `if` expression can be a block, where the value of the last expression becomes the result:
 
@@ -66,7 +66,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="if-else-blocks-kotlin"}
+{kotlin-runnable="true" id="if-else-blocks-kotlin"}
 
 ## When expressions and statements
 
@@ -87,7 +87,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-conditions-when-statement"}
+{kotlin-runnable="true" id="kotlin-conditions-when-statement"}
 
 You can use `when` either as an **expression** or a **statement**. As an expression, `when` returns a value you can use
 later in your code. As a statement, `when` completes an action without returning a result:
@@ -173,7 +173,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-statement"}
+{kotlin-runnable="true" id="kotlin-when-statement"}
 
 Just like with `if`, each branch can be a block, and its value is the value of the last expression in the block.
 
@@ -209,7 +209,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-expression-subject"}
+{kotlin-runnable="true" id="kotlin-when-expression-subject"}
 
 > To simplify `when` expressions and reduce repetition, try out context-sensitive resolution (currently in preview).
 > This feature allows you to omit the type name when using enum entries or sealed class members in `when` expressions if the expected type is known.
@@ -238,7 +238,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-no-subject"}
+{kotlin-runnable="true" id="kotlin-when-no-subject"}
 
 ### Other ways to use when
 
@@ -258,7 +258,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-multiple-cases"}
+{kotlin-runnable="true" id="kotlin-when-multiple-cases"}
 
 Use expressions that evaluate to `true` or `false` as branch conditions:
 
@@ -276,7 +276,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-branch-expression"}
+{kotlin-runnable="true" id="kotlin-when-branch-expression"}
 
 Check whether a value is or isn't contained in a [range](ranges.md) or collection using the `in` or `!in` keywords:
 
@@ -295,7 +295,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-ranges"}
+{kotlin-runnable="true" id="kotlin-when-ranges"}
 
 Check a value's type using the `is` or `!is` keywords. Due to [smart casts](typecasts.md#smart-casts), you can access the member functions 
 and properties of the type directly:
@@ -312,7 +312,7 @@ fun main() {
     // true
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-type-checks"}
+{kotlin-runnable="true" id="kotlin-when-type-checks"}
 
 Use `when` instead of a traditional `if`-`else` `if` chain.
 Without a subject, the branch conditions are simply boolean expressions. The first branch with a `true` condition runs:
@@ -335,7 +335,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-replace-if"}
+{kotlin-runnable="true" id="kotlin-when-replace-if"}
 
 Finally, capture the subject in a variable by using the following syntax:
 
@@ -351,7 +351,7 @@ fun main() {
     // You said yes
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-when-capture-subject"}
+{kotlin-runnable="true" id="kotlin-when-capture-subject"}
 
 The scope of a variable introduced as the subject is restricted to the body of the `when` expression or statement.
 
@@ -441,6 +441,41 @@ when (animal) {
 }
 ```
 
+### Bytecode generation on the JVM
+
+When you compile Kotlin code for JVM 21 or later, the compiler generates an [`invokedynamic`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/package-summary.html)
+instruction for eligible `when` expressions. This produces smaller bytecode, similar to the bytecode produced by Java `switch` statements.
+
+The compiler uses `invokedynamic` with the [`SwitchBootstraps.typeSwitch()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/runtime/SwitchBootstraps.html)
+method when all the following conditions are met:
+
+* All conditions except for `else` are `is` or `null` checks.
+* The `when` expression doesn't contain [guard conditions (`if`)](#guard-conditions-in-when-expressions).
+* The conditions don't include types that can't be type-checked directly, such as mutable Kotlin collections
+  (`MutableList`) or function types (`kotlin.Function1`, `kotlin.Function2`, and so on).
+* The `when` expression has at least two conditions besides `else`.
+* All branches check the same subject of the `when` expression.
+
+For example:
+
+```kotlin
+open class Shape
+
+class Circle : Shape()
+class Rectangle : Shape()
+class Triangle : Shape()
+
+fun countCorners(shape: Shape) = when (shape) {
+    is Circle -> 0
+    is Rectangle -> 4
+    is Triangle -> 3
+    else -> -1
+}
+```
+
+The `when (shape)` expression here compiles to a single `invokedynamic` type switch instead of multiple `instanceof` checks
+in the bytecode.
+
 ## For loops
 
 Use the `for` loop to iterate through a [collection](collections-overview.md), [array](arrays.md), or [range](ranges.md):
@@ -466,7 +501,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop"}
+{kotlin-runnable="true" id="kotlin-for-loop"}
 
 ### Ranges
 
@@ -475,18 +510,18 @@ To iterate over a range of numbers, use a [range expression](ranges.md) with `..
 ```kotlin
 fun main() {
 //sampleStart
-    println("Closed-ended range:")
+    println("Range with an inclusive upper bound:")
     for (i in 1..6) {
         print(i)
     }
-    // Closed-ended range:
+    // Range with an inclusive upper bound:
     // 123456
   
-    println("\nOpen-ended range:")
+    println("\nRange with an exclusive upper bound:")
     for (i in 1..<6) {
         print(i)
     }
-    // Open-ended range:
+    // Range with an exclusive upper bound:
     // 12345
   
     println("\nReverse order in steps of 2:")
@@ -498,7 +533,7 @@ fun main() {
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop-range"}
+{kotlin-runnable="true" id="kotlin-for-loop-range"}
 
 ### Arrays
 
@@ -517,7 +552,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop-array"}
+{kotlin-runnable="true" id="kotlin-for-loop-array"}
 
 Alternatively, you can use the [`.withIndex()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/with-index.html) function from the standard library:
 
@@ -534,7 +569,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop-array-index"}
+{kotlin-runnable="true" id="kotlin-for-loop-array-index"}
 
 ### Iterators
 
@@ -568,7 +603,7 @@ fun main() {
     // Reading page 3
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop-inherit-iterator"}
+{kotlin-runnable="true" id="kotlin-for-loop-inherit-iterator"}
 
 > Learn more about [interfaces](interfaces.md) and [inheritance](inheritance.md).
 > 
@@ -605,7 +640,7 @@ fun main() {
     // Reading page 3
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-for-loop-iterator-from-scratch"}
+{kotlin-runnable="true" id="kotlin-for-loop-iterator-from-scratch"}
 
 ## While loops
 
@@ -635,7 +670,7 @@ fun main() {
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-while-loop"}
+{kotlin-runnable="true" id="kotlin-while-loop"}
 
 For a `do-while` loop, place the body within curly braces `{}` first before the condition to check in parentheses `()`:
 
@@ -657,7 +692,7 @@ fun main() {
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-do-while-loop"}
+{kotlin-runnable="true" id="kotlin-do-while-loop"}
 
 ## Break and continue in loops
 

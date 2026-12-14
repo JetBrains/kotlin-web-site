@@ -1,0 +1,387 @@
+<tokens>
+  <set file-name="description">
+    <doc><![CDATA[## Description
+
+This fixture only contains an excerpt of the grammar, covering the top-level syntax and class declarations for testing purposes. The complete grammar is generated during the TeamCity build from the [Kotlin specification repository](https://github.com/Kotlin/kotlin-spec){:target="_blank"}.
+
+### Scope
+
+Relevant pages: [Packages](packages.html)]]></doc>
+  </set>
+  <set file-name="sectionName">
+    <doc><![CDATA[## Syntax grammar
+
+### General
+
+Relevant pages: [Packages](packages.html)]]></doc>
+    <item>
+      <annotation>start</annotation>
+      <declaration name="kotlinFile"/>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="shebangLine"/>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="fileAnnotation"/>
+        <symbol><![CDATA[*]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="packageHeader"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="importList"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="topLevelObject"/>
+        <symbol><![CDATA[*]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA[EOF]]></string>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <annotation>start</annotation>
+      <declaration name="script"/>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="shebangLine"/>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="fileAnnotation"/>
+        <symbol><![CDATA[*]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="packageHeader"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="importList"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <identifier name="statement"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="semi"/>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[*]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA[EOF]]></string>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="shebangLine">
+        <usages>
+          <declaration>kotlinFile</declaration>
+          <declaration>script</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="ShebangLine"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="fileAnnotation">
+        <usages>
+          <declaration>kotlinFile</declaration>
+          <declaration>script</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['@']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="AT_PRE_WS"/>
+        <symbol><![CDATA[)]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['file']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA[':']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['[']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="unescapedAnnotation"/>
+        <symbol><![CDATA[+]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA[']']]></string>
+        <symbol><![CDATA[)]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="unescapedAnnotation"/>
+        <symbol><![CDATA[)]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <doc><![CDATA[See [Packages](packages.html)]]></doc>
+    <item>
+      <declaration name="packageHeader">
+        <usages>
+          <declaration>kotlinFile</declaration>
+          <declaration>script</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['package']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="identifier"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="semi"/>
+        <symbol><![CDATA[?]]></symbol>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <doc><![CDATA[See [Imports](packages.html#imports)]]></doc>
+    <item>
+      <declaration name="importList">
+        <usages>
+          <declaration>kotlinFile</declaration>
+          <declaration>script</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="importHeader"/>
+        <symbol><![CDATA[*]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="importHeader">
+        <usages>
+          <declaration>importList</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['import']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="identifier"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['.']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['*']]></string>
+        <symbol><![CDATA[)]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="importAlias"/>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="semi"/>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="importAlias">
+        <usages>
+          <declaration>importHeader</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['as']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="simpleIdentifier"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="topLevelObject">
+        <usages>
+          <declaration>kotlinFile</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="declaration"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="semis"/>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="typeAlias">
+        <usages>
+          <declaration>declaration</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="modifiers"/>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['typealias']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="simpleIdentifier"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="typeParameters"/>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['=']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="type"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+    <item>
+      <declaration name="declaration">
+        <usages>
+          <declaration>topLevelObject</declaration>
+          <declaration>classMemberDeclaration</declaration>
+          <declaration>statement</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="classDeclaration"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="objectDeclaration"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="functionDeclaration"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="propertyDeclaration"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="typeAlias"/>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+  </set>
+  <set file-name="sectionName">
+    <doc><![CDATA[### Classes
+
+See [Classes and Inheritance](classes.html)]]></doc>
+    <item>
+      <declaration name="classDeclaration">
+        <usages>
+          <declaration>declaration</declaration>
+        </usages>
+      </declaration>
+      <description>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <symbol><![CDATA[:]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="modifiers"/>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['class']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA['fun']]></string>
+        <symbol><![CDATA[?]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <string><![CDATA['interface']]></string>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[)]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;&nbsp;]]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="simpleIdentifier"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="typeParameters"/>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;&nbsp;]]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="primaryConstructor"/>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;&nbsp;]]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <string><![CDATA[':']]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="delegationSpecifiers"/>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;&nbsp;]]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="typeConstraints"/>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;&nbsp;]]></string>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[(]]></symbol>
+        <identifier name="classBody"/>
+        <string><![CDATA[&nbsp;]]></string>
+        <symbol><![CDATA[|]]></symbol>
+        <string><![CDATA[&nbsp;]]></string>
+        <identifier name="enumClassBody"/>
+        <symbol><![CDATA[)]]></symbol>
+        <symbol><![CDATA[?]]></symbol>
+        <crlf/>
+        <string><![CDATA[&nbsp;&nbsp;]]></string>
+        <other>;</other>
+      </description>
+    </item>
+  </set>
+</tokens>

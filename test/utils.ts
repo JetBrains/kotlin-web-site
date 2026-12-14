@@ -1,5 +1,6 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { PageAssertionsToHaveScreenshotOptions } from 'playwright/types/test';
+import { Browser } from 'playwright';
 
 export const testSelector = (name: string) => `[data-test="${name}"]`;
 
@@ -96,10 +97,38 @@ export function isProduction(baseURL: string | undefined) {
     }
 }
 
-export function skipProduction(message?: string) {
-    test.skip(({ baseURL }) => isProduction(baseURL), message || 'Skip tests on production environment');
+export type E2eEnv = 'nextjs' | 'full' | 'live';
+
+export const e2eEnv: E2eEnv =
+    process.env.E2E_ENV === 'nextjs' ? 'nextjs'
+        : isProduction(process.env.BASE_URL) ? 'live'
+            : 'full';
+
+export function onlyIn(envs: E2eEnv[], message?: string) {
+    test.skip(!envs.includes(e2eEnv), message || `Runs only in: ${envs.join(', ')}`);
 }
 
-export function skipNonProduction(message?: string) {
-    test.skip(({ baseURL }) => !isProduction(baseURL), message || 'Skip tests on non-production environment');
+export function skipIn(envs: E2eEnv[], message?: string) {
+    test.skip(envs.includes(e2eEnv), message || `Skipped in: ${envs.join(', ')}`);
+}
+
+export async function getUserAgent(browser: Browser): Promise<string> {
+    const tmpPage = await browser.newPage();
+    try {
+        return await tmpPage.evaluate(() => navigator.userAgent);
+    } finally {
+        await tmpPage.close();
+    }
+}
+
+export function removeHeadlessUserAgent(userAgent: string): string {
+    return userAgent.replace(/headless/gi, '');
+}
+export async function createCookieBannerContext(browser: Browser) {
+    const originUserAgent = await getUserAgent(browser);
+
+    return await browser.newContext({
+        userAgent: removeHeadlessUserAgent(originUserAgent),
+        storageState: undefined,
+    });
 }

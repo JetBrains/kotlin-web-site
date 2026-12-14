@@ -4,6 +4,8 @@
 
 <web-summary>Read the Kotlin 2.4.0 release notes covering new language features, updates to Kotlin Multiplatform, JVM, Native, JS, and Wasm, and build tool support for Gradle and Maven.</web-summary>
 
+_[Released: July 14, 2026](releases.md#release-history)_
+
 <tldr>
     <p> For details about bug fix release 2.4.10, see the <a href="https://github.com/JetBrains/kotlin/releases/tag/v2.4.10">changelog</a></p>
 </tldr>
@@ -794,7 +796,10 @@ kotlin {
             products = listOf(
                 product("FirebaseAI"),
                 product("FirebaseAnalytics"),
-                ...
+                // ...
+            )
+        )
+    }
 }
 ```
 {validate="false"}
@@ -894,7 +899,7 @@ For more information, see [`@JsExport` annotation](js-to-kotlin-interop.md#jsexp
 ### Support for ES2015 features when inlining JS code
 <secondary-label ref="js"/>
 
-Starting with Kotlin 2.4.0, JavaScript code inlining has full support for [ES2015 features](js-project-setup.md#support-for-es2015-features).
+Starting with Kotlin 2.4.0, JavaScript code inlining has full support for [ES2015 features](js-project-setup.md#set-an-ecmascript-target).
 
 It's useful for interoperability with third-party libraries, as well as for direct control over automatic application code generation.
 

@@ -18,6 +18,7 @@ const { copyCoverAssets, transformBookCover } = require('./cover');
 const { generateTocHtml } = require('./toc');
 const { addTitleLabels } = require('./labels');
 const { convertTabTitlesToElements } = require('./tab-titles');
+const { compactPdf } = require('./compact-pdf');
 
 const rootFolder = path.join(__dirname, '..', '..');
 const pdfFolder = path.join(rootFolder, 'pdf');
@@ -127,7 +128,7 @@ async function generatePDF(outputName, data) {
   if (!fs.existsSync(sourceFilePath)) {
     throw new Error(
       `Source file not found: ${sourceFilePath}\n` +
-      `Please run step 1 first: yarn generate-pdf:html`
+      `Please run step 1 first: npm run generate-pdf:html`
     );
   }
 
@@ -212,18 +213,27 @@ ${webhelpCss}
 
   // Write combined HTML to a temporary file in dist/docs/ folder
   const tempHtmlPath = path.join(pdfSourcePath, '_combined-pdf.html');
-  fs.writeFileSync(tempHtmlPath, combinedHtml, 'utf8');
-
-  console.log('Running Vivliostyle CLI to generate PDF...');
-  console.log(`Input: ${tempHtmlPath}`);
-  console.log(`Output: ${outputFilePath}`);
+  let tempPdfDirectory;
 
   try {
+    fs.writeFileSync(tempHtmlPath, combinedHtml, 'utf8');
+
+    tempPdfDirectory = fs.mkdtempSync(path.join(
+      path.dirname(outputFilePath),
+      `.${path.basename(outputName)}.`
+    ));
+    const renderedPdfPath = path.join(tempPdfDirectory, path.basename(outputName));
+    const compactedPdfPath = path.join(tempPdfDirectory, `compacted-${path.basename(outputName)}`);
+
+    console.log('Running Vivliostyle CLI to generate PDF...');
+    console.log(`Input: ${tempHtmlPath}`);
+    console.log(`Output: ${outputFilePath}`);
+
     const vivliostylePath = path.join(rootFolder, 'node_modules', '.bin', 'vivliostyle');
 
     // Use extended timeout for large documents (2500+ pages)
     // -t/--timeout: timeout in seconds (default 300, using 1800 = 30 minutes)
-    const cmd = `"${vivliostylePath}" build "${tempHtmlPath}" -o "${outputFilePath}" -s A4 -t 1800`;
+    const cmd = `"${vivliostylePath}" build "${tempHtmlPath}" -o "${renderedPdfPath}" -s A4 -t 1800`;
 
     execSync(cmd, {
       stdio: 'inherit',
@@ -234,11 +244,18 @@ ${webhelpCss}
       }
     });
 
+    console.log('Compacting PDF with the MuPDF library bundled with Vivliostyle...');
+    await compactPdf(renderedPdfPath, compactedPdfPath, rootFolder);
+    fs.renameSync(compactedPdfPath, outputFilePath);
+
     console.log(`PDF generated successfully: ${outputFilePath}`);
   } finally {
     // Cleanup temporary file
     if (fs.existsSync(tempHtmlPath)) {
       fs.unlinkSync(tempHtmlPath);
+    }
+    if (tempPdfDirectory) {
+      fs.rmSync(tempPdfDirectory, { recursive: true, force: true });
     }
     // Cleanup copied assets and fonts
     cleanupAssets();

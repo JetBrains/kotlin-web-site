@@ -63,15 +63,16 @@ fun ReferenceProject.referencePages(
     outputDir: String = DEFAULT_DOKKA_PATH,
     vcsRoot: VcsRoot? = null,
     template: TemplateDep? = null,
+    requirements: (Requirements.() -> Unit)? = null,
     steps: (BuildSteps.() -> Unit)? = null
 ) = BuildType {
     id = RelativeId("${projectPrefix}_${version.replace(".", "")}_Build")
     name = "$version pages"
     description = "Build pages for $projectName"
 
-    requirements {
+    requirements(init = requirements ?: {
         doesNotContain("docker.server.osType", "windows")
-    }
+    })
 
     artifactRules = """
         $outputDir/** => pages.zip
@@ -106,12 +107,13 @@ fun ReferenceProject.apiReference(
     templateDir: String? = null,
     pagesDir: String = DEFAULT_DOKKA_PATH,
     previousVersionDir: String? = null,
+    requirements: (Requirements.() -> Unit)? = null,
     steps: (BuildSteps.() -> Unit)? = null,
 ): BuildType {
     val vcs = referenceVcs(version, gitUrl, gitBranch)
     val template = referenceTemplate(version, urlPart, templateVersion)
 
-    return referencePages(version, pagesDir, vcs, TemplateDep(template, templateDir), steps).apply {
+    return referencePages(version, pagesDir, vcs, TemplateDep(template, templateDir), requirements, steps).apply {
         if (previousVersionDir != null) {
             params {
                 param("OLD_VERSIONS_DIR", previousVersionDir)
@@ -156,7 +158,7 @@ fun BuildTypeSettings.configureReferenceTemplate() {
             name = "Install dependencies"
             //language=sh
             scriptContent = """
-                yarn install --frozen-lockfile
+                npm ci
             """.trimIndent()
             dockerImage = KLANG_NODE_CONTAINER
         }

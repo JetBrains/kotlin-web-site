@@ -8,7 +8,7 @@ Kotlin is a modern language that's concise, multiplatform, and interoperable wit
 
 New to Kotlin? Take our tour to learn the fundamentals directly in your browser.
 
-<a href="kotlin-tour-welcome.md"><img src="start-kotlin-tour.svg" width="700" alt="Start the Kotlin tour" style="block"/></a>
+<a href="kotlin-tour-welcome.md" as="button" mode="classic" icon="arrow-right" icon-position="right">Start the Kotlin tour</a>
 
 ## Install Kotlin
 
@@ -68,20 +68,6 @@ Here you'll learn how to develop a cross-platform application using [Kotlin Mult
 To start using Kotlin for Android development, read [Google's recommendation for getting started with Kotlin on Android](https://developer.android.com/kotlin/get-started).
 
 </tab>
-
-<tab id="data-analysis" title="Data analysis">
-
-From building data pipelines to productionizing machine learning models, Kotlin is a great choice for working with data and getting the most out of it.
-
-1. **Explore and experiment with your data:**
-
-   * [DataFrame](https://kotlin.github.io/dataframe/overview.html) – a library for data analysis and manipulation.
-   * [Kandy](https://kotlin.github.io/kandy/welcome.html) – a plotting tool for data visualization.
-
-2. **Follow Kotlin for Data Analysis on Twitter:** [KotlinForData](http://twitter.com/KotlinForData).
-
-</tab>
-
 </tabs>
 
 ## Get support

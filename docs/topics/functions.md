@@ -22,7 +22,7 @@ fun main() {
     // 10
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="kotlin-function-double"}
+{kotlin-runnable="true" validate="false" id="kotlin-function-double"}
 
 ## Function usage
 
@@ -48,11 +48,17 @@ You must separate parameters using commas and give each parameter a type explici
 fun powerOf(number: Int, exponent: Int): Int { /*...*/ }
 ```
 
-Inside the body of a function, received arguments are read-only (implicitly declared as `val`):
+When you pass an object to a function, the compiler passes a copy of the reference to that object.
+The copied reference points to the same object, so the function can modify the object's mutable state.
+
+Function parameters are read-only inside the function body (implicitly declared as `val`), so you can't reassign them:
 
 ```kotlin
-fun powerOf(number: Int, exponent: Int): Int {
-    number = 2 // Error: 'val' cannot be reassigned.
+class Counter(var value: Int)
+
+fun reset(counter: Counter) {
+    counter.value = 0    // Allowed: modifies the object
+    counter = Counter(0) // Error: 'val' cannot be reassigned
 }
 ```
 
@@ -107,34 +113,37 @@ fun greeting(
 fun main() {
     // Uses 0 as the default value for 'userId'
     greeting(message = "Hello!")
-    
+
     // Error: No value passed for parameter 'message'
     greeting("Hello!")
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="default-before-ordinary"}
+{kotlin-runnable="true" validate="false" id="default-before-ordinary"}
 
 [Trailing lambdas](lambdas.md#passing-trailing-lambdas) are an exception to this rule,
 since the last parameter must correspond to the passed function:
 
 ```kotlin
-fun main () {
-//sampleStart    
+fun main() {
+//sampleStart
 fun greeting(
     userId: Int = 0,
     message: () -> Unit,
-)
-{ println(userId)
-  message() }
-    
+) {
+    println(userId)
+    message()
+}
+
 // Uses the default value for 'userId'
-greeting() { println ("Hello!") }
+greeting() { 
+    println("Hello!") 
+}
 // 0
 // Hello!
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="default-before-trailing-lambda"}
+{kotlin-runnable="true" id="default-before-trailing-lambda"}
 
 [Overriding methods](inheritance.md#overriding-methods) always use the base method's default parameter values.
 When you override a method that has default parameter values, you must omit the default parameter values from the signature:
@@ -186,10 +195,10 @@ fun main() {
     read(1)
     // Prints only "1"
     read(1, null)
-    //sampleEnd
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="non-constant-default"}
+{kotlin-runnable="true" id="non-constant-default"}
 
 If the last parameter in a function declaration has a functional type,
 you can pass the corresponding [lambda](lambdas.md#lambda-expression-syntax) argument either as a named argument or [outside the parentheses](lambdas.md#passing-trailing-lambdas):
@@ -216,7 +225,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="lambda-outside-parentheses"}
+{kotlin-runnable="true" id="lambda-outside-parentheses"}
 
 ### Named arguments
 
@@ -285,14 +294,98 @@ mergeStrings(strings = arrayOf("a", "b", "c"))
 
 ### Return types
 
-When you declare a function with a block body (by putting instructions within curly braces `{}`),
-you must always specify a return type explicitly.
-The only exception is when they return `Unit`,
-[in which case specifying the return type is optional](#unit-returning-functions).
+When you declare a function with a block body (by putting instructions within curly braces `{}`), you must always specify
+a return type explicitly. The only exception is when the function returns `Unit`,[in which case specifying the return type is optional](#unit-returning-functions).
 
-Kotlin doesn't infer return types for functions with block bodies.
-Their control flow can be complex, which makes the return type unclear to the reader and sometimes even to the compiler.
-However, Kotlin can infer the return type for [single-expression functions](#single-expression-functions) if you don't specify it.
+Kotlin doesn't infer return types for functions with block bodies. Their control flow can be complex, which makes the
+return type unclear to the reader and sometimes even to the compiler. However, Kotlin can infer the return type for
+[single-expression functions](#single-expression-functions) if you don't specify it.
+
+Kotlin functions return a single value, but that value can contain multiple pieces of data. For ways to represent these
+values, see [Return multiple values](#return-multiple-values).
+
+#### Return multiple values
+
+When you need to return multiple related values with distinct meanings, declare a [data class](data-classes.md), even if you only use
+it with one function:
+
+```kotlin
+data class OrderSummary(
+    val subtotal: Double,
+    val tax: Double,
+)
+
+fun calculateOrderSummary(prices: List<Double>): OrderSummary {
+    val subtotal = prices.sum()
+    val tax = subtotal * 0.2
+    return OrderSummary(subtotal, tax)
+}
+
+fun main() {
+    val summary = calculateOrderSummary(listOf(12.50, 8.00, 4.50))
+
+    println(summary.subtotal)
+    // 25.0
+    println(summary.tax)
+    // 5.0
+}
+```
+{kotlin-runnable="true" id="return-multiple-values-data-class"}
+
+A data class works well when you need to return multiple values with distinct meanings. If the returned values
+are of the same kind and you want to handle them as a group, consider returning a collection instead:
+
+```kotlin
+data class Person(val name: String)
+
+val friendGroups = listOf(
+    listOf(Person("Alice"), Person("Bob")),
+    listOf(Person("Charlie"), Person("Diana"), Person("Eve")),
+    listOf(Person("Frank"))
+)
+
+fun findLargestGroupOfFriends(): List<Person> {
+    return friendGroups.maxByOrNull { it.size } ?: emptyList()
+}
+
+fun main() {
+    val largestGroup = findLargestGroupOfFriends()
+
+    println(largestGroup.map { it.name })
+    // [Charlie, Diana, Eve]
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="1.4" id="return-multiple-values-list"}
+
+If you need to return a fixed number of values, you can also use [`Pair`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/) or [`Triple`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-triple/)
+data classes from the standard library. However, their properties have generic names such as `first`, `second`, and `third`,
+which can make the result difficult to understand.
+
+For example, although the `calculateOrderTotals()` function returns a `Pair`, it's not clear what each `Double` represents:
+
+```kotlin
+fun calculateOrderTotals(prices: List<Double>): Pair<Double, Double> {
+    val subtotal = prices.sum()
+    val tax = subtotal * 0.2
+    return Pair(subtotal, tax)
+}
+
+fun main() {
+    val totals = calculateOrderTotals(listOf(12.50, 8.00, 4.50))
+
+    // What does 'first' mean?
+    println(totals.first)
+    // 25.0
+  
+    // What does 'second' mean?
+    println(totals.second)
+    // 5.0
+}
+```
+{kotlin-runnable="true" id="return-multiple-values-pair"}
+
+For results with distinct meanings, prefer a data class with descriptive property names, as demonstrated in the 
+[`OrderSummary` data class example](#return-multiple-values).
 
 ### Single-expression functions
 
@@ -319,16 +412,25 @@ make sure to check the actual result because the compiler may infer a type that 
 In the example above, if you want the `double()` function to return `Number` instead of `Int`, 
 you have to declare this explicitly.
 
+If you use a `return` statement inside an expression body, you must specify the return type explicitly:
+
+```kotlin
+fun getDisplayNameOrDefault(userId: String?): String =
+    getDisplayName(userId ?: return "default")
+```
+
 ### Unit-returning functions
 
-If a function has a block body (instructions within curly braces `{}`) and does not return a useful value,
-the compiler assumes its return type  is `Unit`.
-`Unit` is a type that has only one value, also called `Unit`.
+If a function has a block body and no explicit return type, the compiler infers its return type as `Unit`.
 
-You don't have to specify `Unit` as a return type, except for functional type parameters.
-You never have to return `Unit` explicitly.
+`Unit` is a type that has only one value, also called `Unit`. This value is an [object](object-declarations.md), so only a single `Unit` instance exists.
+Unlike `void` in other programming languages, `Unit` is an actual type, and you can use its value if your code requires one.
+This way functions that produce results and functions that only perform actions fit the same type model: both return a value
+and can be represented by function types or used with generic APIs.
 
-For example, you can declare a `printHello()` function without returning `Unit`:
+You don't need to specify `Unit` in function declarations or return its value explicitly. However, you must specify
+`Unit` when it is part of a function type, such as `() -> Unit`. For example, let's declare a `printHello()` function
+without returning `Unit`:
 
 ```kotlin
 // The declaration of the functional type parameter ('action') still 
@@ -345,22 +447,25 @@ fun printHello(name: String?, action: () -> Unit) {
 fun main() {
     printHello("Kodee") {
         println("This runs after the greeting.")
+        // Hello Kodee
+        // This runs after the greeting.
     }
-    // Hello Kodee
-    // This runs after the greeting.
 
     printHello(null) {
         println("No name provided, but action still runs.")
+        // Hi there!
+        // No name provided, but action still runs.
     }
-    // No name provided, but action still runs
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="return-unit-implicit"}
+{kotlin-runnable="true" validate="false" id="return-unit-implicit"}
 
-Which is equivalent to this verbose declaration:
+This is equivalent to the following more verbose declaration, which specifies the return type and value explicitly:
 
 ```kotlin
 //sampleStart
+// `Unit` is required in the `() -> Unit` function type,
+// but declaring `: Unit` as the return type of `printHello()` is optional
 fun printHello(name: String?, action: () -> Unit): Unit {
     if (name != null)
         println("Hello $name")
@@ -368,30 +473,24 @@ fun printHello(name: String?, action: () -> Unit): Unit {
         println("Hi there!")
 
     action()
+    // Returning the `Unit` value explicitly is optional
     return Unit
 }
 //sampleEnd
 fun main() {
     printHello("Kodee") {
-        println("This runs after the greeting.")
+        println("This action runs when a name is given.")
+        // Hello Kodee
+        // This action runs when a name is given.
     }
-    // Hello Kodee
-    // This runs after the greeting.
-
     printHello(null) {
-        println("No name provided, but action still runs.")
+        println("This action runs when no name is provided.")
+        // Hi there!
+        // This action runs when no name is provided.
     }
-    // No name provided, but action still runs
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="return-unit-explicit"}
-
-You can use a `return` statement inside an expression body if the function's return type is specified explicitly:
-
-```kotlin
-fun getDisplayNameOrDefault(userId: String?): String =
-    getDisplayName(userId ?: return "default")
-```
+{kotlin-runnable="true" validate="false" id="return-unit-explicit"}
 
 ### Variable number of arguments (varargs)
 
@@ -426,7 +525,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="varargs-aslist"}
+{kotlin-runnable="true" validate="false" id="varargs-aslist"}
 
 Only one parameter can be marked as `vararg`.
 If you declare a `vararg` parameter anywhere other than last in the parameter list, you must pass values for the following
@@ -457,7 +556,7 @@ fun main() {
     //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false" id="varargs-aslist-with-array"}
+{kotlin-runnable="true" validate="false" id="varargs-aslist-with-array"}
 
 If you want to pass a [primitive type array](arrays.md#primitive-type-arrays)
 as `vararg`, you need to convert it to a regular (typed) array using the [`.toTypedArray()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/to-typed-array.html) function:
@@ -536,7 +635,7 @@ fun main() {
     // Items = [first, second]
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="infix-notation-example"}
+{kotlin-runnable="true" id="infix-notation-example"}
 
 ## Function scope
 
@@ -576,7 +675,7 @@ fun main() {
     dfs(network)
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="local-functions-dfs"}
+{kotlin-runnable="true" id="local-functions-dfs"}
 
 A local function can access local variables of outer functions (the closure).
 In the case above, the `visited` function parameter can be a local variable:
@@ -609,7 +708,7 @@ fun main() {
     dfs(network)
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="local-functions-dfs-with-local-variable"}
+{kotlin-runnable="true" id="local-functions-dfs-with-local-variable"}
 
 ### Member functions
 
@@ -689,4 +788,3 @@ or when the function is [open](inheritance.md).
 * [Inline functions](inline-functions.md)
 * [Extension functions](extensions.md)
 * [Higher-order functions and lambdas](lambdas.md)
-
