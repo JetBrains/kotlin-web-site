@@ -8,23 +8,11 @@ community website](https://kotlin.link/).
 
 ## Compose counter test
 
-**Kotlin/JS**
-
-<inline-frame src="/assets/compose-books/js/index.html" width="100%" height="112px"/>
-
 **Kotlin/Wasm**
 
-<inline-frame src="/assets/compose-books/wasmJs/index.html" width="100%" height="112px"/>
+<inline-frame src="/assets/compose-embeds/index.html?demo=greeting" width="100%" height="112px"/>
 
-**Local preview only, for reference**
-
-**Kotlin/JS**
-
-<inline-frame src="http://localhost:8765/compose-books/js/index.html" width="100%" height="112px"/>
-
-**Kotlin/Wasm**
-
-<inline-frame src="http://localhost:8765/compose-books/wasmJs/index.html" width="100%" height="112px"/>
+<inline-frame src="/assets/compose-embeds/index.html?demo=greeting-modifier" width="100%" height="112px"/>
 
 <table style="none">
 <tr>

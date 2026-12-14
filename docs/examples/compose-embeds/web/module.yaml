@@ -1,0 +1,10 @@
+product: wasm-js/app
+
+dependencies:
+  - $compose.foundation
+  - $compose.material3
+
+settings:
+  compose:
+    enabled: true
+    version: 1.13.0

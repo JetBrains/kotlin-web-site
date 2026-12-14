@@ -37,6 +37,8 @@ google-credentials.json
 pages/api/
 external/
 assets/externals
+/assets/compose-books/
+/assets/compose-embeds/
 pages/docs/tutorials/kotlin-for-py/
 _teamcity
 /dist
