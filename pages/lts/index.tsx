@@ -22,6 +22,7 @@ export default function LtsLanding() {
             footerTheme="light"
             currentTitle={KOTLIN_LTS_TITLE}
             currentUrl={KOTLIN_LTS_URL}
+            ogImageName="kotlin-lts.png"
             {...LTS_TOP_MENU}
         >
             <main className="ktl-layout-to-2">
