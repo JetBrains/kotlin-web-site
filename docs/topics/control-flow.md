@@ -175,7 +175,30 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-when-statement"}
 
-Just like with `if`, each branch can be a block, and its value is the value of the last expression in the block.
+Just like with `if`, each branch can be a block:
+
+```kotlin
+fun main() {
+    //sampleStart
+    val deliveryStatus = "OutForDelivery"
+    when (deliveryStatus) {
+        "Pending" -> {
+            println("Your order is being prepared")
+            println("It will ship soon")
+        }
+        "Shipped" -> {
+            println("Your order is on the way")
+            println("Track it with your carrier")
+        }
+        else -> {
+            println("Status: $deliveryStatus")
+            println("Contact support if you need help")
+        }
+    }
+    //sampleEnd
+}
+```
+{kotlin-runnable="true" id="kotlin-when-statement-blocks"}
 
 ### Expressions
 
@@ -188,7 +211,7 @@ or one of their nullable counterparts, you can cover all cases without an `else`
 
 ```kotlin
 import kotlin.random.Random
-//sampleStart
+
 enum class Bit {
     ZERO, ONE
 }
@@ -198,6 +221,7 @@ fun getRandomBit(): Bit {
 }
 
 fun main() {
+    //sampleStart
     val numericValue = when (getRandomBit()) {
         // No else branch is needed because all cases are covered
         Bit.ZERO -> 0
@@ -239,6 +263,34 @@ fun main() {
 }
 ```
 {kotlin-runnable="true" id="kotlin-when-no-subject"}
+
+When using blocks, its value is the value of the last expression in the block:
+
+```kotlin
+fun main() {
+    //sampleStart
+    val localFileSize = 1200
+    val remoteFileSize = 1500
+
+    println("Comparing sizes...")
+
+    val message = when {
+        localFileSize > remoteFileSize -> {
+            val diff = localFileSize - remoteFileSize
+            "Local file is larger by $diff bytes"
+        }
+        localFileSize < remoteFileSize -> {
+            val diff = remoteFileSize - localFileSize
+            "Local file is smaller by $diff bytes"
+        }
+        else -> "Local and remote files are the same size"
+    }
+
+    println(message)
+    //sampleEnd
+}
+```
+{kotlin-runnable="true" id="kotlin-when-expression-blocks"}
 
 ### Other ways to use when
 
