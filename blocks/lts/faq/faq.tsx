@@ -46,7 +46,7 @@ const FAQ_ITEMS: FaqItem[] = [
     },
     {
         question: 'Which components, platforms, and release lines are covered?',
-        answer: 'Paid support covers Kotlin, including the compiler, standard library, and build plugins. It also covers Ktor, Exposed, Compose Multiplatform, and kotlinx libraries such as coroutines and serialization. We work with your team to confirm which components, platforms, and release lines your subscription covers and for how long.',
+        answer: 'Paid support covers Kotlin for all targets, including the compiler, compiler plugins, and standard library. It also covers Ktor, Exposed, Compose Multiplatform, and kotlinx libraries such as coroutines and serialization. We work with your team to confirm which components, platforms, and release lines your subscription covers and for how long.',
     },
     {
         question: 'Can I stay on my exact version?',

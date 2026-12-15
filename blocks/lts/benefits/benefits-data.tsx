@@ -61,7 +61,7 @@ export const SUPPORT_OPTIONS: SupportOption[] = [
             {
                 id: 'scope',
                 checklist: [
-                    { label: 'Kotlin (compiler, standard library, and build plugins)' },
+                    { label: 'Kotlin for all targets (the compiler with plugins, and standard library)' },
                     { label: 'kotlinx libraries (including coroutines and serialization)' },
                     { label: 'Ktor' },
                     { label: 'Exposed' },
