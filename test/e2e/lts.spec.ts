@@ -59,14 +59,26 @@ for (const viewport of [
                 await lts.page.goto(pageUrl);
                 await lts.page.locator('html.hydrated').waitFor();
                 const menu = lts.page.getByTestId('top-menu');
+                const overviewLink = menu.getByRole('link', { name: 'Overview', exact: true });
                 if (isMobile) {
                     const activeItem = pageUrl === NEWSLETTER_URL ? 'Security Newsletter' : 'Overview';
                     await menu.getByRole('button', { name: activeItem, exact: true }).click();
-                    await expect(lts.page.getByRole('navigation').getByText(title, { exact: true })).toBeVisible();
+                    const dropdown = lts.page.getByRole('navigation').filter({ hasText: title });
+                    await expect(dropdown.getByText(title, { exact: true })).toBeVisible();
+                    await expect(dropdown.getByRole('link', { name: 'Overview', exact: true }).first()).toHaveAttribute(
+                        'href',
+                        LTS_URL
+                    );
                 } else {
                     const home = menu.getByRole('link', { name: title, exact: true });
                     await expect(home).toBeVisible();
                     await expect(home).toHaveAttribute('href', LTS_URL);
+                    if (pageUrl === LTS_URL) {
+                        await expect(menu.getByText('Overview', { exact: true })).toBeVisible();
+                        await expect(overviewLink).toHaveCount(0);
+                    } else {
+                        await expect(overviewLink).toHaveAttribute('href', LTS_URL);
+                    }
                 }
                 const newsletterLink = lts.page.getByRole('link', { name: 'Security Newsletter', exact: true });
                 if (pageUrl === NEWSLETTER_URL && !isMobile) {
@@ -242,21 +254,23 @@ for (const viewport of [
             expect(await lts.expectNoOverflow()).toBe(true);
         });
 
-        test('plays the support timeline once from past to future', async ({ page }) => {
+        test('reveals the support timeline once and does not replay it', async ({ page }) => {
             await page.emulateMedia({ reducedMotion: 'no-preference' });
             await page.reload();
             await page.locator('html.hydrated').waitFor();
 
             const timeline = page.getByTestId('lts-constraints-timeline');
             await timeline.scrollIntoViewIfNeeded();
+            await page.evaluate(() =>
+                new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+            );
             const plaques = timeline.getByRole('cell', {
                 name: /Kotlin standard library for the JVM|Backported security fixes/,
             });
             await expect(plaques).toHaveCount(2);
-            await expect.poll(() => timeline.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
-            await timeline.evaluate((element) =>
-                Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-            );
+            await expect
+                .poll(() => timeline.evaluate((element) => element.getAnimations({ subtree: true }).length))
+                .toBe(0);
             for (const plaque of await plaques.all()) {
                 await expect(plaque).toBeVisible();
                 await expect(plaque).not.toHaveCSS('clip-path', /inset\(0px 100%/);
