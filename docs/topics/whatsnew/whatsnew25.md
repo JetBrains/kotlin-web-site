@@ -556,8 +556,8 @@ kotlin.publicationFormat=KOTLIN_ARCHIVE
 ```
 
 While publishing in the new format is still [Experimental](components-stability.md#stability-levels-explained),
-consuming such artifacts is already supported for all projects. This change is relevant to library authors only and
-doesn't affect application developers.
+consuming such artifacts is already supported for all projects using the Kotlin Gradle Plugin version >= 2.5.0. 
+This change is relevant to library authors only and doesn't affect application developers.
 
 Please share your feedback and report any problems in [YouTrack](https://kotl.in/issue).
 
