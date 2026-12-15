@@ -10,6 +10,6 @@ export const LTS_TOP_MENU: Pick<
 > = {
     topMenuTitle: 'Kotlin Long-Term Security Support',
     topMenuHomeUrl: LTS_URL,
-    topMenuItems: [{ title: 'Security Newsletter', url: NEWSLETTER_URL }],
+    topMenuItems: [{title: 'Overview', url: LTS_URL}, { title: 'Security Newsletter', url: NEWSLETTER_URL }],
     topMenuButton: <Button href={CONTACT_TEAM_URL}>Contact team</Button>,
 };
