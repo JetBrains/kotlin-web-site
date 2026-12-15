@@ -124,9 +124,10 @@ The Kotlin/Native compiler supports the following hosts:
 | Host OS                                            | Building final binaries                        | Producing `.klib` artifacts                                            |
 |----------------------------------------------------|------------------------------------------------|------------------------------------------------------------------------|
 | macOS on Apple silicon (ARM64)                     | Any supported target                           | Any supported target                                                   |
-| macOS on Intel chips (x86_64)                      | Any supported target                           | Any supported target                                                   |
 | Linux with x86_64 architecture                     | Any supported target, except for Apple targets | Any supported target, Apple targets only without cinterop dependencies |
 | Windows (MinGW toolchain) with x86_64 architecture | Any supported target, except for Apple targets | Any supported target, Apple targets only without cinterop dependencies |
+
+The Kotlin/Native compiler versions before 2.5.0 also support macOS on Intel chips (x86_64) as a host.
 
 ### Building final binaries
 
