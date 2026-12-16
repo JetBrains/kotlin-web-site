@@ -18,6 +18,10 @@ The Kotlin 2.5.0 release is out and [Kotlin/Wasm is Stable](#kotlin-wasm-is-stab
 * **Kotlin/JS**: [Support for the `es2020` target](#kotlin-js).
 * **Kotlin compiler**: [More consistent inline function behavior during `klib` compilation](#consistent-cross-module-function-inlining-during-klib-compilation).
 
+You can also find an overview of the updates in this video:
+
+<video src="https://www.youtube.com/v/MWxndFk6wtI" title="What's New in Kotlin 2.5.0"/>
+
 > For information about the Kotlin release cycle, see [Kotlin release process](releases.md).
 >
 {style="tip"}
