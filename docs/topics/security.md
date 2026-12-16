@@ -8,7 +8,7 @@ you can follow these best practices:
 * Always use the latest Kotlin release. For security purposes, we sign our releases published on [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlin) 
 with these PGP keys:
 
-  * Key ID: **kt-a@jetbrains.com**
+  * UID: **Kotlin Release &lt;<kt-a@jetbrains.com>&gt;**
   * Fingerprint: **2FBA 29D0 8D2E 25EE 84C1 32C3 0729 A0AF F899 9A87**
   * Key size: **RSA 3072**
 
@@ -25,6 +25,19 @@ We always want to hear about any security issues you find. To report vulnerabili
 post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.com). 
 
 For more information on how our responsible disclosure process works, see the [JetBrains Coordinated Disclosure Policy](https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/).
+
+## kotlinx libraries
+
+In addition to Kotlin itself, we publish the kotlinx libraries, such as [kotlinx.coroutines](https://github.com/kotlin/kotlinx.coroutines) and [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization),
+to [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlinx) under the `org.jetbrains.kotlinx` group ID.
+Latest versions publications are signed with a separate PGP key, which is available on public keyservers:
+
+* UID: **Kotlin Libraries Release &lt;kt-libraries@jetbrains.com&gt;**
+* Fingerprint: **BC90 0CD2 FC9A 9D90 6ECB A48B E382 2B59 020A 349D**
+* Key size: **RSA 3072**
+
+Each library has its own documentation. For security information specific to a library, such as supported versions or known issues,
+check that library's documentation and repository.
 
 ## Kotlin security FAQ: Protobuf vulnerabilities in Kotlin artifacts
 <!-- Separate when another entry added  -->
