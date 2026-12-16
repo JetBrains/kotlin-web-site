@@ -490,12 +490,15 @@ fun test() {
 
 ## What's next
 
-Learn how types, functions, and strings are mapped between Kotlin and C by completing the following tutorials:
+Learn how types, functions, and strings are mapped between Kotlin and C by completing a series of tutorials:
 
-<p><img src="icon-1.svg" width="20" alt="First step"/> <a href="mapping-primitive-data-types-from-c.md">Mapping primitive data types from C</a><br/>
-   <img src="icon-2.svg" width="20" alt="Second step"/> <a href="mapping-struct-union-types-from-c.md">Mapping struct and union types from C</a><br/>
-   <img src="icon-3.svg" width="20" alt="Third step"/> <a href="mapping-function-pointers-from-c.md">Mapping function pointers from C</a><br/>
-   <img src="icon-4.svg" width="20" alt="Fourth step"/> <a href="mapping-strings-from-c.md">Mapping strings from C</a><br/>
-</p>
+<p></p> <!-- workaround for MRK057: Paragraph can only contain inline elements -->
+<panels columns="1">
+    <panel>
+        <title>Mapping Kotlin and C types</title>
+        <p>Explore which C types declarations are accessible from Kotlin/Native and vice versa.</p>
+        <a href="mapping-primitive-data-types-from-c.md" as="button" icon="arrow-right" icon-position="right" progress-aware="true" id="mapping-kotlin-c-start">Start</a>
+    </panel>
+</panels>
 
 <a href="mapping-primitive-data-types-from-c.md" as="button" mode="classic" icon="arrow-right" icon-position="right">Start</a>

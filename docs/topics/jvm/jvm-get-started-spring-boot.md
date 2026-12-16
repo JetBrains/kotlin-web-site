@@ -5,17 +5,16 @@
 Get started with Spring Boot and Kotlin by completing this tutorial: it walks you through the process of creating a simple 
 application with Spring Boot and adding a database to store the information.  
 
-Going through these four steps, you'll learn a lot of essential features of the Kotlin language: 
+Going through the tutorial steps, you'll learn a lot of essential features of the Kotlin language:
 
-<p><img src="icon-1.svg" width="20" alt="First step"/> <a href="jvm-create-project-with-spring-boot.md">Create a Spring Boot project</a><br/>
-   <img src="icon-2.svg" width="20" alt="Second step"/> <a href="jvm-spring-boot-add-data-class.md">Add a data class to Spring Boot project</a><br/>
-   <img src="icon-3.svg" width="20" alt="Third step"/> <a href="jvm-spring-boot-add-db-support.md">Add database support for the Spring Boot project</a><br/>
-   <img src="icon-4.svg" width="20" alt="Fourth step"/> <a href="jvm-spring-boot-using-crudrepository.md">Use Spring Data CrudRepository for database access</a><br/>
-</p>
-
-## Next step
-
-<a href="jvm-create-project-with-spring-boot.md" as="button" mode="classic" icon="arrow-right" icon-position="right">Start</a>
+<p></p> <!-- workaround for MRK057: Paragraph can only contain inline elements -->
+<panels columns="1">
+    <panel>
+        <title>Create a Spring Boot project</title>
+        <p>Create a Spring Boot project with Gradle in IntelliJ IDEA using the project wizard.</p>
+        <a href="jvm-create-project-with-spring-boot.md" as="button" icon="arrow-right" icon-position="right" progress-aware="true" id="get-started-spring-boot-start">Start</a>
+    </panel>
+</panels>
 
 ### See also
 
