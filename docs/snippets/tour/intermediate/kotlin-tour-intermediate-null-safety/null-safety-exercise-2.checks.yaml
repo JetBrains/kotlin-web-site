@@ -4,4 +4,7 @@ checks:
   - type: source-matches
     title: "Find the active subscription"
     value: '\bsingleOrNull\s*[\({]'
-    message: "Replace the `TODO()` function to return the single active subscription with the [`singleOrNull()`](https://kotlinlang.org/docs/kotlin-tour-intermediate-null-safety.html#null-values-and-collections) function and a predicate."
+    message: |
+      Replace the `TODO()` with a call to [`singleOrNull()`](https://kotlinlang.org/docs/kotlin-tour-intermediate-null-safety.html#null-values-and-collections) and a predicate, like `subscriptions.singleOrNull { it.isActive }`.
+
+      It returns the single active subscription, or `null` when there is none or there are several.
