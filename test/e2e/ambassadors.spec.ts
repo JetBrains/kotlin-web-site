@@ -36,12 +36,17 @@ test.describe('Kotlin Ambassadors page', () => {
         await page.goto('/community/ambassadors/');
     });
 
-    test('has the correct title and description', async ({ page }) => {
+    test('has the correct title, description and og image', async ({ page }) => {
         await expect(page).toHaveTitle('Kotlin Ambassadors Program');
 
         await expect(page.locator('meta[name="description"]')).toHaveAttribute(
             'content',
             'A program for creators, educators, and community leaders making a lasting impact on the Kotlin ecosystem.'
+        );
+
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+            'content',
+            /\/assets\/images\/open-graph\/ambassadors\.jpg$/
         );
     });
 

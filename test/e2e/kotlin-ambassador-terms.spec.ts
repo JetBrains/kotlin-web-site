@@ -53,8 +53,13 @@ test.describe('Kotlin Ambassador terms page', () => {
         );
     });
 
-    test('has the correct title', async ({ page }) => {
+    test('has the correct title and og image', async ({ page }) => {
         await expect(page).toHaveTitle('Kotlin Ambassador Program Terms');
+
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+            'content',
+            /\/assets\/images\/open-graph\/ambassadors\.jpg$/
+        );
     });
 
     test('renders the document title and version line', async ({ page }) => {
