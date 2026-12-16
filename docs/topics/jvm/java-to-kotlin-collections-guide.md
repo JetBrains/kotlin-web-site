@@ -18,6 +18,11 @@ this [video](https://www.youtube.com/watch?v=F8jj7e-_jFA) by Sebastian Aigner, K
 >
 {style="note"}
 
+> You can also hand over the conversion of your Java source files to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-java-to-kotlin/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 ## Operations that are the same in Java and Kotlin
 
 In Kotlin, there are many operations on collections that look exactly the same as their counterparts in Java.

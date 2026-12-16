@@ -6,6 +6,11 @@ string concatenation and splitting strings, multiline strings, streams, and othe
 This guide contains examples of how to perform typical tasks with strings in Java and Kotlin.
 It will help you migrate from Java to Kotlin and write your code in the authentically Kotlin way.
 
+> You can also hand over the conversion of your Java source files to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-java-to-kotlin/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 ## Concatenate strings
 
 In Java, you can do this in the following way:
