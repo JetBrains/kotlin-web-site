@@ -1,14 +1,14 @@
 [//]: # (title: Classes)
 
-> Before creating classes, consider using a [data class](data-classes.md) if the purpose is to store data.
-> Data classes provide a [`copy()` function](data-classes.md#copying) that creates a modified copy of an instance instead
-> of changing the original. Alternatively, think about extending an existing class with an [extension](extensions.md),
-> rather than creating a new one from scratch.
+> Before creating classes, consider:
+> * Using a [data class](data-classes.md) to store data. Data classes provide a [`copy()` function](data-classes.md#copying)
+>   that creates a modified copy of an instance without changing the original.
+> * Extending an existing class with an [extension](extensions.md) rather than creating a new one from scratch.
 >
 {style="tip"}
 
 Like other object-oriented languages, Kotlin uses _classes_ to encapsulate data (properties) and behavior (member functions)
-for reusable, structured code. [Properties hold an object's data, and member functions operate with it](#member-functions-and-state).
+for reusable, structured code. Properties hold an object's data, and [member functions work with that data](#member-functions-and-state).
 
 Classes are blueprints or templates for objects, which you 
 create via [constructors](#constructors-and-initializer-blocks). 
@@ -196,7 +196,7 @@ fun main() {
 
 Because `val` properties are read-only, member functions can't reassign them.
 Use `val` for data that must stay the same for the lifetime of the instance, such as `owner`
-in the example above, and `var` for data that changes:
+in the example above. Use `var` for data that changes:
 
 ```kotlin
 class BankAccount(val owner: String, var balance: Int = 0) {
@@ -232,8 +232,8 @@ implicit primary constructor with no parameters. For more information, see [Clas
 ### Primary constructor
 
 The primary constructor sets up the initial state of an instance when [it's created](#creating-instances).
-Primary constructor declarations only lists parameters and can't contain code. Any code that must run
-during primary constructor execution goes into [initializer blocks](#initializer-blocks) in the class body.
+Primary constructor declarations only list parameters and can't contain code. Add any code that must run
+during primary constructor execution into [initializer blocks](#initializer-blocks) in the class body.
 
 To declare a primary constructor, place it in the class header after the class name:
 
@@ -601,9 +601,9 @@ inheriting its properties and functions while adding or modifying behavior.
 If the derived class has a primary constructor, the base class must be initialized in that primary constructor 
 according to its parameters.
 
-If the derived class has no primary constructor, each [secondary constructor](#secondary-constructors) must initialize 
-the base class itself. Use the `super` keyword with the base class constructor arguments, or delegate to another 
-constructor that does:
+If the derived class has no primary constructor, every [secondary constructor](#secondary-constructors) must initialize 
+the base class itself. Each secondary constructor should either have the `super` keyword with the base class constructor 
+arguments, or delegate to another secondary constructor of the same class that initializes the base class:
 
 ```kotlin
 // Base class open for inheritance
