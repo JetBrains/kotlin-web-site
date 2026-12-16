@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Route } from '@playwright/test';
 
 import { checkFullPageScreenshot, checkScreenshot } from '../utils';
 import { MICRO_ANIMATION_TIMEOUT } from './visual-constants';
@@ -32,8 +32,13 @@ const PRIVACY_URL = 'https://www.jetbrains.com/legal/docs/privacy/privacy/';
 
 const TEST_EMAIL = 'ambassador@example.com';
 
-const FEEDBACK_STAGING_URL = 'https://forms-stgn.w3jbcom-nonprod.aws.intellij.net/feedback';
+const FEEDBACK_PREPROD_URL = 'https://forms-stgn.w3jbcom-nonprod.aws.intellij.net/feedback';
 const FEEDBACK_PRODUCTION_URL = 'https://forms-service.jetbrains.com/feedback';
+
+// Hosts where the invitation form must target the production endpoint; every other host
+// (this dev server included) targets the preprod one.
+// Keep in sync with PROD_HOSTNAMES in blocks/community/kotlin-ambassador/invitation/invitation.tsx.
+const PROD_HOSTNAMES = ['kotlinlang.org', 'staging.kotlinlang.org'];
 const FORM_ID = 'contactme/kotlin_ambassadors';
 const CONSENT_TYPE = 'mkt.general.complexGoals';
 const CORS_HEADERS = {
@@ -45,35 +50,50 @@ const CORS_HEADERS = {
 const SUCCESS_TRANSITION_TIMEOUT = 2400;
 
 
-async function mockFeedbackEndpoints(page: Page) {
-    const stagingRequests: Record<string, unknown>[] = [];
+async function mockFeedbackEndpoints(page: Page, options: { productionSucceeds?: boolean } = {}) {
+    const preprodRequests: Record<string, unknown>[] = [];
     const productionHits: Record<string, unknown>[] = [];
+    const successBody = JSON.stringify({ success: true, cause: [] });
 
-    await page.route(FEEDBACK_STAGING_URL, (route) => {
-        if (route.request().method() !== 'POST') {
-            route.continue();
+    // Both endpoints answer CORS preflights hermetically, so no request ever
+    // leaves the browser, whichever endpoint the form code picks.
+    const handle = (requests: Record<string, unknown>[], body: string) => async (route: Route) => {
+        const request = route.request();
+        if (request.method() === 'OPTIONS') {
+            await route.fulfill({ status: 204, headers: CORS_HEADERS });
+            return;
+        }
+        if (request.method() !== 'POST') {
+            await route.continue();
             return;
         }
 
-        stagingRequests.push(route.request().postDataJSON());
-        route.fulfill({
-            status: 200,
-            contentType: 'application/json',
-            body: JSON.stringify({ success: true, cause: [] })
-        });
+        requests.push(request.postDataJSON());
+        await route.fulfill({ status: 200, contentType: 'application/json', body });
+    };
+
+    await page.route(FEEDBACK_PREPROD_URL, handle(preprodRequests, successBody));
+    await page.route(
+        FEEDBACK_PRODUCTION_URL,
+        handle(productionHits, options.productionSucceeds ? successBody : '{}')
+    );
+
+    return { preprodRequests, productionHits };
+}
+
+// Serves the site under an external hostname: every https://<hostname>/... request is
+// transparently proxied to the dev server, so the page runs with a production-like
+// hostname and the host-dependent form endpoint selection can be tested end-to-end.
+async function serveSiteUnderHostname(page: Page, hostname: string) {
+    const devServerUrl = new URL(test.info().project.use.baseURL ?? 'http://localhost:3000');
+
+    await page.route(`https://${hostname}/**`, async (route) => {
+        const target = new URL(route.request().url());
+        target.protocol = devServerUrl.protocol;
+        target.host = devServerUrl.host;
+        const response = await route.fetch({ url: target.toString() });
+        await route.fulfill({ response });
     });
-
-    await page.route(FEEDBACK_PRODUCTION_URL, (route) => {
-        if (route.request().method() !== 'POST') {
-            route.continue();
-            return;
-        }
-
-        productionHits.push(route.request().postDataJSON());
-        route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
-    });
-
-    return { stagingRequests, productionHits };
 }
 
 // The rescui checkbox input carries `transition: all`, so Playwright's stability wait
@@ -98,10 +118,10 @@ async function fillAndSubmit(formCard: Locator, withNewsletter: boolean) {
 }
 
 async function reachAcceptedState(page: Page) {
-    const { stagingRequests } = await mockFeedbackEndpoints(page);
+    const { preprodRequests } = await mockFeedbackEndpoints(page);
 
     await fillAndSubmit(page.getByTestId('kotlin-ambassador-form-card'), false);
-    await expect.poll(() => stagingRequests.length).toBe(1);
+    await expect.poll(() => preprodRequests.length).toBe(1);
     await expect(page.getByTestId('kotlin-ambassador-title')).toHaveText('Welcome to the Kotlin Ambassadors!');
     await page.waitForTimeout(SUCCESS_TRANSITION_TIMEOUT);
 }
@@ -122,12 +142,17 @@ test.describe('Kotlin Ambassador welcome page', () => {
         );
     });
 
-    test('has the correct title and description', async ({ page }) => {
+    test('has the correct title, description and og image', async ({ page }) => {
         await expect(page).toHaveTitle('Kotlin Ambassadors Program');
 
         await expect(page.locator('meta[name="description"]')).toHaveAttribute(
             'content',
             'You’re invited to become a Kotlin Ambassador.'
+        );
+
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+            'content',
+            /\/assets\/images\/open-graph\/ambassadors\.jpg$/
         );
     });
 
@@ -233,7 +258,7 @@ test.describe('Kotlin Ambassador welcome page', () => {
     test('form requires the terms acceptance', async ({ page }) => {
         const feedbackRequests: unknown[] = [];
 
-        await page.route(FEEDBACK_STAGING_URL, (route) => {
+        await page.route(FEEDBACK_PREPROD_URL, (route) => {
             if (route.request().method() !== 'POST') {
                 route.continue();
                 return;
@@ -270,18 +295,18 @@ test.describe('Kotlin Ambassador welcome page', () => {
         await expect(formCard.getByText('E-mail address is not correct')).toHaveCount(1);
     });
 
-    test('submits to the staging Forms Service and never to production', async ({ page }) => {
-        const { stagingRequests, productionHits } = await mockFeedbackEndpoints(page);
+    test('submits to the preprod Forms Service and never to production', async ({ page }) => {
+        const { preprodRequests, productionHits } = await mockFeedbackEndpoints(page);
 
         const formCard = page.getByTestId('kotlin-ambassador-form-card');
         await fillAndSubmit(formCard, false);
 
-        await expect.poll(() => stagingRequests.length).toBe(1);
+        await expect.poll(() => preprodRequests.length).toBe(1);
         expect(productionHits).toHaveLength(0);
 
         // The canonical @webteam/forms submitter also injects the marketing data
         // (origin + utm params), same as every other form in the repo.
-        expect(stagingRequests[0]).toMatchObject({
+        expect(preprodRequests[0]).toMatchObject({
             formid: FORM_ID,
             first_name: 'Ada',
             last_name: 'Lovelace',
@@ -294,24 +319,46 @@ test.describe('Kotlin Ambassador welcome page', () => {
         });
     });
 
+    for (const host of PROD_HOSTNAMES) {
+        test(`submits to the production Forms Service on ${host}`, async ({ page }) => {
+            const { preprodRequests, productionHits } = await mockFeedbackEndpoints(page, { productionSucceeds: true });
+            await serveSiteUnderHostname(page, host);
+
+            await page.goto(`https://${host}/community/kotlin-ambassador/`);
+            const formCard = page.getByTestId('kotlin-ambassador-form-card');
+            await fillAndSubmit(formCard, false);
+
+            await expect.poll(() => productionHits.length).toBe(1);
+            expect(preprodRequests).toHaveLength(0);
+            expect(productionHits[0]).toMatchObject({
+                formid: FORM_ID,
+                first_name: 'Ada',
+                last_name: 'Lovelace',
+                email: TEST_EMAIL,
+                newsletter_opt_in: false,
+                privacyConsentType: [CONSENT_TYPE]
+            });
+        });
+    }
+
     test('sends the newsletter opt-in when the checkbox is checked', async ({ page }) => {
-        const { stagingRequests, productionHits } = await mockFeedbackEndpoints(page);
+        const { preprodRequests, productionHits } = await mockFeedbackEndpoints(page);
 
         const formCard = page.getByTestId('kotlin-ambassador-form-card');
         await fillAndSubmit(formCard, true);
 
-        await expect.poll(() => stagingRequests.length).toBe(1);
+        await expect.poll(() => preprodRequests.length).toBe(1);
         expect(productionHits).toHaveLength(0);
-        expect(stagingRequests[0]).toMatchObject({ newsletter_opt_in: true });
+        expect(preprodRequests[0]).toMatchObject({ newsletter_opt_in: true });
     });
 
     test('switches to the success state after a successful submit', async ({ page }) => {
-        const { stagingRequests } = await mockFeedbackEndpoints(page);
+        const { preprodRequests } = await mockFeedbackEndpoints(page);
 
         const formCard = page.getByTestId('kotlin-ambassador-form-card');
         await fillAndSubmit(formCard, false);
 
-        await expect.poll(() => stagingRequests.length).toBe(1);
+        await expect.poll(() => preprodRequests.length).toBe(1);
         await expect(page.getByTestId('kotlin-ambassador-title')).toHaveText('Welcome to the Kotlin Ambassadors!');
         await expect(page.getByTestId('kotlin-ambassador-subtitle')).toHaveText(
             'Thank you for everything you bring to the Kotlin community. Explore your benefits, get your badge, and let the community know.'
@@ -323,10 +370,10 @@ test.describe('Kotlin Ambassador welcome page', () => {
     });
 
     test('keeps the program sections after accepting', async ({ page }) => {
-        const { stagingRequests } = await mockFeedbackEndpoints(page);
+        const { preprodRequests } = await mockFeedbackEndpoints(page);
 
         await fillAndSubmit(page.getByTestId('kotlin-ambassador-form-card'), false);
-        await expect.poll(() => stagingRequests.length).toBe(1);
+        await expect.poll(() => preprodRequests.length).toBe(1);
         await expect(page.getByTestId('kotlin-ambassador-title')).toHaveText('Welcome to the Kotlin Ambassadors!');
 
         for (const testId of ['kotlin-ambassador-benefits', 'kotlin-ambassador-badge', 'kotlin-ambassador-links']) {
@@ -338,16 +385,16 @@ test.describe('Kotlin Ambassador welcome page', () => {
         const assessments: unknown[] = [];
         const productionHits: Record<string, unknown>[] = [];
 
-        // Single handler for the whole staging host (pattern: test/e2e/lts.spec.ts captcha
+        // Single handler for the whole preprod host (pattern: test/e2e/lts.spec.ts captcha
         // tests): the OPTIONS preflight, the /feedback POST answered with a challenge, and
         // the /assessment retry derived from the submit URL — all hermetic in one place.
-        await page.route(`${new URL(FEEDBACK_STAGING_URL).origin}/**`, async (route) => {
+        await page.route(`${new URL(FEEDBACK_PREPROD_URL).origin}/**`, async (route) => {
             const request = route.request();
             if (request.method() === 'OPTIONS') {
                 await route.fulfill({ status: 204, headers: CORS_HEADERS });
                 return;
             }
-            if (request.url() === FEEDBACK_STAGING_URL) {
+            if (request.url() === FEEDBACK_PREPROD_URL) {
                 await route.fulfill({
                     status: 429,
                     headers: CORS_HEADERS,
