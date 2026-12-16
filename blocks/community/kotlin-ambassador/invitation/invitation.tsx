@@ -10,8 +10,13 @@ import styles from './invitation.module.css';
 
 const FORM_ID = 'contactme/kotlin_ambassadors';
 
+// Hosts whose form submissions go to the production form service; all other
+// hosts (localhost, preview deployments) submit to the preprod one.
+// www.kotlinlang.org redirects to the apex, so it never appears here.
+const PROD_HOSTNAMES = ['kotlinlang.org', 'staging.kotlinlang.org'];
+
 function getFeedbackUrl(): string {
-    return typeof window !== 'undefined' && window.location.hostname === 'kotlinlang.org'
+    return typeof window !== 'undefined' && PROD_HOSTNAMES.includes(window.location.hostname)
         ? Urls.FORM_SERVICE
         : Urls.FORM_SERVICE_DEV;
 }
