@@ -5,7 +5,7 @@
 Get started with Spring Boot and Kotlin by completing this tutorial: it walks you through the process of creating a simple 
 application with Spring Boot and adding a database to store the information.  
 
-Going through the tutorial steps, you'll learn a lot of essential features of the Kotlin language:
+Going through the tutorial's steps, you'll learn a lot of essential features of the Kotlin language:
 
 <p></p> <!-- workaround for MRK057: Paragraph can only contain inline elements -->
 <panels columns="1">

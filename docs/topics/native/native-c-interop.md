@@ -496,7 +496,7 @@ Learn how types, functions, and strings are mapped between Kotlin and C by compl
 <panels columns="1">
     <panel>
         <title>Mapping Kotlin and C types</title>
-        <p>Explore which C types declarations are accessible from Kotlin/Native and vice versa.</p>
+        <p>Explore which C types and declarations are accessible from Kotlin/Native and vice versa.</p>
         <a href="mapping-primitive-data-types-from-c.md" as="button" icon="arrow-right" icon-position="right" progress-aware="true" id="mapping-kotlin-c-start">Start</a>
     </panel>
 </panels>
