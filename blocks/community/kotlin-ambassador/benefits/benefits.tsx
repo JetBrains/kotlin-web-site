@@ -8,29 +8,31 @@ const BENEFITS = [
     {
         id: 'bigger-stage',
         title: 'A bigger stage for your work',
-        description: 'Reach more developers by sharing your articles, talks, videos, and projects through official Kotlin channels.'
+        description:
+            'Reach more developers by sharing your articles, talks, videos, and projects through official Kotlin channels.',
     },
     {
         id: 'kotlin-team',
         title: 'Connect with the Kotlin team',
         description:
-            'Join quarterly sessions to discuss Kotlin’s direction and technical decisions. Bring your ideas, ask questions, and share feedback from your community.'
+            'Join quarterly sessions to discuss Kotlin’s direction and technical decisions. Bring your ideas, ask questions, and share feedback from your community.',
     },
     {
         id: 'peers',
         title: 'A community of peers',
-        description: 'Connect with fellow Kotlin Ambassadors around the world, exchange experiences, and find people to collaborate with.'
+        description:
+            'Connect with fellow Kotlin Ambassadors around the world, exchange experiences, and find people to collaborate with.',
     },
     {
         id: 'kotlinconf',
         title: 'Join us at KotlinConf',
-        description: 'Get free KotlinConf tickets to learn, share, and meet the community in person.'
+        description: 'Get a free KotlinConf ticket to learn, share, and meet the community in person.',
     },
     {
         id: 'subscription',
         title: 'Complimentary JetBrains subscription',
-        description: 'Receive a free annual personal JetBrains subscription to support your work.'
-    }
+        description: 'Receive a free annual personal JetBrains subscription to support your work.',
+    },
 ] as const;
 
 export function Benefits() {

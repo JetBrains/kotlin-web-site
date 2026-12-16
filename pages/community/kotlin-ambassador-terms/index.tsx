@@ -10,6 +10,7 @@ function Index() {
     return (
         <LandingLayout
             title="Kotlin Ambassador Program Terms"
+            ogImageName="ambassadors.jpg"
             theme="light"
             hideTopMenu
             currentUrl={COMMUNITY_URL}

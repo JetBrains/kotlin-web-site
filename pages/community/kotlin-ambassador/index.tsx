@@ -16,6 +16,7 @@ function Index() {
         <LandingLayout
             title={'Kotlin Ambassadors Program'}
             description="You’re invited to become a Kotlin Ambassador."
+            ogImageName="ambassadors.jpg"
             theme="light"
             hideTopMenu
             currentUrl={COMMUNITY_URL}
