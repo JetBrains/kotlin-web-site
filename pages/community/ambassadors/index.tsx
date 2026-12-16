@@ -15,7 +15,7 @@ function Index() {
         <CommunityLayout
             title={'Kotlin Ambassadors Program'}
             description="A program for creators, educators, and community leaders making a lasting impact on the Kotlin ecosystem."
-            ogImageName="ambassadors.png"
+            ogImageName="ambassadors.jpg"
             hideCta
         >
             <div className={styles.page} data-testid="ambassadors-content">
