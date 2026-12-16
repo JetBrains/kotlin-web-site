@@ -8,9 +8,15 @@ you can follow these best practices:
 * Always use the latest Kotlin release. For security purposes, we sign our releases published on [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlin) 
 with these PGP keys:
 
-  * Key ID: **kt-a@jetbrains.com**
-  * Fingerprint: **2FBA 29D0 8D2E 25EE 84C1 32C3 0729 A0AF F899 9A87**
-  * Key size: **RSA 3072**
+  * **Kotlin artifacts** (`org.jetbrains.kotlin`):
+    * Key ID: **kt-a@jetbrains.com**
+    * Fingerprint: **2FBA 29D0 8D2E 25EE 84C1 32C3 0729 A0AF F899 9A87**
+    * Key size: **RSA 3072**
+
+  * **kotlinx libraries** (`org.jetbrains.kotlinx`):
+    * Key ID: **kt-libraries@jetbrains.com**
+    * Fingerprint: **BC90 0CD2 FC9A 9D90 6ECB A48B E382 2B59 020A 349D**
+    * Key size: **RSA 3072**
 
 * Use the latest versions of your application's dependencies. If you need to use a specific version of a dependency, 
 periodically check if any new security vulnerabilities have been discovered. You can follow 
