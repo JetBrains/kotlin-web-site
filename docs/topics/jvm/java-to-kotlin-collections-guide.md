@@ -6,6 +6,11 @@ _Collections_ are groups of a variable number of items (possibly zero) that are 
 This guide explains and compares collection concepts and operations in Java and Kotlin. 
 It will help you migrate from Java to Kotlin and write your code in the authentically Kotlin way.
 
+> You can also hand over the conversion of your Java source files to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-java-to-kotlin/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 The first part of this guide contains a quick glossary of operations on the same collections in Java and Kotlin. 
 It is divided into [operations that are the same](#operations-that-are-the-same-in-java-and-kotlin) 
 and [operations that exist only in Kotlin](#operations-that-don-t-exist-in-java-s-standard-library). 
@@ -17,11 +22,6 @@ this [video](https://www.youtube.com/watch?v=F8jj7e-_jFA) by Sebastian Aigner, K
 > All of the examples below use Java and Kotlin standard library APIs only.
 >
 {style="note"}
-
-> You can also hand over the conversion of your Java source files to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-java-to-kotlin/SKILL.md).
-> Keep in mind that AI processing results are not entirely predictable.
->
-{style="tip"}
 
 ## Operations that are the same in Java and Kotlin
 
