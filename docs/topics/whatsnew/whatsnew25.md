@@ -614,6 +614,9 @@ longer supports 32-bit watchOS targets in the latest Xcode versions.
 This release also continues the deprecation cycle for the old Intel chip-based Apple targets, `macosX64`, `tvosX64`, and
 `watchosX64`. Now, the compiler emits errors when processing these targets.
 
+In addition, macOS on Intel chips (x86_64) is no longer a supported host for the Kotlin/Native compiler. To build for
+Apple targets, use a macOS host on Apple silicon (ARM64). If you can't switch hosts yet, stay on earlier Kotlin versions.
+
 For more information, see [Kotlin/Native target support](native-target-support.md).
 
 ### Swift export goes Beta with a new Gradle DSL
@@ -1606,6 +1609,8 @@ This section highlights important breaking changes and deprecations. For a compl
   empty JavaScript object. To keep this behavior, annotate the interface with `@JsName("Object")`.
 * The deprecation level for the `watchosArm32` Kotlin/Native target is raised to an error.
 * The compiler now emits errors when processing the deprecated `macosX64`, `tvosX64`, and `watchosX64` targets.
+* Starting with Kotlin 2.5.0, the Kotlin/Native compiler no longer supports macOS on Intel chips (x86_64) as a host. To
+  build for Apple targets, use a macOS host on Apple silicon (ARM64), or stay on earlier Kotlin versions.
 * Starting with Kotlin 2.5.0, Android NDK targets, `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, and
   `androidNativeX64` are [deprecated](compatibility-guide-25.md#deprecate-android-ndk-targets). They haven't been actively
   developed for a while and have a small user base. We plan to gradually deprecate all Android NDK targets and eventually
