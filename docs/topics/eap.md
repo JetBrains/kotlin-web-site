@@ -66,7 +66,7 @@ In this channel, you can also get notifications about new EAP builds.
             <p><a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.20-Beta1" target="_blank">Release on GitHub</a></p>
         </td>
         <td>
-            <p>A tooling release with performance improvements, bug fixes, and tooling updates.</p>
+            <p>A tooling release with new experimental and stable features, performance improvements, bug fixes, and other updates.</p>
             <p>For more details, refer to the <a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.20-Beta1">changelog</a> or <a href="whatsnew-eap.md">What's new in Kotlin 2.5.20-Beta1</a>.</p>
         </td>
     </tr>

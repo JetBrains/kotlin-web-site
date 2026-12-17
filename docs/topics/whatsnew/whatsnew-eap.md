@@ -17,11 +17,11 @@ _[Released: %kotlinEapReleaseDate%](eap.md#build-details)_
 
 The Kotlin %kotlinEapVersion% release is out! Here are some details of this EAP release:
 
-* **Language**: [Support for explicit `inline` value classes on all platforms](#language-support-for-explicit-inline-value-classes)
-* **Kotlin Multiplatform**: [Incremental compilation of common code for JVM targets enabled by default](#kotlin-multiplatform-incremental-compilation-of-common-code-for-jvm-targets)
-* **Kotlin/JS**: [New npm dependency resolution to support Gradle Isolated Projects](#kotlin-js-new-npm-dependency-resolution-to-support-gradle-isolated-projects)
-* **Kotlin compiler**: [New default implementation for Java source resolution](#kotlin-compiler-changes-to-java-source-resolution)
-* **Maven**: [New experimental DSL for configuring Kotlin compiler plugins](#maven-new-dsl-for-compiler-plugins)
+* **Language**: [Support for explicit `inline` value classes on all platforms](#language-support-for-explicit-inline-value-classes).
+* **Kotlin Multiplatform**: [Incremental compilation of common code for JVM targets enabled by default](#kotlin-multiplatform-incremental-compilation-of-common-code-for-jvm-targets).
+* **Kotlin/JS**: [New npm dependency resolution to support Gradle Isolated Projects](#kotlin-js-new-npm-dependency-resolution-to-support-gradle-isolated-projects).
+* **Kotlin compiler**: [New default implementation for Java source resolution](#kotlin-compiler-changes-to-java-source-resolution).
+* **Maven**: [New experimental DSL for configuring Kotlin compiler plugins](#maven-new-dsl-for-compiler-plugins).
 
 > For information about the Kotlin release cycle, see [Kotlin release process](releases.md).
 >
@@ -94,7 +94,7 @@ plugins {
 }
 ```
 
-Then enable the [Node.js toolchain provisioning](js-project-setup.md#node-js-toolchain-provisioning) and the new npm
+Then enable [Node.js toolchain provisioning](js-project-setup.md#node-js-toolchain-provisioning) and the new npm
 dependency resolution in your `gradle.properties` file:
 
 ```properties

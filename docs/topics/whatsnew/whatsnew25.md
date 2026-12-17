@@ -9,7 +9,7 @@ _[Released: December 2, 2026](releases.md#release-history)_
 The Kotlin 2.5.0 release is out and [Kotlin/Wasm is Stable](#kotlin-wasm-is-stable)! Here are the main highlights:
 
 * **Language**: [Stable name-based destructuring in `only-syntax` mode, unused return value checker, and improved compile-time constants](#stable-language-features).
-* **Standard library**: [New experimental functions for simplifying common patterns with `if` expressions](#new-functions-for-simplifying-common-patterns-with-if-expressions)
+* **Standard library**: [New experimental functions for simplifying common patterns with `if` expressions](#new-functions-for-simplifying-common-patterns-with-if-expressions).
   and [experimental support for Unicode code points](#support-for-unicode-code-points).
 * **Kotlin/JVM**: [Support for Java 28](#kotlin-jvm).
 * **Kotlin/Native**: [Swift export in Beta with a new DSL](#swift-export-goes-beta-with-a-new-gradle-dsl).
