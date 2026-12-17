@@ -13,41 +13,37 @@ In this tutorial, you'll learn how to:
 
 > Before you start, make sure you have:
 >
-> * A JDK 17 or later.
-> * A terminal with Git installed.
+> * [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) or [VS Code](https://code.visualstudio.com/Download) with the installed [Kotlin extension](https://github.com/Kotlin/kotlin-lsp/tree/main?tab=readme-ov-file#vs-code-quick-start).
+> * Java 17 or later.
 >
 {style="note"}
 
-## Explore the sample project
+The following steps show how to turn a single-module Kotlin Maven project into a multi-module one.
 
-1. Clone the [Kotlin Maven multi-module sample](https://github.com/kotlin-hands-on/kotlin-maven-multimodule-sample) and open it in your IDE.
+## Configure the parent POM
 
-2. Compare the `initial/` and `complete/` directories:
+1. In your IDE, clone the sample project from version control:
+
+   ```text
+   https://github.com/kotlin-hands-on/kotlin-maven-multimodule-sample.git
+   ```
+
+2. Review the project structure:
 
     ```text
     kotlin-maven-multimodule-sample/
     ├── initial/
-    │   ├── src/
-    │   └── pom.xml
-    └── complete/
-        ├── pom.xml
-        ├── core/
-        │   ├── src/
-        │   └── pom.xml
-        └── app/
-            ├── src/
-            └── pom.xml
+    │   ├── src/    # Kotlin source code and tests
+    │   └── pom.xml # Single-module Maven configuration
     ```
 
-   `initial/` is a single-module project. In `complete/`, the root POM is the parent, `core` contains the domain model and
-   repository, and `app` depends on `core`. The following steps show how to make this change in `initial/`.
+   The `initial` directory contains a single-module Kotlin application, and the `complete` directory contains the
+   result of this tutorial.
 
-## Configure the parent POM
-
-1. In `initial/pom.xml`, change the project `artifactId` and `name` to `kotlin-maven-multimodule-sample`. Keep the
+3. Navigate to the `initial` directory and open its `pom.xml` file.
+4. In `initial/pom.xml`, change the project `artifactId` and `name` to `kotlin-maven-multimodule-sample`. Keep the
    `groupId` and `version` consistent with the child POMs.
-
-2. Set the packaging to `pom` and list the modules:
+5. Set the packaging to `pom` and list the modules:
 
     ```xml
     <packaging>pom</packaging>
@@ -58,15 +54,9 @@ In this tutorial, you'll learn how to:
     </modules>
     ```
 
-   A POM with `pom` packaging groups modules and shared configuration; it does not compile application sources itself.
+   A POM file with `pom` packaging groups modules and shared configuration; it does not compile application sources itself.
 
-3. Use the complete parent POM as a reference:
-
-    ```xml
-    ```
-   {src="jvm-multimodule-tutorial/pom.xml" initial-collapse-state="collapsed" collapsible="true" ignore-vars="false" collapsed-title="Parent pom.xml"}
-
-4. Keep versions and shared configuration in the root POM:
+6. Keep versions and shared configuration in the root POM:
 
    | Section | What to configure |
    |---|---|
@@ -78,9 +68,16 @@ In this tutorial, you'll learn how to:
    Dependencies declared directly in the parent `<dependencies>` section, such as the sample's Kotlin test and JUnit engine
    dependencies, are inherited by each module. Declare a dependency there only when all modules need it.
 
+See this complete parent POM as a reference:
+
+```xml
+```
+{src="jvm-multimodule-tutorial/pom.xml" initial-collapse-state="collapsed" collapsible="true" ignore-vars="false" collapsed-title="Parent pom.xml"}
+
 ## Add the module POM files
 
-1. Create `core/pom.xml`. The module inherits its group ID, version, properties, dependencies, and plugins from the parent:
+1. Create `core/pom.xml` with the `<artifactId>core</artifactId>`. The module inherits its group ID, version,
+   properties, dependencies, and plugins from the `<parent>` module:
 
     ```xml
     <parent>
@@ -92,8 +89,19 @@ In this tutorial, you'll learn how to:
     <artifactId>core</artifactId>
     ```
 
-2. Create `app/pom.xml` with the same `<parent>` coordinates and an `<artifactId>app</artifactId>`. Add a dependency on
-   `core` without a `<version>` because the parent manages it:
+2. Create `app/pom.xml` with the same `<parent>` coordinates and its own `<artifactId>app</artifactId>`:
+
+   ```xml
+   <parent>
+       <groupId>org.jetbrains.kotlin.multimodule</groupId>
+       <artifactId>kotlin-maven-multimodule-sample</artifactId>
+       <version>1.0-SNAPSHOT</version>
+   </parent>
+
+   <artifactId>app</artifactId>
+    ```
+
+3. In `app/pom.xml`, add a dependency on `core` without a `<version>` because the parent module manages it:
 
     ```xml
     <dependency>
@@ -102,28 +110,55 @@ In this tutorial, you'll learn how to:
     </dependency>
     ```
 
-   The `app` POM also declares `exec-maven-plugin` without a version and configures its main class. Its version comes from
-   the parent's `<pluginManagement>` section.
+4. The `app` POM should also declare `exec-maven-plugin` without a version and configures its main class.
+   The version comes from the parent's `<pluginManagement>` section:
 
-3. Check that the parent coordinates in both module POMs match the root POM. If they do not, Maven may report that
+    ```xml
+    <build>
+        <plugins>
+            <!-- The version comes from pluginManagement in the parent pom -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>org.jetbrains.kotlin.multimodule.app.MainKt</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    ```
+
+5. Check that the parent coordinates in both module POMs match the root POM. If they do not, Maven may report that
    `parent.relativePath` points to a POM with different coordinates.
 
 ## Move the source code into the modules
 
 Move each package and its tests from the single root `src/` directory into its corresponding module:
 
-| Source in `initial/` | Destination in `complete/` |
+| Single-module structure | Multi-module structure |
 |---|---|
 | `src/main/kotlin/.../core/` | `core/src/main/kotlin/.../core/` |
 | `src/test/kotlin/.../core/` | `core/src/test/kotlin/.../core/` |
 | `src/main/kotlin/.../app/` | `app/src/main/kotlin/.../app/` |
 | `src/test/kotlin/.../app/` | `app/src/test/kotlin/.../app/` |
 
-After moving the sources, the root POM only coordinates the modules and shared configuration.
+After moving the sources, the root POM only coordinates the modules and shared configuration. Your project should now have
+the following structure:
+
+```text
+complete/
+├── pom.xml     # Parent Maven configuration
+├── core/
+│   ├── src/    # Domain model and repository
+│   └── pom.xml # Module Maven configuration
+└── app/
+    ├── src/    # Application code that uses core
+    └── pom.xml # Module Maven configuration
+```
 
 ## Build and run the modules
 
-Run the following commands from the `complete/` directory:
+To verify the new project structure, run the following commands from the  root directory of the new multi-module structure:
 
 1. Build and test all modules:
 
@@ -145,12 +180,13 @@ Run the following commands from the `complete/` directory:
     ./mvnw -pl app exec:java
     ```
 
-   This command uses the installed `core` artifact. If you have changed `core`, run `./mvnw install` again first so Maven
+   This command uses the installed `core` artifact. If you've changed `core`, run `./mvnw install` again first so Maven
    does not use a stale artifact from `~/.m2`.
 
-   | Symptom | Solution |
-   |---|---|
-   | The app still uses old code after you change `core`. | Run `./mvnw install` from `complete/` to update the `core` artifact in your local Maven repository. |
+   > If the app still uses old code after you change `core`, run `./mvnw install` from root directory of the new multi-module
+   > structure to update the `core` artifact in your local Maven repository.
+   > 
+   {style="note"}
 
 4. To build `app` and the modules it depends on in the current Maven reactor, use `-am` (also-make):
 
@@ -167,10 +203,11 @@ Run the following commands from the `complete/` directory:
     ./mvnw dependency:tree
     ```
 
-   The output includes a dependency tree for each module. Check that `core` gets the project version from the parent's
-   `<dependencyManagement>`, and that Kotlin and JUnit artifacts use the versions managed by the parent.
+The output includes a dependency tree for each module. Check that `core` gets the project version from the parent's
+`<dependencyManagement>`, and that Kotlin and JUnit artifacts use the versions managed by the parent.
 
 ## What's next
 
-* Learn more about [Maven build configuration](../maven/maven.md).
-* Read the [Kotlin backend development FAQ](jvm-backend-faq.md#how-to-pin-a-single-kotlin-version-across-a-multi-module-build).
+* Learn how to [create tests with JUnit and use Maven test plugins](jvm-test-maven.md).
+* Learn more about [Maven build configuration](maven-configure-project.md).
+* Find the answers to common questions in the [Kotlin backend development FAQ](jvm-backend-faq.md#how-to-pin-a-single-kotlin-version-across-a-multi-module-build).
