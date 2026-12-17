@@ -451,6 +451,7 @@
             <toc-element toc-title="Teach Kotlin" topic="edu-tools-educator.md"/>
         </toc-element>
     </toc-element>
+    <toc-element topic="security.md"/>
     <toc-element toc-title="Other resources">
         <toc-element topic="faq.md"/>
         <toc-element toc-title="Kotlin Foundation">
@@ -476,7 +477,6 @@
         </toc-element>
         <toc-element accepts-web-file-names="kotlin-logo.html" topic="kotlin-brand-assets.md"/>
         <toc-element topic="kotlin-pdf.md"/>
-        <toc-element topic="security.md"/>
         <toc-element toc-title="Press kit" href="https://kotlinlang.org/assets/kotlin-media-kit.pdf"/>
         <toc-element hidden="true" topic="test-page.md"/>
     </toc-element>
