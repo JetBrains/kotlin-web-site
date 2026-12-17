@@ -500,5 +500,3 @@ Learn how types, functions, and strings are mapped between Kotlin and C by compl
         <a href="mapping-primitive-data-types-from-c.md" as="button" icon="arrow-right" icon-position="right" progress-aware="true" id="mapping-kotlin-c-start">Start</a>
     </panel>
 </panels>
-
-<a href="mapping-primitive-data-types-from-c.md" as="button" mode="classic" icon="arrow-right" icon-position="right">Start</a>
