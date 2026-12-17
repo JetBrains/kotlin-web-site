@@ -32,6 +32,11 @@ object KotlinMultiplatform : WritersideBuilder(
                     echo "publish.sh not found (old revision), skipping wasm assets"
                     exit 0
                 fi
+                # [STUB COMMENT]
+                dpkg -s libatomic1 >/dev/null 2>&1 || {
+                    apt-get update
+                    apt-get install -y --no-install-recommends libatomic1
+                }
                 PUBLISH_DEST="%teamcity.build.checkoutDir%/wasm-out/compose-embeds" \
                     sh examples/compose-embeds/publish.sh
             """.trimIndent()
