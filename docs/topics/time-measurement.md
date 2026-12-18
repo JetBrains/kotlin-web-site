@@ -269,7 +269,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-time-measure-time"}
 
-To measure the time taken to execute a block of code **and** return the value of the block of code, use inline function [`measureTimedValue`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.time/measure-time.html).
+To measure the time taken to execute a block of code **and** return the value of the block of code, use inline function [`measureTimedValue`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.time/measure-timed-value.html).
 
 For example:
 
