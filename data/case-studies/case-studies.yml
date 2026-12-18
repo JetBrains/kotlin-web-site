@@ -210,6 +210,23 @@ items:
       path: /images/case-studies/radio-france-card-preview.png
     linkText: Company website
   #------------------------------------------------------------------------
+  - id: trivago
+    type: multiplatform
+    description: >-
+      “We had two native apps and built every feature twice. With Kotlin Multiplatform and Compose Multiplatform,
+      we merged them into one codebase in under three months, sharing 98% of our code, including UI.”
+    signature:
+      name: Petar Ljubic
+      position: Mobile Software Engineering Lead, trivago
+    logo:
+      - /images/case-studies/trivago-logo.svg
+    platforms:
+      - android
+      - ios
+      - compose-multiplatform
+    isExternal: true
+    link: https://tech.trivago.com/post/2026-12-16-building-one-trivago-how-we-unified-ios-and-android-with-kmp
+  #------------------------------------------------------------------------
   - id: workday
     type: multiplatform
     description: >-
