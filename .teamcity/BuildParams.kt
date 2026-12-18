@@ -17,7 +17,7 @@ object BuildParams {
   const val KOTLINX_SERIALIZATION_TITLE = KOTLINX_SERIALIZATION_ID
 
   const val KOTLINX_DATETIME_RELEASE_TAG = "latest-release"
-  const val KOTLINX_DATETIME_RELEASE_LABEL = "v0.8.0"
+  const val KOTLINX_DATETIME_RELEASE_LABEL = "v0.9.0"
   const val KOTLINX_DATETIME_ID = "kotlinx-datetime"
   const val KOTLINX_DATETIME_TITLE = KOTLINX_DATETIME_ID
 
