@@ -61,11 +61,10 @@ private fun printOutput(text: String) {
     if (text.isNotEmpty()) println(text)
 }
 
-/** Prints the learner's output to stdout, so Playground shows it under the passed test, then the [note]. */
-fun passed(note: String = "", showOutput: Boolean = false) {
+/** Prints the learner's output to stdout, so Playground shows it under the passed test. */
+fun passed(showOutput: Boolean = false) {
     actualOutput.let {}
     if (showOutput) printOutput(output)
-    if (note.isNotEmpty()) println(note)
 }
 
 /** Prints [shownOutput] to stdout, so Playground shows it under the failed test, then fails with [hint]. */
@@ -95,8 +94,9 @@ class Expectation internal constructor(
     /** True when the learner's code stopped at a TODO() instead of computing a value. */
     val isTodo: Boolean = thrown is NotImplementedError
 
-    val report: String = when (thrown) {
-        null -> "${escapeHtml(call)} returns ${show(actual)}, but it should be ${show(expected)}."
+    val report: String = when {
+        isTodo -> "${escapeHtml(call)} still has the TODO() call, but it should be ${show(expected)}."
+        thrown == null -> "${escapeHtml(call)} returns ${show(actual)}, but it should be ${show(expected)}."
         else -> "${escapeHtml(call)} threw ${thrown::class.simpleName ?: "an exception"}" +
                 (thrown.message?.let { ": " + escapeHtml(it) } ?: "") +
                 ", but it should be ${show(expected)}."
