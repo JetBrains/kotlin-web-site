@@ -1,4 +1,5 @@
 [//]: # (title: Create collections)
+<web-summary>Learn how to create Kotlin collections.</web-summary>
 
 ## Construct from elements
 

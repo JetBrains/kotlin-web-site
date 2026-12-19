@@ -1,4 +1,5 @@
 [//]: # (title: Retrieve collection parts)
+<web-summary>Learn how to retrieve parts of Kotlin collections.</web-summary>
 
 The Kotlin standard library contains extension functions for retrieving parts of a collection.
 These functions provide a variety of ways to select elements for the result collection: listing their positions explicitly,
