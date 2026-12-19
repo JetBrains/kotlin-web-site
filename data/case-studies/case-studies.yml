@@ -382,6 +382,30 @@ items:
       type: image
       path: /images/case-studies/markaz-card-preview.png
   #------------------------------------------------------------------------
+  - id: pocket-bard
+    type: multiplatform
+    description: >-
+      "Kotlin Multiplatform and Compose Multiplatform let our small team ship **Pocket Bard** on Android, iOS, macOS,
+      Windows, and Linux from a single codebase, with around 80% of our app code shared, UI included. When we need
+      to go native, KMP doesn't get in the way: we bridged the native audio engine at the heart of our app to every
+      platform, and still plug into native system features like lock screen media controls, AirPlay, and Wear OS.
+      That combination has let us move fast without compromising on quality or performance."
+    logo:
+      - /images/case-studies/pocket-bard-logo.svg
+    signature:
+      name: Jason Kovalski
+      position: CTO, Pocket Bard
+    platforms:
+      - android
+      - ios
+      - desktop
+      - compose-multiplatform
+    link: https://www.pocketbard.app
+    linkText: Company website
+    media:
+      type: image
+      path: /images/case-studies/pocket-bard-card-preview.png
+  #------------------------------------------------------------------------
   - id: philips
     type: multiplatform
     description: >-
