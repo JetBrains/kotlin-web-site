@@ -147,6 +147,11 @@ conflict with how JPA providers manage entities. Follow these guidelines to avoi
 For a detailed discussion of these pitfalls, see the
 [How to avoid common pitfalls with JPA and Kotlin](https://blog.jetbrains.com/idea/2026/01/how-to-avoid-common-pitfalls-with-jpa-and-kotlin/) blog post.
 
+> You can also hand over the design of your entity mappings to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-backend-jpa-entity-mapping/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 ## Cover classes without JPA annotations
 
 The `kotlin-jpa` plugin configures only [supported JPA annotations](#supported-jpa-annotations). To generate a zero-argument

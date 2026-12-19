@@ -10,6 +10,11 @@ There are many ways to write code in order to minimize the probability of receiv
 This guide covers differences between Java's and Kotlin's approaches to handling possibly nullable variables.
 It will help you migrate from Java to Kotlin and write your code in authentic Kotlin style.
 
+> You can also hand over the conversion of your Java source files to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-java-to-kotlin/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 The first part of this guide covers the most important difference – support for nullable types in Kotlin and
 how Kotlin processes [types from Java code](#platform-types). The second part, starting from
 [Checking the result of a function call](#checking-the-result-of-a-function-call), examines several specific cases to explain certain differences.
