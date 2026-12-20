@@ -21,39 +21,44 @@ const TECHNOLOGIES_HEIGHT = 24;
 const YOUTUBE_ASPECT = 9 / 16; // player preview is maxresdefault.jpg, 1280×720
 
 const FONT_SAMPLE = 'Kotlin case study success story — read the full story';
-const FONTS_TIMEOUT = 1500;
-const PROBE_TIMEOUT = 4000;
+
+const BOLD_MARKER = '**';
+const MARKDOWN_BOLD_PATTERN = /\*\*([^*]+)\*\*/g;
+const PARAGRAPH_BOUNDARY_PATTERN = /\n\s*\n/;
 
 // Prepared text handles, keyed by source — pretext layout is pure arithmetic over them.
 const preparedRich = new Map<string, ReturnType<typeof prepareRichInline>>();
 const preparedPlain = new Map<string, ReturnType<typeof prepare>>();
 
-const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
-
 // Split a paragraph into **bold** runs — mirrors what markdown-to-jsx renders.
 function paragraphRuns(paragraph: string) {
     return paragraph
-        .split(/\*\*([^*]+)\*\*/g)
+        .split(MARKDOWN_BOLD_PATTERN)
         .map((text, index) => ({ text, font: index % 2 ? FONT_BOLD : FONT_REGULAR, letterSpacing: LETTER_SPACING }))
         .filter(run => run.text.length > 0);
 }
 
-function measureParagraph(paragraph: string, maxWidth: number): number {
-    if (paragraph.includes('**')) {
-        let prepared = preparedRich.get(paragraph);
-        if (!prepared) {
-            prepared = prepareRichInline(paragraphRuns(paragraph));
-            preparedRich.set(paragraph, prepared);
-        }
-        return measureRichInlineStats(prepared, maxWidth).lineCount * LINE_HEIGHT;
+function measureMixedFontsParagraph(paragraph: string, maxWidth: number): number {
+    let prepared = preparedRich.get(paragraph);
+    if (!prepared) {
+        prepared = prepareRichInline(paragraphRuns(paragraph));
+        preparedRich.set(paragraph, prepared);
     }
-    const key = `${FONT_REGULAR}|${paragraph}`;
-    let prepared = preparedPlain.get(key);
+    return measureRichInlineStats(prepared, maxWidth).lineCount * LINE_HEIGHT;
+}
+
+function measureSingleFontParagraph(paragraph: string, maxWidth: number): number {
+    let prepared = preparedPlain.get(paragraph);
     if (!prepared) {
         prepared = prepare(paragraph, FONT_REGULAR, { letterSpacing: LETTER_SPACING });
-        preparedPlain.set(key, prepared);
+        preparedPlain.set(paragraph, prepared);
     }
     return layout(prepared, maxWidth, LINE_HEIGHT).height;
+}
+
+function measureParagraph(paragraph: string, maxWidth: number): number {
+    if (paragraph.includes(BOLD_MARKER)) return measureMixedFontsParagraph(paragraph, maxWidth);
+    return measureSingleFontParagraph(paragraph, maxWidth);
 }
 
 export type CaseCardImageAspect = { width: number; height: number } | null;
@@ -61,55 +66,58 @@ export type CaseCardImageAspect = { width: number; height: number } | null;
 // Intrinsic image sizes probed so far, shared across mounts: path → size, null = failed probe.
 const probeCache = new Map<string, CaseCardImageAspect>();
 
+function descriptionHeight(item: CaseItem, textWidth: number): number {
+    if (!item.description) return 0;
+    const paragraphs = item.description.trim().split(PARAGRAPH_BOUNDARY_PATTERN).filter(p => p.length > 0);
+    if (!paragraphs.length) return 0;
+    return paragraphs.reduce((sum, p) => sum + measureParagraph(p, textWidth), 0) + PARAGRAPH_MARGIN * (paragraphs.length - 1);
+}
+
+function contentBlocksHeight(item: CaseItem, textWidth: number): number {
+    const parts: number[] = [];
+
+    const logos = item.alternateLogo || item.logo;
+    if (logos?.length) parts.push(LOGO_HEIGHT);
+
+    const text = descriptionHeight(item, textWidth);
+    if (text) parts.push(text);
+    if (item.signature) parts.push(SIGNATURE_HEIGHT);
+    if (item.link) parts.push(LINK_HEIGHT);
+    if (item.platforms?.length || item.frameworks?.length) parts.push(TECHNOLOGIES_HEIGHT);
+
+    return parts.reduce((a, b) => a + b, 0) + CONTENT_GAP * Math.max(0, parts.length - 1);
+}
+
+function mediaHeight(
+    item: CaseItem,
+    columnWidth: number,
+    imageAspects: ReadonlyMap<string, CaseCardImageAspect>,
+): number | null {
+    if (!item.media) return 0;
+    const mediaWidth = columnWidth - CARD_BORDERS;
+    if (item.media.type === 'youtube') return mediaWidth * YOUTUBE_ASPECT;
+
+    const aspect = imageAspects.get(item.media.path);
+    if (aspect === undefined) return null; // not probed yet
+    if (!aspect) return 0; // failed probe, same as measuring before the image loads
+    return mediaWidth * aspect.height / aspect.width;
+}
+
 // Card height at a column width, or null while a media image is not probed yet.
 // Text is measured by pretext without touching the DOM; the rest of the card is data-driven constants.
 export function computeCaseCardHeight(
     item: CaseItem,
-    mode: 'rock' | 'classic',
     columnWidth: number,
     imageAspects: ReadonlyMap<string, CaseCardImageAspect>,
 ): number | null {
     const textWidth = columnWidth - CARD_BORDERS - CONTENT_PADDING * 2;
     if (textWidth <= 0) return null;
 
-    const parts: number[] = [];
+    const content = contentBlocksHeight(item, textWidth);
+    const media = mediaHeight(item, columnWidth, imageAspects);
+    if (media === null) return null;
 
-    const propertyName = mode === 'rock' ? 'alternateLogo' : 'logo';
-    const logos = (item[propertyName] as string[] | undefined) || item.logo;
-    if (logos?.length) parts.push(LOGO_HEIGHT);
-
-    if (item.description) {
-        const paragraphs = item.description.trim().split(/\n\s*\n/).filter(p => p.length > 0);
-        if (paragraphs.length) {
-            const textHeight = paragraphs.reduce((sum, p) => sum + measureParagraph(p, textWidth), 0);
-            parts.push(textHeight + PARAGRAPH_MARGIN * (paragraphs.length - 1));
-        }
-    }
-
-    if (item.signature) parts.push(SIGNATURE_HEIGHT);
-    if (item.link) parts.push(LINK_HEIGHT);
-    if (item.platforms?.length || item.frameworks?.length) parts.push(TECHNOLOGIES_HEIGHT);
-
-    const contentHeight = parts.reduce((a, b) => a + b, 0) + CONTENT_GAP * Math.max(0, parts.length - 1);
-
-    let mediaHeight: number | null = 0;
-    if (item.media) {
-        const mediaWidth = columnWidth - CARD_BORDERS;
-        if (item.media.type === 'youtube') {
-            mediaHeight = mediaWidth * YOUTUBE_ASPECT;
-        } else {
-            const aspect = imageAspects.get(item.media.path);
-            if (aspect === undefined) {
-                mediaHeight = null; // not probed yet
-            } else if (aspect) {
-                mediaHeight = mediaWidth * aspect.height / aspect.width;
-            }
-            // else: failed probe → 0, same as measuring before the image loads
-        }
-    }
-    if (mediaHeight === null) return null;
-
-    return CARD_BORDERS + CONTENT_PADDING * 2 + contentHeight + mediaHeight;
+    return CARD_BORDERS + CONTENT_PADDING * 2 + content + media;
 }
 
 function probeImageAspect(path: string): Promise<void> {
@@ -131,25 +139,26 @@ export interface CaseCardHeights {
     getItemHeight: (item: CaseItem, ctx: { columnWidth: number }) => number | null;
 }
 
-export function useCaseCardHeights(items: CaseItem[], mode?: 'rock' | 'classic'): CaseCardHeights {
+function useFontsReady(): boolean {
     const [fontsReady, setFontsReady] = useState(false);
+
+    // Pretext measures through canvas — web fonts must be loaded first.
+    useEffect(() => {
+        let cancelled = false;
+        Promise.all([FONT_REGULAR, FONT_BOLD].map(font => document.fonts.load(font, FONT_SAMPLE)))
+            .catch(() => undefined)
+            .then(() => { if (!cancelled) setFontsReady(true); });
+        return () => { cancelled = true; };
+    }, []);
+
+    return fontsReady;
+}
+
+function useImageAspects(items: CaseItem[]): ReadonlyMap<string, CaseCardImageAspect> {
     // Snapshot of the probe cache — a fresh instance re-triggers the grid distribution.
     const [imageAspects, setImageAspects] = useState<ReadonlyMap<string, CaseCardImageAspect>>(
         () => new Map(probeCache),
     );
-
-    // Pretext measures through canvas — web fonts must be loaded first. The race keeps a
-    // blocked font CDN from freezing the grid on the cyclic fallback forever.
-    useEffect(() => {
-        let cancelled = false;
-        Promise.race([
-            document.fonts
-                ? Promise.all([FONT_REGULAR, FONT_BOLD].map(font => document.fonts.load(font, FONT_SAMPLE)))
-                : Promise.resolve(),
-            sleep(FONTS_TIMEOUT),
-        ]).then(() => { if (!cancelled) setFontsReady(true); });
-        return () => { cancelled = true; };
-    }, []);
 
     // Probe intrinsic sizes of local media images (YouTube is a fixed 16:9).
     useEffect(() => {
@@ -160,25 +169,25 @@ export function useCaseCardHeights(items: CaseItem[], mode?: 'rock' | 'classic')
         if (!uncached.length) return;
 
         let cancelled = false;
-        Promise.race([
-            Promise.all(uncached.map(probeImageAspect)),
-            sleep(PROBE_TIMEOUT),
-        ]).then(() => {
-            // Treat anything still unresolved after the timeout as failed so the grid never stalls.
-            for (const path of uncached) {
-                if (!probeCache.has(path)) probeCache.set(path, null);
-            }
+        Promise.all(uncached.map(probeImageAspect)).then(() => {
             if (!cancelled) setImageAspects(new Map(probeCache));
         });
         return () => { cancelled = true; };
     }, [items]);
 
+    return imageAspects;
+}
+
+export function useCaseCardHeights(items: CaseItem[]): CaseCardHeights {
+    const fontsReady = useFontsReady();
+    const imageAspects = useImageAspects(items);
+
     const getItemHeight = useCallback(
         (item: CaseItem, ctx: { columnWidth: number }) => {
             if (!fontsReady) return null;
-            return computeCaseCardHeight(item, mode ?? 'classic', ctx.columnWidth, imageAspects);
+            return computeCaseCardHeight(item, ctx.columnWidth, imageAspects);
         },
-        [fontsReady, imageAspects, mode],
+        [fontsReady, imageAspects],
     );
 
     return { getItemHeight };
