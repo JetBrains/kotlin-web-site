@@ -59,6 +59,7 @@ export interface CaseItem {
     linkText?: string;
     linkStyle?: 'button' | 'text';
     logo?: string[];
+    alternateLogo?: string[];
     signature?: Signature;
     platforms?: CasePlatform[];
     frameworks?: CaseFramework[];

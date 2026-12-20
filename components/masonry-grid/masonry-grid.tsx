@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import { useMemo, ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './masonry-grid.module.css';
+import { debounce } from '@/utils/debounce';
 
 export interface MasonryItemSizeContext {
     columnWidth: number;
@@ -44,15 +45,6 @@ export function MasonryGrid<T>({
     const gridRef = useRef<HTMLDivElement | null>(null);
 
     const [containerWidth, setContainerWidth] = useState<number>(0);
-
-    // Debounce helper
-    const debounce = (fn: () => void, ms: number) => {
-        let id: number | undefined;
-        return () => {
-            if (id) window.clearTimeout(id);
-            id = window.setTimeout(fn, ms);
-        };
-    };
 
     // Track viewport breakpoint and container width
     useEffect(() => {

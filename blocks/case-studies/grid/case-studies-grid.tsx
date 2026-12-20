@@ -24,7 +24,7 @@ export const CaseStudiesSection: FC<CaseStudiesGridProps> = ({ className, ...pro
 
 export const CaseStudiesGrid: FC<CaseStudiesGridProps> = ({ className, mode, showCopyLinkButton }) => {
     const cases = useFilteredCases();
-    const { getItemHeight } = useCaseCardHeights(cases, mode);
+    const { getItemHeight } = useCaseCardHeights(cases);
     const theme = 'light';
     const [isLayoutReady, setIsLayoutReady] = useState(false);
 
