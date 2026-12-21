@@ -11,6 +11,12 @@
     margin-top: 32px;
 }
 
+@media (--ktl-ds-up) {
+    .formContent {
+        max-width: 50%;
+    }
+}
+
 .result p {
     margin: 8px 0 0;
 }
@@ -31,7 +37,7 @@
 
 .row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
 }
 
@@ -40,10 +46,6 @@
 }
 
 @media (--ktl-ml-down) {
-    .row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .submit {
         width: 100%;
     }

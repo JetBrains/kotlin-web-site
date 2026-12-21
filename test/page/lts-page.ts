@@ -32,13 +32,6 @@ export class LtsPage implements BasePage {
         await this.page.locator('html.hydrated').waitFor();
     }
 
-    async openSection(name: string) {
-        const menu = this.page.getByTestId('top-menu');
-        const overview = menu.getByRole('button', { name: 'Overview' });
-        if (await overview.isVisible()) await overview.click();
-        await this.page.getByRole('link', { name, exact: true }).click();
-    }
-
     async expectNoOverflow() {
         return this.page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
     }

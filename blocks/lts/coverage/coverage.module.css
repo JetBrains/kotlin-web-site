@@ -12,22 +12,17 @@
 
 .card {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
     gap: 16px;
     min-width: 0;
-    border: 1px solid #e6e6e8;
     background: #fff;
 }
 
 .icon {
-    display: grid;
     flex: none;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: #f3edff;
-    color: #6b3dcc;
+    width: auto;
+    height: 48px;
 }
 
 .cardTitle {
@@ -53,6 +48,7 @@
 @media (--ktl-ml-down) {
     .grid {
         grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
         margin-top: 32px;
     }
 }

@@ -46,8 +46,13 @@ test.describe('Kotlin Security Newsletter', () => {
             'href',
             /\/security-newsletter\/$/
         );
-        await expect(page.getByTestId('top-menu')).toHaveCount(0);
+        await expect(page.getByTestId('top-menu').getByRole('link', { name: 'Contact team', exact: true })).toHaveAttribute(
+            'href',
+            '/lts/contact/'
+        );
         await expect(main.getByRole('heading', { level: 1 })).toHaveText(NEWSLETTER_TITLE);
+        const hero = main.getByRole('region', { name: NEWSLETTER_TITLE });
+        await expect(hero.getByRole('link', { name: 'Kotlin Long-Term Security Support' })).toHaveCount(0);
 
         const coverage = main.getByRole('region', { name: 'What you’ll get' });
         await expect(
@@ -220,7 +225,7 @@ test.describe('Kotlin Security Newsletter without JavaScript', () => {
         expect(await fallback.textContent()).toBe('Enable JavaScript to use this form.');
 
         const resources = page.getByRole('region', { name: 'More Kotlin security resources' });
-        await resources.getByRole('link', { name: 'Kotlin Long-Term Security Support', exact: true }).click();
+        await resources.getByRole('link', { name: 'Kotlin Long-Term Security Support' }).click();
         await expect(page).toHaveURL('/lts/');
     });
 });

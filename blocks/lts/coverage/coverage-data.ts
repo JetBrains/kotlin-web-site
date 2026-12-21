@@ -2,7 +2,7 @@ export const COVERAGE_ITEMS = [
     {
         id: 'kotlin',
         title: 'Kotlin',
-        text: 'Compiler, standard library, and build plugins',
+        text: 'For all targets, including the compiler, compiler plugins, and standard library',
     },
     {
         id: 'kotlinx',

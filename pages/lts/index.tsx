@@ -1,9 +1,8 @@
 import React from 'react';
-import { Button } from '@rescui/button';
 
-import { LandingLayout, LandingLayoutProps } from '@/components/landing-layout/landing-layout';
+import { LandingLayout } from '@/components/landing-layout/landing-layout';
 import { KOTLIN_LTS_TITLE, KOTLIN_LTS_URL } from '@jetbrains/kotlin-web-site-ui/out/components/header';
-import { CONTACT_TEAM_URL, SECTION_IDS } from '@/blocks/lts/constants';
+import { LTS_TOP_MENU } from '@/blocks/lts/navigation';
 import { Hero } from '@/blocks/lts/hero/hero';
 import { Benefits } from '@/blocks/lts/benefits/benefits';
 import { Coverage } from '@/blocks/lts/coverage/coverage';
@@ -12,12 +11,6 @@ import { Cta } from '@/blocks/lts/cta/cta';
 import { Newsletter } from '@/blocks/lts/newsletter/newsletter';
 import { Constraints } from '@/blocks/lts/constraints/constraints';
 import { Faq } from '@/blocks/lts/faq/faq';
-
-const TOP_MENU_ITEMS: LandingLayoutProps['topMenuItems'] = [
-    { title: 'Coverage', url: `#${SECTION_IDS.coverage}` },
-    { title: 'How it works', url: `#${SECTION_IDS.how}` },
-    { title: 'FAQ', url: `#${SECTION_IDS.faq}` },
-];
 
 export default function LtsLanding() {
     return (
@@ -29,10 +22,8 @@ export default function LtsLanding() {
             footerTheme="light"
             currentTitle={KOTLIN_LTS_TITLE}
             currentUrl={KOTLIN_LTS_URL}
-            topMenuTitle={KOTLIN_LTS_TITLE}
-            topMenuHomeUrl={KOTLIN_LTS_URL}
-            topMenuItems={TOP_MENU_ITEMS}
-            topMenuButton={<Button href={CONTACT_TEAM_URL}>Contact team</Button>}
+            ogImageName="kotlin-lts.png"
+            {...LTS_TOP_MENU}
         >
             <main className="ktl-layout-to-2">
                 <Hero />

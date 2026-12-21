@@ -16,7 +16,7 @@ import {
 
 import countries from './contact-countries.json';
 import { FormLayout } from './form-layout';
-import { CONSENT_ID, FORM_ID, submitter, workEmailValidator } from './submit-contact';
+import { CONSENT_ID, FORM_ID, submitter, emailValidator } from './submit-contact';
 import styles from './forms.module.css';
 
 const ROLE_OPTIONS = ['Executive', 'VP', 'Director', 'Manager', 'Individual Contributor', 'Other'].map((role) => ({
@@ -52,7 +52,7 @@ const SubmitMessage: FC = () => {
     return (
         <div ref={messageRef} tabIndex={-1} role="status" className={cn(textCn('rs-text-2'), styles.result)}>
             <strong>Request sent</strong>
-            <p>The Kotlin team will follow up at the work email address you provided.</p>
+            <p>The Kotlin team will follow up at the email address you provided.</p>
         </div>
     );
 };
@@ -108,13 +108,13 @@ const ContactFields: FC = () => {
                 <Input
                     id="contact-email"
                     name="email"
-                    label={fieldLabel('Work email address *')}
+                    label={fieldLabel('Email address *')}
                     type="email"
                     autoComplete="email"
                     required
                     aria-required="true"
                     maxLength={255}
-                    validators={[workEmailValidator]}
+                    validators={[emailValidator]}
                 />
                 <Input
                     id="contact-company"

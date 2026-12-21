@@ -36,8 +36,6 @@
     width: 24px;
     height: 24px;
     margin-top: 2px;
-    border-radius: 50%;
-    background-color: rgba(127, 82, 255, 0.12);
     color: #7f52ff;
 }
 
@@ -48,7 +46,7 @@
 .codeBlock {
     min-height: 200px;
     padding: 28px;
-    border-radius: 16px;
+    border-radius: 8px;
     background-color: #19191c;
     box-sizing: border-box;
 }

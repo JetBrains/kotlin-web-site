@@ -3,28 +3,41 @@
 <show-structure depth="1"/>
 
 We do our best to make sure our products are free of security vulnerabilities. To reduce the risk of introducing a vulnerability,
-you can follow these best practices: 
-
-* Always use the latest Kotlin release. For security purposes, we sign our releases published on [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlin) 
-with these PGP keys:
-
-  * Key ID: **kt-a@jetbrains.com**
-  * Fingerprint: **2FBA 29D0 8D2E 25EE 84C1 32C3 0729 A0AF F899 9A87**
-  * Key size: **RSA 3072**
-
-* Use the latest versions of your application's dependencies. If you need to use a specific version of a dependency, 
-periodically check if any new security vulnerabilities have been discovered. You can follow 
-[the guidelines from GitHub](https://docs.github.com/en/code-security) 
+use the latest versions of your application's dependencies. If you need to use a specific version of a dependency,
+follow [the guidelines from GitHub](https://docs.github.com/en/code-security)
 or browse known vulnerabilities in the [CVE base](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=kotlin).
+
+If you discover a security issue, report it to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem)
+or email [security@jetbrains.com](mailto:security@jetbrains.com).
+For more information on how our responsible disclosure process works,
+see the [JetBrains Coordinated Disclosure Policy](https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/).
+
+For updates about security fixes and affected versions in Kotlin and kotlinx libraries,
+see the [Kotlin Security Newsletter](https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter).
+
+## Kotlin and standard library
+
+Always use the latest Kotlin release. For security purposes,
+we sign our releases published on [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlin) with these PGP keys:
+
+* UID: **Kotlin Release &lt;<kt-a@jetbrains.com>&gt;**
+* Fingerprint: **2FBA 29D0 8D2E 25EE 84C1 32C3 0729 A0AF F899 9A87**
+* Key size: **RSA 3072**
 
 Starting with Kotlin 2.4.0, the Kotlin standard library for the JVM has an 18-month support window for each release line. 
 Language releases (2._x_._0_) and the following tooling releases (2._x_._20_) belong to the same release line (2._x_).
 To learn more about how we handle security vulnerabilities in the standard library for the JVM, see [Standard library security support](releases.md#standard-library-security-support).
 
-We always want to hear about any security issues you find. To report vulnerabilities that you discover in Kotlin,
-post a message directly to our [issue tracker](https://youtrack.jetbrains.com/newIssue?project=KT&c=Type%20Security%20Problem) or send us an [email](mailto:security@jetbrains.com). 
+## kotlinx libraries
 
-For more information on how our responsible disclosure process works, see the [JetBrains Coordinated Disclosure Policy](https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/).
+In addition to Kotlin itself, we publish the kotlinx libraries, such as [`kotlinx.coroutines`](https://github.com/kotlin/kotlinx.coroutines)
+and [`kotlinx.serialization`](https://github.com/Kotlin/kotlinx.serialization),
+to [Maven Central](https://central.sonatype.com/search?q=g:org.jetbrains.kotlinx) under the `org.jetbrains.kotlinx` group ID.
+We sign the latest versions of these libraries with a separate PGP key, which is available on public keyservers:
+
+* UID: **Kotlin Libraries Release &lt;kt-libraries@jetbrains.com&gt;**
+* Fingerprint: **BC90 0CD2 FC9A 9D90 6ECB A48B E382 2B59 020A 349D**
+* Key size: **RSA 3072**
 
 ## Kotlin security FAQ: Protobuf vulnerabilities in Kotlin artifacts
 <!-- Separate when another entry added  -->

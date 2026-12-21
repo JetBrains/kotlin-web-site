@@ -60,6 +60,8 @@ const nextConfig = {
     },
 
     trailingSlash: true,
+    devIndicators: false,
+    agentRules: false,
 
     webpack: (config, options) => {
         patchWebpackConfig(config, options);

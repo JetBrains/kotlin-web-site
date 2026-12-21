@@ -56,7 +56,7 @@ export const PatchInPlace: FC = () => {
                         {CHECKLIST.map((item) => (
                             <li key={item} className={cn(textCn('rs-text-1'), styles.checkItem)}>
                                 <span className={styles.checkIcon} aria-hidden="true">
-                                    <CheckIcon size="s" />
+                                    <CheckIcon size="m" />
                                 </span>
                                 {item}
                             </li>

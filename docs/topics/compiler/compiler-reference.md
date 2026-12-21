@@ -267,15 +267,6 @@ The `name-mismatch` and `complete` modes are [Experimental](components-stability
 Set to `ExternalPackageParentPatcherLowering` to create a dump file after the IR lowering compilation stage. Configure
 the output directory for the Kotlin/JVM with the [`-Xdump-directory`](#xdump-directory) compiler option.
 
-### -Xrepl
-<primary-label ref="experimental-general"/>
-
-Activates the Kotlin REPL.
-
-```bash
-kotlinc -Xrepl
-```
-
 ### -Xreturn-value-checker
 
 Configure how the compiler [reports ignored results](unused-return-value-checker.md):

@@ -21,11 +21,6 @@
     gap: clamp(24px, 5vw, 64px);
 }
 
-.ltsLink {
-    display: inline-block;
-    margin-bottom: 16px;
-}
-
 .title {
     --rs-hero-font-size: 64px;
     --rs-hero-line-height: 1.05;
@@ -124,10 +119,6 @@
     background: #f7f7f8;
 }
 
-.resource {
-    padding-top: 16px;
-    border-top: 1px solid #dcdce0;
-}
 
 @media (--ktl-tl-down) {
     .hero {

@@ -8,6 +8,11 @@ with Kotlin/Native targets.
 
 Read on for our tips on how to speed up the Kotlin/Native compilation process.
 
+> You can also hand over the build performance analysis to your AI agent of choice using our [prepared skill](https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-tooling-native-build-performance/SKILL.md).
+> Keep in mind that AI processing results are not entirely predictable.
+>
+{style="tip"}
+
 ## General recommendations
 
 ### Use the latest version of Kotlin

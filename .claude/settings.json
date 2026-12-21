@@ -1,6 +1,9 @@
 {
     "permissions": {
         "defaultMode": "plan",
+        "deny": [
+            "Edit(scripts/image-size-allowlist.txt)"
+        ],
         "allow": [
             "mcp__jetbrains__create_new_file",
             "mcp__jetbrains__find_files_by_glob",
