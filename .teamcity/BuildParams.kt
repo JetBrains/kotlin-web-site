@@ -6,6 +6,8 @@ import references.builds.compose.AndroidSdk
 object BuildParams {
   const val KLANG_NODE_CONTAINER = "node:22-alpine"
 
+  const val WRITERSIDE_BUILDER_IMAGE = "registry.jetbrains.team/p/writerside/builder/writerside-builder:ked-websites-stable"
+
   const val KOTLINX_COROUTINES_RELEASE_TAG = "master"
   const val KOTLINX_COROUTINES_RELEASE_LABEL = "1.12.0-rc01"
   const val KOTLINX_COROUTINES_ID = "kotlinx.coroutines"
