@@ -650,7 +650,7 @@ kapt can generate Kotlin sources. To do that, write the generated Kotlin source 
         <td>Enables incremental annotation processing; only reprocesses files affected by changes.</td>
         <td>
             <p><b>Gradle:</b></p>
-                <code-block lang="kotlin">
+                <code-block lang="properties">
                     # gradle.properties
                     kapt.incremental.apt=true
                 </code-block>
@@ -840,7 +840,7 @@ kapt can generate Kotlin sources. To do that, write the generated Kotlin source 
         </td>
         <td>
             <p><b>Gradle:</b></p>
-                <code-block lang="kotlin">
+                <code-block lang="properties">
                     # gradle.properties
                     kapt.verbose=true
                 </code-block>
