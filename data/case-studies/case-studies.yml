@@ -406,8 +406,8 @@ items:
       to Android and iOS, while using native UI elements for each platform as necessary. This kind of flexibility
       is remarkable for allowing Heron develop, and iterate on it's unique look and branding with a single toolkit,
       while being cognizant of where it runs.
-    alternateLogo:
-      - /images/case-studies/heron-logo-dark.svg
+    logo:
+      - /images/case-studies/heron-logo.svg
     platforms:
       - android
       - ios
