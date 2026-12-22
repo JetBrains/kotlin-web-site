@@ -10,13 +10,11 @@ internal fun BuildSteps.publishPackage(packageName: String) {
     scriptContent = """
       set -eu
       unset GITHUB_DISPATCH_TOKEN
-      release="%teamcity.build.tempDir%/npm-release"
-      mkdir -p "${'$'}release"
-      npm pack --ignore-scripts --json --pack-destination "${'$'}release" > "${'$'}release/pack.json"
-      cd "${'$'}release"
-      node -e 'if (require("./pack.json")[0].name !== "$packageName") process.exit(1)'
-      echo '$NPM_REGISTRY:_authToken=${'$'}{SPACE_NPM_TOKEN}' > .npmrc
-      npm publish ./*.tgz --ignore-scripts --registry=https:$NPM_REGISTRY --tag "${'$'}NPM_DIST_TAG"
+      node -e 'if (require("./package.json").name !== "$packageName") process.exit(1)'
+      npmrc=$(mktemp)
+      trap 'rm -f "${'$'}npmrc"' EXIT
+      echo '$NPM_REGISTRY:_authToken=${'$'}{SPACE_NPM_TOKEN}' > "${'$'}npmrc"
+      npm publish --userconfig="${'$'}npmrc" --ignore-scripts --registry=https:$NPM_REGISTRY --tag "${'$'}NPM_DIST_TAG"
     """.trimIndent()
   }
 
@@ -26,11 +24,10 @@ internal fun BuildSteps.publishPackage(packageName: String) {
     scriptContent = """
       set -eu
       unset SPACE_NPM_TOKEN
-      cd "%teamcity.build.tempDir%/npm-release"
       node --input-type=module <<'NODE'
       import { readFileSync } from 'node:fs'
-      const [{ name, version, integrity }] = JSON.parse(readFileSync('pack.json', 'utf8'))
-      const inputs = { package: name, version, integrity, tag: process.env.NPM_DIST_TAG }
+      const { name, version } = JSON.parse(readFileSync('package.json', 'utf8'))
+      const inputs = { package: name, version, tag: process.env.NPM_DIST_TAG }
       console.log('Workflow inputs:', JSON.stringify(inputs))
       const response = await fetch('https://api.github.com/repos/JetBrains/kotlin-web-site/actions/workflows/publish-npm.yml/dispatches', {
         method: 'POST',

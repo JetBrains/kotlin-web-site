@@ -15,10 +15,6 @@ on:
         description: Exact package version
         type: string
         required: true
-      integrity:
-        description: SHA-512 integrity from npm pack
-        type: string
-        required: true
       tag:
         description: npm distribution tag
         type: string
@@ -36,7 +32,6 @@ jobs:
     env:
       PACKAGE: ${{ inputs.package }}
       VERSION: ${{ inputs.version }}
-      INTEGRITY: ${{ inputs.integrity }}
       TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/setup-node@v6
@@ -58,10 +53,9 @@ jobs:
           npm pack "$PACKAGE@$VERSION" --ignore-scripts --registry=https://packages.jetbrains.team/npm/p/kotlin-website-team/npm/
           mv ./*.tgz release.tgz
 
-      - name: Verify TeamCity archive and package identity
+      - name: Verify package name, version and target registry
         run: |
           set -euo pipefail
-          test "sha512-$(openssl dgst -sha512 -binary release.tgz | openssl base64 -A)" = "$INTEGRITY"
           tar -xOzf release.tgz package/package.json | jq -e '
             .name == env.PACKAGE and .version == env.VERSION and
             (.publishConfig.registry == null or .publishConfig.registry == "https://registry.npmjs.org/")

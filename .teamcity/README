@@ -15,12 +15,13 @@ Considering described above, it is not possible to see a new project or build co
 To overcome this without merging, follow the next workaround.
 Set your branch as a default one for the VCS root in versioned settings on the TeamCity configuration.
 It is essential to keep your branch up to date with the master branch to avoid losing any configuration changes from it.
+
 ## Publish npm packages
 
 TeamCity builds each package once and publishes its tarball to the JetBrains
 registry. It dispatches `publish-npm.yml` on `JetBrains/kotlin-web-site` at
-`master` with the package name, exact version, SHA-512 integrity and distribution
-tag. The default `env.NPM_DIST_TAG` is `latest` for `@jetbrains/kotlin-web-site-ui`
+`master` with the name and version from `package.json` and the distribution tag.
+The default `env.NPM_DIST_TAG` is `latest` for `@jetbrains/kotlin-web-site-ui`
 and `alpha` for `kotlin-playground`. For UI releases this replaces
 `PACKAGE_PUBLISH_CLI`. Use a new version for each release.
 
@@ -38,8 +39,10 @@ and `alpha` for `kotlin-playground`. For UI releases this replaces
    credential with Actions write permission on `JetBrains/kotlin-web-site`.
    Restrict both builds to trusted revisions and release operators.
 
-GitHub checks the downloaded tarball against the TeamCity inputs and publishes
-it without running package scripts. Public npm authentication uses OIDC.
+GitHub downloads that exact version from the JetBrains registry with `npm pack`.
+npm checks integrity against the registry metadata. GitHub verifies the package
+name, version and target registry before publishing the tarball to npmjs.org
+with OIDC and package scripts disabled.
 Provenance is disabled because the GitHub workflow transfers an archive built
 by TeamCity from a different source repository.
 
