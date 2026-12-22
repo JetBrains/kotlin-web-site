@@ -125,6 +125,10 @@ If several values are present, Swift export applies the first available value in
 2. The value declared by the dependency in its own build file.
 3. The default value derived from the dependency's coordinates.
 
+Each module has its own Swift export configuration. The `rootPackage` of the consuming module doesn't apply
+to its dependencies, even if they declare code in the same Kotlin package. To access declarations from
+a dependency without the package prefix, set `rootPackage` for that dependency as described above.
+
 The configuration declared by a dependency is publishable: if a library author supplies option overrides for the library,
 Gradle automatically consumes and applies them during Swift export. The overrides declared in the `xcodeIntegration {}`
 block apply to the local build only and are never published.
