@@ -399,6 +399,22 @@ items:
       type: image
       path: /images/case-studies/markaz-card-preview.png
   #------------------------------------------------------------------------
+  - id: heron
+    type: multiplatform
+    description: >-
+      Compose Multiplatform's interoperability APIs make it possible to adapt **Heron's** Material design system
+      to Android and iOS, while using native UI elements for each platform as necessary. This kind of flexibility
+      is remarkable for allowing Heron develop, and iterate on it's unique look and branding with a single toolkit,
+      while being cognizant of where it runs.
+    alternateLogo:
+      - /images/case-studies/heron-logo-dark.svg
+    platforms:
+      - android
+      - ios
+      - compose-multiplatform
+    isExternal: true
+    link: https://www.tunjid.com/articles/a-heron-app-6b29278617aa576b25c7bb1e
+  #------------------------------------------------------------------------
   - id: pocket-bard
     type: multiplatform
     description: >-
