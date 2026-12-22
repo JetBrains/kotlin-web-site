@@ -62,9 +62,15 @@ The build covers every case study in the issue.
     - Do not use fields that the schema does not permit.
 12. Check the data against the schema.
 13. Run `npm run lint`.
-14. Commit the change. Use this style: `chore(ktl-XXXX): add <company> case study`. When the issue holds more than one case study, use `chore(ktl-XXXX): add case studies`. Follow the repository rules for LLM-written commit messages, comments, and PR text.
-15. Push the branch. Open a PR to `master`.
-16. Stop. A human does the review and the merge.
+14. Make a screenshot of every new case study card, for the PR description:
+    - Start the local server on port 3000 (`npm run start`).
+    - Write a one-off Playwright script. The repo has `@playwright/test` as a dependency.
+    - The script opens `http://localhost:3000/case-studies/`, finds the card of the case study by the company name, and captures the card element with `locator.screenshot()`.
+    - Save the PNG as `<company-name>-screenshot.png` in the repository root. Do not commit the PNG.
+    - When the case study is in the carousel, also capture the card on the home page.
+15. Commit the change. Use this style: `chore(ktl-XXXX): add <company> case study`. When the issue holds more than one case study, use `chore(ktl-XXXX): add case studies`. Follow the repository rules for LLM-written commit messages, comments, and PR text.
+16. Push the branch. Open a PR to `master`. Attach the screenshot PNG to the PR description. A CLI cannot upload the PNG: when a CLI opens the PR, report the PNG path and let the user attach the file.
+17. Stop. A human does the review and the merge.
 
 ## Never
 
@@ -72,7 +78,7 @@ The build covers every case study in the issue.
 - Do not push to `master`.
 - Do not change other entries in `case-studies.yml`.
 - Do not use fields that the schema does not permit.
-- Do not create an image file yourself. If the issue attachments do not have the logo file, report this and stop.
+- Do not create an image asset yourself. If the issue attachments do not have the logo file, report this and stop. The screenshot in step 14 is the only exception: it shows the result, it is not an asset.
 - Do not wait for interactive input.
 - Do not guess the insert position of the new entry. Ask for it in a comment on the issue.
 - Do not open a PR when a gate does not pass.

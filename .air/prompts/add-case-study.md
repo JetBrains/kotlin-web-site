@@ -48,10 +48,14 @@ automation rules below; where they conflict with the skill, this file wins.
    all into `public/images/case-studies/` (carousel logo into `carousel/`); add
    one entry per case study, each after its predecessor the input names, keeping
    the divider comments; check every entry against the schema; run
-   `npm run lint`. Commit the work; the repository's commit rules apply.
+   `npm run lint`; make the screenshot of each new card per the skill (step 14):
+   a one-off Playwright script against the local server on port 3000, one PNG per
+   case study, saved in the repository root and not committed. Commit the work;
+   the repository's commit rules apply.
 4. **Deliver.** Push the branch. Open a **draft** PR to `master` with the template
-   body below. Post the **summary comment** on the issue. Leave the state In
-   Progress — merging is a human's job.
+   body below. Attach the screenshot PNGs to the issue with the YouTrack MCP: a
+   CLI cannot put an image into the PR description. Post the **summary comment**
+   on the issue. Leave the state In Progress — merging is a human's job.
 5. **On failure** (gate runs fail, environment blocks you, anything
    unrecoverable): post the **failure comment**, set the state back to **Open**,
    stop. Never open a PR whose gates do not pass.
@@ -111,6 +115,7 @@ signature line.
 > Entries: <one line per case study: **<company name>** (`<id>`) · Position: after <predecessor name or id>>
 > Files: `case-studies.yml` entry, logo, <card preview and carousel logo, or "logo only">
 > Gates: schema check / lint — pass
+> Screenshots: attached to this issue
 >
 > Branch: `<branch name>` · Draft PR: <PR URL>
 >
@@ -135,6 +140,7 @@ signature line.
 >
 > - Entries: `data/case-studies/case-studies.yml` (one per entry: position after <predecessor>)
 > - Gates: schema check / lint — pass locally
+> - Screenshots: see the attachments on <issue URL>
 > - The rules the entry follows: `.ai/skills/add-case-study/add-case-study.md`
 >
 > Automation: Add Case Study – kotlin-web-site
