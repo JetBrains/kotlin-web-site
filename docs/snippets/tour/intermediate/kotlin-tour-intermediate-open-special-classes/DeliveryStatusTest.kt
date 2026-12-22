@@ -14,7 +14,7 @@ class DeliveryStatusTest {
     )
 
     @Test
-    fun `print every delivery status`() {
+    fun `Print every delivery status`() {
         val nonData = statuses().firstOrNull {
             it.toString().startsWith(it.javaClass.name + "@")
         }

@@ -2,7 +2,7 @@ import kotlin.test.Test
 
 class FetchDataTest {
     @Test
-    fun `print processed data`() {
+    fun `Print processed data`() {
         val expected = "Data received - Processed"
         when {
             expected in output.lines() -> passed(showOutput = true)

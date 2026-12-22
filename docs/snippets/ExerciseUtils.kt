@@ -94,8 +94,9 @@ class Expectation internal constructor(
     /** True when the learner's code stopped at a TODO() instead of computing a value. */
     val isTodo: Boolean = thrown is NotImplementedError
 
-    val report: String = when (thrown) {
-        null -> "${escapeHtml(call)} returns ${show(actual)}, but it should be ${show(expected)}."
+    val report: String = when {
+        isTodo -> "${escapeHtml(call)} still has the TODO() call, but it should be ${show(expected)}."
+        thrown == null -> "${escapeHtml(call)} returns ${show(actual)}, but it should be ${show(expected)}."
         else -> "${escapeHtml(call)} threw ${thrown::class.simpleName ?: "an exception"}" +
                 (thrown.message?.let { ": " + escapeHtml(it) } ?: "") +
                 ", but it should be ${show(expected)}."

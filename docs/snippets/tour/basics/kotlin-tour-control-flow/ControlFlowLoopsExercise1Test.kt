@@ -14,7 +14,7 @@ private val outputLines: List<String> by lazy {
 class ControlFlowLoopsExercise1Test {
 
     @Test
-    fun `print a line for every pizza slice`() {
+    fun `Print a line for every pizza slice`() {
         val lines = outputLines
         when {
             lines == EXPECTED_LINES -> {

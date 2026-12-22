@@ -17,7 +17,7 @@ private val outputLines: List<String> by lazy {
 class ControlFlowLoopsExercise2Test {
 
     @Test
-    fun `follow the fizz buzz rules for every number from 1 to 100`() {
+    fun `Follow the fizz buzz rules for every number from 1 to 100`() {
         val lines = outputLines
         when {
             lines.size == 100 && (0..99).all { lines[it] == expectedFor(it + 1) } ->

@@ -19,7 +19,7 @@ class CreditCardTest {
     }
 
     @Test
-    fun `authorize, process, and refund a payment with CreditCard`() {
+    fun `Authorize, process, and refund a payment with CreditCard`() {
         val (card, report) = try {
             cardReport(250.0, 75.0)
         } catch (e: Throwable) {

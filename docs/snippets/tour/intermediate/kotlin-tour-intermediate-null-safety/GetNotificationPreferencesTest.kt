@@ -13,7 +13,7 @@ class GetNotificationPreferencesTest {
     private fun quote(line: Any?): String = "\"" + escapeHtml(line.toString()) + "\""
 
     @Test
-    fun `return enabled notifications`() {
+    fun `Return enabled notifications`() {
         val checks = listOf(
             check(
                 "getNotificationPreferences(User(\"Maya\"), emailEnabled = true, smsEnabled = true)",

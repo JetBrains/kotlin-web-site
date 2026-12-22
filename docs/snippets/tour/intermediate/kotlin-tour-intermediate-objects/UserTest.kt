@@ -7,7 +7,7 @@ class UserTest {
         expect("User.isValidEmail(\"$email\")", expected) { isValid(email) }
 
     @Test
-    fun `return true only for valid emails`() {
+    fun `Return true only for valid emails`() {
         val checks = listOf(
             check("alice@example.com", expected = true),
             check("alice@example.org", expected = true),

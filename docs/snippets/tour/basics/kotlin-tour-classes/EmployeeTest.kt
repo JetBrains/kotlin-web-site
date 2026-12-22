@@ -5,7 +5,7 @@ class EmployeeTest {
         line.startsWith("Employee(") && "=Mary" in line && "salary=$salary" in line
 
     @Test
-    fun `print the employee before and after the raise`() {
+    fun `Print the employee before and after the raise`() {
         val lines = output.lines()
 
         when {

@@ -6,7 +6,7 @@ class UpdateEmailTest {
     private fun update(user: User): User = updateEmail(user, "fresh@mail.com")
 
     @Test
-    fun `update the user email and log the change`() {
+    fun `Update the user email and log the change`() {
         val user = User(7, "old@mail.com")
         val captured = ByteArrayOutputStream()
         val originalOut = System.out

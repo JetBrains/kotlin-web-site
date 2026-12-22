@@ -19,7 +19,7 @@ private val outputLines: List<String> by lazy {
 class LambdasExercise1Test {
 
     @Test
-    fun `build a URL for every action`() {
+    fun `Build a URL for every action`() {
         val reference = try {
             buildUrls(ACTIONS, PREFIX, 5)
         } catch (e: NotImplementedError) {
