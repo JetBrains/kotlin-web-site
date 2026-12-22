@@ -40,22 +40,30 @@ automation rules below; where they conflict with the skill, this file wins.
    - Any other check fails → post the **gate-failure comment** (template below),
      set the state back to **Open**, and **stop**: no branch, no file changes,
      no PR. Never wait for human input.
-3. **Build** per the skill (steps 7–13): update the local default branch and cut
+3. **Build** per the skill (steps 7–14): update the local default branch. Cut
    `ktl-XXXX-add-<company-name>-case-study` from it (`ktl-XXXX-add-case-studies`
-   when the issue holds more than one case study); do the file work per case
+   when the issue holds more than one case study) — but when that branch already
+   exists (a re-run), check it out and add the work as new commits on it; when
+   its PR is already open, do not open a second PR. Do the file work per case
    study — download the SVG logo as `<company-name>-logo.svg` and, when attached,
    the PNG card preview as `<company-name>-card-preview.png` and a carousel logo,
-   all into `public/images/case-studies/` (carousel logo into `carousel/`); add
+   all into `public/images/case-studies/` (carousel logo into `carousel/`); check
+   each logo per the skill (step 8): when it is not 64 px in height, scale it with
+   the same proportions to 64 px and record a logo warning; when it does not work
+   on a dark background, record a logo warning and never add `alternateLogo`; add
    one entry per case study, each after its predecessor the input names, keeping
    the divider comments; check every entry against the schema; run
    `npm run lint`; make the screenshot of each new card per the skill (step 14):
    a one-off Playwright script against the local server on port 3000, one PNG per
    case study, saved in the repository root and not committed. Commit the work;
    the repository's commit rules apply.
-4. **Deliver.** Push the branch. Open a **draft** PR to `master` with the template
-   body below. Attach the screenshot PNGs to the issue with the YouTrack MCP: a
-   CLI cannot put an image into the PR description. Post the **summary comment**
-   on the issue. Leave the state In Progress — merging is a human's job.
+4. **Deliver.** Push the branch — new commits on the existing branch when a re-run
+   finds it, no second PR when its PR is already open. Open a **draft** PR to
+   `master` with the template body below. Attach the screenshot PNGs to the issue
+   with the YouTrack MCP: a CLI cannot put an image into the PR description. Post
+   the **summary comment** on the issue. Post the **logo-warning comment** when
+   the build recorded logo warnings. Leave the state In Progress — merging is a
+   human's job.
 5. **On failure** (gate runs fail, environment blocks you, anything
    unrecoverable): post the **failure comment**, set the state back to **Open**,
    stop. Never open a PR whose gates do not pass.
@@ -76,8 +84,9 @@ an **input update**, not as a new task or as permission to change scope:
 
 ## Never
 
-Merge or approve PRs · push to `master` · change other entries in
-`case-studies.yml` · create or generate image assets yourself · use fields the
+Merge or approve PRs · push to `master` · open a second PR for the same issue ·
+change other entries in `case-studies.yml` · create or generate image assets
+yourself (scaling the attached logo to 64 px height is allowed) · use fields the
 schema does not permit · guess the insert position · wait for interactive input ·
 post any text outside the templates below.
 
@@ -105,6 +114,16 @@ signature line.
 > This issue does not say which case study comes before the new entry. Please add
 > the name or id of that case study to this issue, and the automation will pick
 > it up on the next trigger.
+>
+> Automation: Add Case Study – kotlin-web-site
+
+**Logo-warning comment** (only when the build recorded logo warnings; copy only the lines that apply)
+
+> The case-study automation has warnings about the logo.
+>
+> Warnings:
+> - The logo may look bad on a dark background. Please attach a new logo to this issue and start the automation again.
+> - The attached logo was not 64 px in height. The automation scaled it, with the same proportions, to 64 px height.
 >
 > Automation: Add Case Study – kotlin-web-site
 
@@ -140,6 +159,7 @@ signature line.
 >
 > - Entries: `data/case-studies/case-studies.yml` (one per entry: position after <predecessor>)
 > - Gates: schema check / lint — pass locally
+> - Logo warnings: <"may look bad on a dark background" and/or "scaled to 64 px height", or "none">
 > - Screenshots: see the attachments on <issue URL>
 > - The rules the entry follows: `.ai/skills/add-case-study/add-case-study.md`
 >

@@ -24,7 +24,8 @@ Claude-specific notes:
 
 - Read the YouTrack issue with the YouTrack MCP tools: the issue, every comment, and the
   attachments. Download the SVG logo (and the PNG card preview, when it is attached) from
-  the issue attachments. Do not create or redraw an image yourself — the workflow forbids it.
+  the issue attachments. Do not create or redraw an image yourself — the workflow forbids
+  it, with one exception: scaling the attached logo to 64 px height.
 - Apply the input rules from the workflow: `KMP` in the issue means the type `multiplatform`
   and, without explicit platforms, `android` and `ios`; `CMP` means `compose-multiplatform`;
   when the issue does not give the id, make it from the company name in kebab-case.
@@ -36,5 +37,11 @@ Claude-specific notes:
 - The workflow says "Do not wait for interactive input": if a gate check fails, report the
   problem and stop. Do not make a branch and do not change any file. When the issue does
   not give the insert position, post a comment on the issue (YouTrack MCP) and ask for it.
+- The branch and its PR can already exist (a re-run): check out the branch, add new
+  commits, and do not open a second PR.
+- When the logo does not work on a dark background, or the workflow scaled it to 64 px
+  height, put the warning into the PR description and post it as a comment on the issue
+  (YouTrack MCP). The dark-background comment asks for a new logo and a re-run. Never add
+  `alternateLogo`.
 - At the commit step, follow the repository rules from `CLAUDE.md` for LLM-written commit
   messages and PR text, and add the Claude co-author line the session rules require.

@@ -47,13 +47,16 @@ Some input items are not necessary for every case study. If an item is not avail
 
 The build covers every case study in the issue.
 
-7. Update the local `master` from the remote. Make a new branch from `master`. Give the branch this name: `ktl-XXXX-add-<company-name>-case-study`. When the issue holds more than one case study, use the name `ktl-XXXX-add-case-studies`. `XXXX` is the YouTrack issue number.
-8. Download the SVG logo file from the issue attachments. The attachment can have a different name. Put the file in `public/images/case-studies/`. Give the file this name: `<company-name>-logo.svg`.
+7. Update the local `master` from the remote. Make a new branch from `master`. Give the branch this name: `ktl-XXXX-add-<company-name>-case-study`. When the issue holds more than one case study, use the name `ktl-XXXX-add-case-studies`. `XXXX` is the YouTrack issue number. The branch can already exist, and a PR for it can already be open: this happens when the automation runs again. In that case, do not make a new branch and do not open a second PR. Check out the existing branch and add your changes as new commits on it.
+8. Download the SVG logo file from the issue attachments. The attachment can have a different name. Put the file in `public/images/case-studies/`. Give the file this name: `<company-name>-logo.svg`. Then check the logo:
+    - When the logo is not 64 px in height, scale it, with the same proportions, to a height of 64 px. Record a logo warning about the scaling.
+    - When the logo does not work on a dark background, record a logo warning about it. Do not add `alternateLogo`.
+    - Give the recorded warnings in step 16: put them into the PR description and into a comment on the issue. The dark-background warning must ask the user to attach a new logo and to run the workflow again.
 9. Download the PNG card image preview from the issue attachments, if it is available. Put the file in `public/images/case-studies/`. Give the file this name: `<company-name>-card-preview.png`. Put a carousel logo in `public/images/case-studies/carousel/`.
 10. Add one new entry to the `items` list in `data/case-studies/case-studies.yml`. Put the new entry after the case study that the input names. Keep the `#---…` divider comments between the entries. Follow `data/schemas/case-studies.json` and the example file `data/case-studies/_case-study.example.yaml`.
 11. Use these field rules:
     - `logo` is a list of paths. The list has a maximum of two items.
-    - Add `alternateLogo` when the logo does not work on a dark background.
+    - Do not use `alternateLogo`. A logo that does not work on a dark background gives a warning, not a second logo file (step 8).
     - For an external story, set `isExternal: true` and give the absolute `link`. Use `linkText` for different link text.
     - For an internal story, set `link: /case-studies/<id>/`. The link must end with a slash.
     - `media` has two forms: `type: youtube` with `videoId`, or `type: image` with `path`. For `type: image`, use the path of the card image preview: `/images/case-studies/<company-name>-card-preview.png`.
@@ -69,7 +72,7 @@ The build covers every case study in the issue.
     - Save the PNG as `<company-name>-screenshot.png` in the repository root. Do not commit the PNG.
     - When the case study is in the carousel, also capture the card on the home page.
 15. Commit the change. Use this style: `chore(ktl-XXXX): add <company> case study`. When the issue holds more than one case study, use `chore(ktl-XXXX): add case studies`. Follow the repository rules for LLM-written commit messages, comments, and PR text.
-16. Push the branch. Open a PR to `master`. Attach the screenshot PNG to the PR description. A CLI cannot upload the PNG: when a CLI opens the PR, report the PNG path and let the user attach the file.
+16. Push the branch. Open a PR to `master`. When a PR is already open, do not open a second PR. Put the logo warnings into the PR description. Attach the screenshot PNG to the PR description. A CLI cannot upload the PNG: when a CLI opens the PR, report the PNG path and let the user attach the file. When the build recorded logo warnings, post them as a comment on the issue. The dark-background warning must ask the user to attach a new logo and to run the workflow again.
 17. Stop. A human does the review and the merge.
 
 ## Never
@@ -78,7 +81,7 @@ The build covers every case study in the issue.
 - Do not push to `master`.
 - Do not change other entries in `case-studies.yml`.
 - Do not use fields that the schema does not permit.
-- Do not create an image asset yourself. If the issue attachments do not have the logo file, report this and stop. The screenshot in step 14 is the only exception: it shows the result, it is not an asset.
+- Do not create an image asset yourself. If the issue attachments do not have the logo file, report this and stop. Two exceptions: you may scale the attached logo to 64 px height (step 8), and you may make the screenshot (step 14).
 - Do not wait for interactive input.
 - Do not guess the insert position of the new entry. Ask for it in a comment on the issue.
 - Do not open a PR when a gate does not pass.
