@@ -15,3 +15,38 @@ Considering described above, it is not possible to see a new project or build co
 To overcome this without merging, follow the next workaround.
 Set your branch as a default one for the VCS root in versioned settings on the TeamCity configuration.
 It is essential to keep your branch up to date with the master branch to avoid losing any configuration changes from it.
+## Publish npm packages
+
+TeamCity builds each package once and publishes its tarball to the JetBrains
+registry. It dispatches `publish-npm.yml` on `JetBrains/kotlin-web-site` at
+`master` with the package name, exact version, SHA-512 integrity and distribution
+tag. The default `env.NPM_DIST_TAG` is `latest` for `@jetbrains/kotlin-web-site-ui`
+and `alpha` for `kotlin-playground`. For UI releases this replaces
+`PACKAGE_PUBLISH_CLI`. Use a new version for each release.
+
+### One-time setup
+
+1. Merge the workflow into `master`. In GitHub, restrict the `npm` environment
+   to the `master` branch and add the environment secret `SPACE_NPM_READ_TOKEN`
+   with read access to the Kotlin Website Team npm registry.
+2. In each package's npmjs.com settings, add a GitHub Actions trusted publisher
+   for owner `JetBrains`, repository `kotlin-web-site`, workflow filename
+   `publish-npm.yml` and environment `npm`. Allow `npm publish`.
+   See https://docs.npmjs.com/trusted-publishers/.
+3. In TeamCity, keep `env.KED_NPM_TOKEN_SPACE` for the JetBrains registry.
+   Set the password parameter `kotlin.npm.github.dispatch.token` to a GitHub
+   credential with Actions write permission on `JetBrains/kotlin-web-site`.
+   Restrict both builds to trusted revisions and release operators.
+
+GitHub checks the downloaded tarball against the TeamCity inputs and publishes
+it without running package scripts. Public npm authentication uses OIDC.
+Provenance is disabled because the GitHub workflow transfers an archive built
+by TeamCity from a different source repository.
+
+### Verify or retry a release
+
+A successful TeamCity dispatch only confirms that GitHub accepted the run.
+Follow the run URL in the build log to check publication. If dispatch failed,
+check GitHub for an existing run before manually running `publish-npm.yml` on
+`master` with the logged workflow inputs. If only the GitHub job failed, rerun
+that job after correcting the cause. Reuse the staged version in both cases.

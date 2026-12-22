@@ -1,0 +1,73 @@
+name: Publish npm package
+run-name: Publish ${{ inputs.package }}@${{ inputs.version }} (${{ inputs.tag }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package staged by TeamCity
+        type: choice
+        options:
+          - '@jetbrains/kotlin-web-site-ui'
+          - kotlin-playground
+        required: true
+      version:
+        description: Exact package version
+        type: string
+        required: true
+      integrity:
+        description: SHA-512 integrity from npm pack
+        type: string
+        required: true
+      tag:
+        description: npm distribution tag
+        type: string
+        required: true
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'JetBrains/kotlin-web-site' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 10
+    env:
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ inputs.version }}
+      INTEGRITY: ${{ inputs.integrity }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Fetch the exact package from JetBrains
+        env:
+          SPACE_NPM_READ_TOKEN: ${{ secrets.SPACE_NPM_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$PACKAGE" == '@jetbrains/kotlin-web-site-ui' || "$PACKAGE" == 'kotlin-playground' ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          [[ "$TAG" =~ ^[a-zA-Z][a-zA-Z0-9._-]*$ ]]
+          test -n "$SPACE_NPM_READ_TOKEN"
+          trap 'rm -f .npmrc' EXIT
+          echo '//packages.jetbrains.team/npm/p/kotlin-website-team/npm/:_authToken=${SPACE_NPM_READ_TOKEN}' > .npmrc
+          npm pack "$PACKAGE@$VERSION" --ignore-scripts --registry=https://packages.jetbrains.team/npm/p/kotlin-website-team/npm/
+          mv ./*.tgz release.tgz
+
+      - name: Verify TeamCity archive and package identity
+        run: |
+          set -euo pipefail
+          test "sha512-$(openssl dgst -sha512 -binary release.tgz | openssl base64 -A)" = "$INTEGRITY"
+          tar -xOzf release.tgz package/package.json | jq -e '
+            .name == env.PACKAGE and .version == env.VERSION and
+            (.publishConfig.registry == null or .publishConfig.registry == "https://registry.npmjs.org/")
+          '
+
+      - name: Publish to npmjs.org with OIDC
+        run: |
+          npm publish ./release.tgz --ignore-scripts --access public --tag "$TAG" \
+            --registry=https://registry.npmjs.org/ --provenance=false

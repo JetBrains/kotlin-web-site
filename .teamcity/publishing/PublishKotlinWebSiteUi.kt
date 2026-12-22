@@ -9,7 +9,7 @@ object PublishKotlinWebSiteUi : BuildType({
   name = "GH NPM Publish Kotlin web site UI to npm"
 
   params {
-    param("PACKAGE_PUBLISH_CLI", "")
+    param("env.NPM_DIST_TAG", "latest")
   }
 
   vcs {
@@ -22,6 +22,7 @@ object PublishKotlinWebSiteUi : BuildType({
       name = "Build assets"
       scriptContent = """
         set -e
+        unset GITHUB_DISPATCH_TOKEN SPACE_NPM_TOKEN
         export NODE_OPTIONS=--max_old_space_size=8192
 
         yarn install --frozen-lockfile
@@ -30,17 +31,7 @@ object PublishKotlinWebSiteUi : BuildType({
       dockerImage = "node:18-alpine"
       dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
     }
-    script {
-      name = "Publish to npm"
-      scriptContent = """
-        set -e
-        echo '$NPM_REGISTRY:_authToken=${'$'}{SPACE_NPM_TOKEN}' > ~/.npmrc
-
-        npm publish --verbose --registry=https:$NPM_REGISTRY %PACKAGE_PUBLISH_CLI%
-      """.trimIndent()
-      dockerImage = "node:18-alpine"
-      dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
-    }
+    publishPackage("@jetbrains/kotlin-web-site-ui")
   }
 
   requirements {
