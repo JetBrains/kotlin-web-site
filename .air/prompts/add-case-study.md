@@ -29,7 +29,7 @@ automation rules below; where they conflict with the skill, this file wins.
    the whole run. The gate passes only when all of these hold:
    - the issue gives the company name, the type, and the description — the id
      can be missing, the automation makes it from the company name in kebab-case;
-   - the attachments include one SVG logo file;
+   - the attachments include one logo file — when it is not an SVG file, do not stop: record a warning and continue;
    - no entry in `data/case-studies/case-studies.yml` uses the same id;
    - the issue gives the insert position: the name or id of the case study that
      comes before the new entry.
@@ -45,12 +45,16 @@ automation rules below; where they conflict with the skill, this file wins.
    when the issue holds more than one case study) — but when that branch already
    exists (a re-run), check it out and add the work as new commits on it; when
    its PR is already open, do not open a second PR. Do the file work per case
-   study — download the SVG logo as `<company-name>-logo.svg` and, when attached,
-   the PNG card preview as `<company-name>-card-preview.png` and a carousel logo,
-   all into `public/images/case-studies/` (carousel logo into `carousel/`); check
-   each logo per the skill (step 8): when it is not 64 px in height, scale it with
-   the same proportions to 64 px and record a logo warning; when it does not work
-   on a dark background, record a logo warning and never add `alternateLogo`; add
+   study — download the logo as `<company-name>-logo.svg` (and, when the issue
+   has a second logo file with an explicit note for `alternateLogo`, that file
+   as `<company-name>-alternate-logo.svg`) and, when attached, the PNG card
+   preview as `<company-name>-card-preview.png`, all logo and preview files into
+   `public/images/case-studies/` with no subfolders; check each attachment per
+   the skill (steps 8–9): when the logo is not an SVG file or the preview is not
+   a PNG file, record a warning; when the logo is not 64 px in height, scale it
+   with the same proportions to 64 px and record a warning; when the logo does
+   not work on a dark background and no `alternateLogo` file is given, record a
+   warning; add
    one entry per case study, each after its predecessor the input names, keeping
    the divider comments; check every entry against the schema; run
    `npm run lint`; make the screenshot of each new card per the skill (step 14):
@@ -59,10 +63,12 @@ automation rules below; where they conflict with the skill, this file wins.
    the repository's commit rules apply.
 4. **Deliver.** Push the branch — new commits on the existing branch when a re-run
    finds it, no second PR when its PR is already open. Open a **draft** PR to
-   `master` with the template body below. Attach the screenshot PNGs to the issue
-   with the YouTrack MCP: a CLI cannot put an image into the PR description. Post
-   the **summary comment** on the issue. Post the **logo-warning comment** when
-   the build recorded logo warnings. Leave the state In Progress — merging is a
+   `master` with the template body below. Attach the screenshots to the issue and
+   the PR: use the YouTrack MCP attachment tool when it can upload the PNGs; when
+   no upload tool is available, convert each PNG to base64 and insert it through
+   an SVG (a base64 data URI) in the PR description and in the summary comment.
+   Post the **summary comment** on the issue. Post the **warning comment** when
+   the build recorded warnings. Leave the state In Progress — merging is a
    human's job.
 5. **On failure** (gate runs fail, environment blocks you, anything
    unrecoverable): post the **failure comment**, set the state back to **Open**,
@@ -117,13 +123,15 @@ signature line.
 >
 > Automation: Add Case Study – kotlin-web-site
 
-**Logo-warning comment** (only when the build recorded logo warnings; copy only the lines that apply)
+**Warning comment** (only when the build recorded warnings; copy only the lines that apply)
 
-> The case-study automation has warnings about the logo.
+> The case-study automation has warnings about the attached files.
 >
 > Warnings:
 > - The logo may look bad on a dark background. Please attach a new logo to this issue and start the automation again.
 > - The attached logo was not 64 px in height. The automation scaled it, with the same proportions, to 64 px height.
+> - The attached logo is not an SVG file.
+> - The attached card preview is not a PNG file.
 >
 > Automation: Add Case Study – kotlin-web-site
 
@@ -134,7 +142,7 @@ signature line.
 > Entries: <one line per case study: **<company name>** (`<id>`) · Position: after <predecessor name or id>>
 > Files: `case-studies.yml` entry, logo, <card preview and carousel logo, or "logo only">
 > Gates: schema check / lint — pass
-> Screenshots: attached to this issue
+> Screenshots: <attached to this issue, or embedded in this comment as base64 SVG>
 >
 > Branch: `<branch name>` · Draft PR: <PR URL>
 >
@@ -159,7 +167,7 @@ signature line.
 >
 > - Entries: `data/case-studies/case-studies.yml` (one per entry: position after <predecessor>)
 > - Gates: schema check / lint — pass locally
-> - Logo warnings: <"may look bad on a dark background" and/or "scaled to 64 px height", or "none">
+> - Warnings: <"may look bad on a dark background" and/or "scaled to 64 px height" and/or "logo is not SVG" and/or "preview is not PNG", or "none">
 > - Screenshots: see the attachments on <issue URL>
 > - The rules the entry follows: `.ai/skills/add-case-study/add-case-study.md`
 >

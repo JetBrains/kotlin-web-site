@@ -31,17 +31,19 @@ Claude-specific notes:
   when the issue does not give the id, make it from the company name in kebab-case.
 - One issue can hold data for several case studies. Apply the gate and the build to each
   of them, with one branch, one commit, and one PR for the issue.
-- The screenshot step: make the PNG with a Playwright script per the workflow. A CLI
-  cannot upload a PNG into a PR description on GitHub. Save the PNG, report its path,
-  and let the user attach it to the PR.
+- The screenshot step: make the PNG with a Playwright script per the workflow. To attach
+  it, use an upload tool when one is available (the YouTrack MCP); when it is not, convert
+  the PNG to base64 and insert it through an SVG (a base64 data URI) in the PR description
+  and in the issue comment.
 - The workflow says "Do not wait for interactive input": if a gate check fails, report the
   problem and stop. Do not make a branch and do not change any file. When the issue does
   not give the insert position, post a comment on the issue (YouTrack MCP) and ask for it.
 - The branch and its PR can already exist (a re-run): check out the branch, add new
   commits, and do not open a second PR.
-- When the logo does not work on a dark background, or the workflow scaled it to 64 px
-  height, put the warning into the PR description and post it as a comment on the issue
-  (YouTrack MCP). The dark-background comment asks for a new logo and a re-run. Never add
-  `alternateLogo`.
+- When the logo does not work on a dark background (and no `alternateLogo` file is given),
+  or the workflow scaled it to 64 px height, or the logo is not SVG, or the preview is not
+  PNG, put the warning into the PR description and post it as a comment on the issue
+  (YouTrack MCP). The dark-background comment asks for a new logo and a re-run. Add
+  `alternateLogo` only when the issue has a second logo file with an explicit note for it.
 - At the commit step, follow the repository rules from `CLAUDE.md` for LLM-written commit
   messages and PR text, and add the Claude co-author line the session rules require.
