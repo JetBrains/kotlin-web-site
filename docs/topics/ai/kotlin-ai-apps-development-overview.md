@@ -14,7 +14,7 @@ and production‑ready features out of the box.
 
 > Koog is no longer receiving new features. Its core concepts are evolving in [Spring AI Agent](https://github.com/spring-projects-experimental/spring-ai-agent), an experimental
 > Spring project with a stable release planned for May 2027.
-> 
+>
 > The transition doesn't affect existing Koog projects. Koog v1 remains available on Maven Central under the Apache 2.0 license.
 > For more information about the transition and its implications for existing Koog projects, see
 > [What Spring AI Agent means for Koog users](https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/).
