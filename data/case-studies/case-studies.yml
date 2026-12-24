@@ -411,6 +411,7 @@ items:
     platforms:
       - android
       - ios
+      - desktop
       - compose-multiplatform
     isExternal: true
     link: https://www.tunjid.com/articles/a-heron-app-6b29278617aa576b25c7bb1e
