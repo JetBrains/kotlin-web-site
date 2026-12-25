@@ -32,6 +32,7 @@ project {
     tests.TestsProject,
     documentation.DocumentationProject,
     landings.LandingPagesProject,
+    libraries.LibrariesProject,
   ).also {
     it.forEach { subProject(it) }
   }
