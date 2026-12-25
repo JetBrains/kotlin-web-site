@@ -1,4 +1,5 @@
 [//]: # (title: Combine collections)
+<web-summary>Learn how to add and remove elements, merge collections, and find intersections and differences between Kotlin collections.</web-summary>
 
 Kotlin provides operators and functions for adding and removing collection elements and combining collections. These
 operations return a new read-only collection, leaving the original collections unchanged.

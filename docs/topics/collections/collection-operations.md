@@ -1,4 +1,5 @@
 [//]: # (title: Collection operations overview)
+<web-summary>Learn about operations on Kotlin collections, including member and extension functions, common operations, and write operations.</web-summary>
 
 The Kotlin standard library offers a broad variety of functions for performing operations on collections. This includes
 simple operations, such as reading or adding elements, as well as more complex ones, such as search, sorting, filtering,

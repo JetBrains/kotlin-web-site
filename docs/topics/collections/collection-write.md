@@ -1,4 +1,5 @@
 [//]: # (title: Change collections)
+<web-summary>Learn how to add, remove, update, and reorder elements in Kotlin mutable collections, and how to change collections while iterating.</web-summary>
 
 [Mutable collections](collections-overview.md#read-only-and-mutable-collections) support operations for changing the collection contents, for example, adding or removing elements.
 This page describes operations available for all implementations of `MutableCollection`, alongside the index-based operations

@@ -1,4 +1,5 @@
 [//]: # (title: Group collections)
+<web-summary>Learn how to group Kotlin collection elements, and how to apply operations to each group.</web-summary>
 
 The Kotlin standard library provides extension functions for grouping collection elements.
 The basic function [`groupBy()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/group-by.html) takes a
