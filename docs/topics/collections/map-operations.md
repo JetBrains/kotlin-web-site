@@ -109,6 +109,96 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
+## Sort
+
+Unlike lists and sets, maps contain key-value associations. Therefore, to sort a map, first decide whether you want to order
+its keys, values, or complete entries:
+
+* To obtain an ordered list of keys, use `map.keys`.
+* To obtain an ordered list of values, use `map.values`.
+* To order key-value associations keeping keys and values together, use `map.entries`.
+
+```kotlin
+fun main() { 
+//sampleStart
+    val prices = mapOf(
+        "Orange" to 3,
+        "Apple" to 2,
+        "Banana" to 1
+    )
+
+    val byKey = prices.entries.sortedBy { it.key }
+    println(byKey.map { it.key to it.value })
+    // [(Apple, 2), (Banana, 1), (Orange, 3)]
+
+    val byValue = prices.entries.sortedBy { it.value }
+    println(byValue.map { it.key to it.value })
+    // [(Banana, 1), (Apple, 2), (Orange, 3)]
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+These operations return a `List<Map.Entry<K, V>>`. Each entry still contains both its key and its corresponding value.
+
+To keep map operations, convert the ordered entries back into a map using the [`associate()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/associate.html) function.
+The resulting map iterates over its entries in the order provided to `associate()`:
+
+```kotlin
+fun main() { 
+//sampleStart
+    val prices = mapOf(
+        "Orange" to 3,
+        "Apple" to 2,
+        "Banana" to 1
+    )
+
+    val byPrice = prices.entries
+        .sortedBy { it.value }
+        .associate { it.key to it.value }
+
+    println(byPrice)
+    // {Banana=1, Apple=2, Orange=3}
+
+    println(byPrice["Apple"])
+    // 2
+
+    println(prices)
+    // {Orange=3, Apple=2, Banana=1}
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+If multiple entries have the same value, you can use their keys as a secondary sorting criterion:
+
+```kotlin
+fun main() {
+//sampleStart
+    val prices = mapOf(
+        "Orange" to 3,
+        "Banana" to 2,
+        "Apple" to 2
+    )
+
+    val sorted = prices.entries
+        .sortedWith(
+            compareBy<Map.Entry<String, Int>> { it.value }
+                .thenBy { it.key }
+        )
+        .associate { it.key to it.value }
+
+    println(sorted)
+    // {Apple=2, Banana=2, Orange=3}
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+> On Kotlin/JVM, you can also use the [`toSortedMap()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/to-sorted-map.html) function to obtain a map that maintains its keys in sorted order.
+> 
+{style="tip"}
+
 ## Plus and minus operators
 
 Due to the key access to elements, [`plus`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/plus.html) (`+`) and [`minus`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/minus.html)

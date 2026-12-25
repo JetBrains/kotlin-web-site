@@ -1,34 +1,66 @@
 [//]: # (title: Order collections)
 <web-summary>Learn how to sort Kotlin collections in different orders, and how to check if a collection is sorted.</web-summary>
 
-The order of elements is an important aspect of certain collection types.
-For example, two lists of the same elements are not equal if their elements are ordered differently. 
+The order of elements is an important when you work with lists and sets. For example, two lists containing the same elements
+aren't equal if their elements are ordered differently. Unlike lists and sets, maps don't support sorting operations directly.
+Learn how to sort a map in [Sort](map-operations.md#sort).
 
-In Kotlin, the orders of objects can be defined in several ways.
+Kotlin provides the following ways to order collection elements:
 
-First, there is _natural_ order. It is defined for implementations of the [`Comparable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-comparable/index.html)
-interface. Natural order is used for sorting them when no other order is specified.
+* Sort elements according to their [natural order](#natural-order).
+* Sort elements according to [custom criteria](#custom-order).
+* [Reverse the existing order of elements.](#reverse-order)
+* Shuffle elements [randomly](#random-order).
 
-Most built-in types are comparable:
+> This page describes sorting functions that apply to [read-only](collections-overview.md#read-only-and-mutable-collections) collections.
+> To learn about functions for sorting [mutable](collections-overview.md#read-only-and-mutable-collections) collections in place, see [Reorder elements](collection-write.md#reorder-elements).
+> 
+{style="note"}
 
-* Numeric types use the traditional numerical order: `1` is greater than `0`; `-3.4f` is greater than `-5f`, and so on.
-* `Char` and `String` use the [lexicographical order](https://en.wikipedia.org/wiki/Lexicographical_order): `b` is greater
-   than `a`; `world` is greater than `hello`.
+## Natural order
 
-To define a natural order for a user-defined type, make the type an implementer of `Comparable`.
-This requires implementing the `compareTo()` function. `compareTo()` must take another object of the same type as an argument
-and return an integer value showing which object is greater:
+A type has a _natural order_ if it implements the  [`Comparable`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-comparable/index.html) interface. The natural order determines how values
+are compared when you don't specify a different ordering rule.
 
-* Positive values show that the receiver object is greater.
-* Negative values show that it's less than the argument.
-* Zero shows that the objects are equal.
+Most built-in types have natural order:
 
-Below is a class for ordering versions that consist of the major and the minor part.
+* Numeric types follow numerical order: `1` is greater than `0`, and `-3.4f` is greater than `-5f`.
+* [`Char`](characters.md) and [`String`](strings.md) use the sequence of UTF-16 code units.
+
+To sort collections of comparable elements, use the following functions:
+
+* [`sorted()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted.html) sorts elements in ascending order.
+* [`sortedDescending()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-descending.html) sorts elements in descending order.
+
+```kotlin
+fun main() {
+//sampleStart
+    val numbers = listOf(2, 4, 1, 3)
+
+    println("Sorted ascending: ${numbers.sorted()}")
+    // Sorted ascending: [1, 2, 3, 4]
+    println("Sorted descending: ${numbers.sortedDescending()}")
+    // Sorted descending: [4, 3, 2, 1]
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+To define a natural order for a user-defined type, implement the `Comparable<T>` interface and override its [`compareTo()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/compare-to.html)
+function. The result determines the order of the objects:
+
+* Positive values place the receiver after the value.
+* Negative values place the receiver before the value.
+* Zero shows that both value don't precede the other according to the comparison. It doesn't necessarily mean that the two
+  objects are equal according to `equals()`.
+
+For example, consider a version number represented by its major and minor components. To compare versions, compare their
+major components first. If they are equal, compare their minor components:
 
 ```kotlin
 class Version(val major: Int, val minor: Int): Comparable<Version> {
     override fun compareTo(other: Version): Int = when {
-        this.major != other.major -> this.major compareTo other.major // compareTo() in the infix form 
+        this.major != other.major -> this.major compareTo other.major
         this.minor != other.minor -> this.minor compareTo other.minor
         else -> 0
     }
@@ -36,133 +68,202 @@ class Version(val major: Int, val minor: Int): Comparable<Version> {
 
 fun main() {    
     println(Version(1, 2) > Version(1, 3))
+    // false
     println(Version(2, 0) > Version(1, 5))
+    // true
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.6"}
+{kotlin-runnable="true"}
 
-_Custom_ orders let you sort instances of any type in a way you like.
-Particularly, you can define an order for non-comparable objects or define an order other than natural for a comparable type.
-To define a custom order for a type, create a [`Comparator`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-comparator/index.html) for it.
-`Comparator` contains the `compare()` function: it takes two instances of a class and returns the integer result of the comparison between them.
-The result is interpreted in the same way as the result of a `compareTo()` as is described above. 
+## Custom order
+
+A _custom order_ lets you set the rules for sorting instances of any types.
+
+### Sort by selected values
+
+Use the [`sortedBy()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-by.html) and [`sortedByDescending()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-by-descending.html) functions to sort collections by a selected values.
+They take a selector function that maps collection elements to `Comparable` values and sort the collection in natural
+order of those values.
+
+For example, you can sort strings by their length or by their last character:
 
 ```kotlin
 fun main() {
 //sampleStart
-    val lengthComparator = Comparator { str1: String, str2: String -> str1.length - str2.length }
-    println(listOf("aaa", "bb", "c").sortedWith(lengthComparator))
+    val numbers = listOf("one", "two", "three", "four")
+
+    println(numbers.sortedBy { it.length })
+    // [one, two, four, three]
+
+    println(numbers.sortedByDescending { it.last() })
+    // [four, two, one, three]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-Having the `lengthComparator`, you are able to arrange strings by their length instead of the default lexicographical order.
+These sorting operations are stable. This means, when two elements compare as equal, their relative order from the
+original iteration is preserved. If a selector returns nullable values, `null` precedes non-null values in
+ascending order and follows them in descending order.
 
-A shorter way to define a `Comparator` is the [`compareBy()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.comparisons/compare-by.html)
-function from the standard library. `compareBy()` takes a lambda function that produces a `Comparable` value from an instance
-and defines the custom order as the natural order of the produced values.
+### Sort with comparators
 
-With `compareBy()`, the length comparator from the example above looks like this:
+To have more control over how elements comparison, use a [`Comparator`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-comparator/index.html). It allows you to define an external ordering
+rule for values. You can also create different comparators for the same type.
+
+`Comparator` contains the `compare()` function that takes two instances and returns the integer result of the comparison
+between them. As with `compareTo()`, the sign of the result determines the relative order.
+
+To sort a collection with a comparator, call the [`sortedWith()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-with.html) extension function passing in your `Comparator`.
+For example, the following comparator orders strings by their length:
+
+```kotlin
+fun main() {
+//sampleStart
+    val words = listOf("taco", "cheese", "pizza")
+
+    val lengthComparator = Comparator<String> { first, second ->
+        first.length.compareTo(second.length)
+    }
+
+    println(words.sortedWith(lengthComparator))
+    // [taco, pizza, cheese]
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+A shorter way to define a `Comparator` is the [`compareBy()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.comparisons/compare-by.html) function from the Kotlin standard library. It takes a lambda
+function that produces a `Comparable` value from an instance and defines the custom order as the natural order of the produced values.
+
+The `compareBy()` function changes the length comparator from the example the following way:
 
 ```kotlin
 fun main() {
 //sampleStart    
-    println(listOf("aaa", "bb", "c").sortedWith(compareBy { it.length }))
+   val words = listOf("taco", "cheese", "pizza")
+   val lengthComparator = compareBy<String> { it.length }
+
+   println(words.sortedWith(lengthComparator))
+   // [taco, pizza, cheese]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-You can also define an order based on multiple criteria.
-For example, to sort strings by their length and alphabetically when the lengths are equal, you can write:
+### Sort by multiple criteria
+
+You can also define an order based on multiple criteria. It helps when a single sorting criterion produces equal results
+for multiple elements.
+
+For example, to sort strings by their length first and by their natural order second, compare the lengths and compare the
+strings themselves only when the lengths are equal:
 
 ```kotlin
 fun main() {
 //sampleStart
-    val sortedStrings = listOf("aaa", "bb", "c", "b", "a", "aa", "ccc")
-        .sortedWith { a, b -> 
-           when (val compareLengths = a.length.compareTo(b.length)) {
-             0 -> a.compareTo(b)
-             else -> compareLengths
-           }
-         }
+    val words = listOf("taco", "cat", "goat", "cheese", "pizza")
+    val sorted = words.sortedWith { first, second ->
+        when (val byLength = first.length.compareTo(second.length)) {
+            0 -> first.compareTo(second)
+            else -> byLength
+        }
+    }
 
-    println(sortedStrings)
-    // [a, b, c, aa, bb, aaa, ccc]
+    println(sorted)
+    // [cat, goat, taco, pizza, cheese]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-Since sorting by multiple criteria is a common scenario, the Kotlin standard library provides the [`.thenBy()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.comparisons/then-by.html) function that you can use to add a secondary sorting rule.
-
-For example, you can combine `compareBy()` with `.thenBy()` to sort strings by their length first and alphabetically second, just like in the previous example:
+To express the same rule more concisely, use the [`thenBy()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.comparisons/then-by.html) function. The comparator evaluates criteria in the order
+in which you specify them. It uses the next criterion only if the previous one compares the two elements as equal:
 
 ```kotlin
 fun main() {
 //sampleStart
-    val sortedStrings = listOf("aaa", "bb", "c", "b", "a", "aa", "ccc")
-        .sortedWith(compareBy<String> { it.length }.thenBy { it })
+    val words = listOf("taco", "cat", "goat", "cheese", "pizza")
 
-    println(sortedStrings)
-    // [a, b, c, aa, bb, aaa, ccc]
+    val sorted = words.sortedWith(
+        compareBy<String> { it.length }
+            .thenBy { it }
+    )
+
+    println(sorted)
+    // [cat, goat, taco, pizza, cheese]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-The Kotlin collections package provides functions for sorting collections in natural, custom, and even random orders.
-On this page, we'll describe sorting functions that apply to [read-only](collections-overview.md#read-only-and-mutable-collections) collections.
-These functions return their result as a new collection containing the elements of the original collection in the requested order.
-To learn about functions for sorting [mutable](collections-overview.md#read-only-and-mutable-collections) collections in place, see [Reorder elements](collection-write.md#reorder-elements).
+## Reverse order
 
-## Natural order
+To reverse a collection means to arrange its elements in the opposite of their existing iteration order.
+For that, Kotlin provides the [`reversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reversed.html) and [`asReversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/as-reversed.html) functions.
 
-The basic functions [`.sorted()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted.html) and [`.sortedDescending()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-descending.html)
-return elements of a collection sorted into ascending and descending sequence according to their natural order.
-These functions apply to collections of `Comparable` elements.
+The [`reversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reversed.html) function returns a list with the original elements in reverse order. If you change the original
+collection later, it doesn't affect the previously obtained results:
 
 ```kotlin
 fun main() {
 //sampleStart
-    val numbers = listOf("one", "two", "three", "four")
+    val numbers = mutableListOf("one", "two", "three")
+    println(numbers.reversed())
+    // [three, two, one]
 
-    println("Sorted ascending: ${numbers.sorted()}")
-    println("Sorted descending: ${numbers.sortedDescending()}")
+    numbers.add("four")
+    println(numbers.reversed())
+    // [four, three, two, one]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-## Custom orders
- 
-For sorting in custom orders or sorting non-comparable objects, there are the functions [`.sortedBy()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-by.html) and [`.sortedByDescending()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-by-descending.html).
-They take a selector function that maps collection elements to `Comparable` values and sort the collection in natural order of that values.
+The [`asReversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/as-reversed.html) function returns a view of list in reversed order. It doesn't create a new collection.
+If you change the original list, it affects the reversed view:
 
 ```kotlin
 fun main() {
 //sampleStart
-    val numbers = listOf("one", "two", "three", "four")
+    val numbers = mutableListOf("one", "two", "three")
+    val reversed = numbers.asReversed()
 
-    val sortedNumbers = numbers.sortedBy { it.length }
-    println("Sorted by length ascending: $sortedNumbers")
-    val sortedByLast = numbers.sortedByDescending { it.last() }
-    println("Sorted by the last letter descending: $sortedByLast")
+    println(reversed)
+    // [three, two, one]
+
+    numbers.add("four")
+    println(reversed)
+    // [four, three, two, one]
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-To define a custom order for the collection sorting, you can provide your own `Comparator`.
-To do this, call the [`.sortedWith()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-with.html) extension function passing in your `Comparator`.
-With this function, sorting strings by their length looks like this:
+> If you aren't sure about mutability or source of your collection, prefer using `reversed()` instead of `asReversed()`.
+> 
+{style="tip"}
 
+## Random order
+
+To sort collection elements in a random order, use the [`shuffled()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/shuffled.html) function. It returns a new list containing the
+original elements in a random order and doesn't modify the source collection.
 ```kotlin
 fun main() {
 //sampleStart
-    val numbers = listOf("one", "two", "three", "four")
-    println("Sorted by length ascending: ${numbers.sortedWith(compareBy { it.length })}")
+     val numbers = listOf("one", "two", "three", "four")
+     println(numbers.shuffled())
+//sampleEnd
+}
+```
+{kotlin-runnable="true"}
+
+You can also call the `shuffled()` function with a [`Random`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.random/-random/index.html) object to control the source of randomness:
+```kotlin
+fun main() {
+//sampleStart
+     val numbers = listOf("one", "two", "three", "four")
+     println(numbers.shuffled(Random(42)))
 //sampleEnd
 }
 ```
@@ -170,7 +271,7 @@ fun main() {
 
 ## Check sorted order
 
-You can use the following extension functions to check whether elements already follow a specified order:
+Use the following extension functions to check whether elements already follow a specified order:
 
 * [`.isSorted()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/is-sorted.html)
 * [`.isSortedDescending()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/is-sorted-descending.html)
@@ -178,25 +279,8 @@ You can use the following extension functions to check whether elements already 
 * [`.isSortedBy(selector)`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/is-sorted-by.html)
 * [`.isSortedByDescending(selector)`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/is-sorted-by-descending.html)
 
-These extension functions return `true` if the elements are in the specified order or if there are fewer than two elements.
-They return `false` and stop checking as soon as they find an out-of-order pair.
-
-For collections without a guaranteed iteration order, such as `HashSet`, the result may vary across calls.
-The same applies to sequences that don't produce elements in a consistent order.
-To get the same result across calls, use these functions only on collections with a guaranteed iteration order, such as `List`.
-
-When checking `Double` and `Float` values, these functions treat `NaN` as greater than any other value and `-0.0` as less than `0.0`.
-Additionally, the `.isSortedBy()` and `.isSortedByDescending()` functions treat `null` selector results as less than any non-null value.
-
-When you call these functions on a sequence, the operation is terminal.
-It consumes the sequence to produce a `Boolean` value instead of returning another sequence.
-
-> These sorted-order functions are also available for arrays, primitive arrays, and unsigned arrays.
-> Unsigned arrays and operations on them are [Experimental](components-stability.md#stability-levels-explained) and require opt-in with the `@ExperimentalUnsignedTypes` annotation.
-> 
-{style="note"}
-
-Here's an example of checking sorted order with the `.isSorted()` and `.isSortedBy()` functions:
+These functions examine elements in their iteration order and return `true` if every adjacent pair follows the specified
+ordering rule. The check stops and returns `false` when it encounters a pair in the wrong order:
 
 ```kotlin
 data class User(val name: String, val age: Int)
@@ -222,69 +306,20 @@ fun main() {
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="2.4"}
-
-## Reverse order
-
-You can retrieve the collection in the reversed order using the [`.reversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reversed.html) function. 
-
-```kotlin
-fun main() {
-//sampleStart
-    val numbers = listOf("one", "two", "three", "four")
-    println(numbers.reversed())
-//sampleEnd
-}
-```
 {kotlin-runnable="true"}
 
-The `.reversed()` extension function returns a new collection with the copies of the elements.
-So, if you change the original collection later, this won't affect the previously obtained results of `.reversed()`.
+When checking the sorted order, consider the following behavior:
 
-Another reversing function - [`.asReversed()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/as-reversed.html)
-- returns a reversed view of the same collection instance, so it may be more lightweight and preferable than `.reversed()`
-if the original list is not going to change. 
+* The result depends on the iteration order. To get the same result across calls, use these functions only on collections
+  with a guaranteed iteration order, such as `List`. The result isn't guaranteed to remain consistent across iterations for collections
+  without a guaranteed iteration order, such as `HashSet`, or sequences that don't produce elements in a consistent order.
+* For `Double` and `Float` values, `NaN` is greater than any other value, and `-0.0` is less than `0.0`.
+* For nullable selectors,  the `.isSortedBy()` and `.isSortedByDescending()` functions treat `null` as ordered before
+  the non-null values.
+* For sequences, the operation is terminal. It consumes the sequence to produce a `Boolean` value instead of returning
+  another sequence.
 
-```kotlin
-fun main() {
-//sampleStart
-    val numbers = listOf("one", "two", "three", "four")
-    val reversedNumbers = numbers.asReversed()
-    println(reversedNumbers)
-//sampleEnd
-}
-```
-{kotlin-runnable="true"}
-
-If the original list is mutable, all its changes reflect in its reversed views and vice versa.
-
-```kotlin
-fun main() {
-//sampleStart
-    val numbers = mutableListOf("one", "two", "three", "four")
-    val reversedNumbers = numbers.asReversed()
-    println(reversedNumbers)
-    numbers.add("five")
-    println(reversedNumbers)
-//sampleEnd
-}
-```
-{kotlin-runnable="true"}
-
-However, if the mutability of the list is unknown or the source is not a list at all, `.reversed()` is more preferable
-since its result is a copy that won't change in the future.
-
-## Random order
-
-Finally, there is a function that returns a new `List` containing the collection elements in a random order - [`.shuffled()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/shuffled.html).
-You can call it without arguments or with a [`Random`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.random/-random/index.html) object.
-
-```kotlin
-fun main() {
-//sampleStart
-     val numbers = listOf("one", "two", "three", "four")
-     println(numbers.shuffled())
-//sampleEnd
-}
-```
-{kotlin-runnable="true"}
+> These sorted-order functions are also available for arrays, primitive arrays, and unsigned arrays.
+> Unsigned arrays and operations on them are [Experimental](components-stability.md#stability-levels-explained) and require opt-in with the `@ExperimentalUnsignedTypes` annotation.
+> 
+{style="tip"}
