@@ -346,7 +346,7 @@ Instead of Yarn, you can make the plugin use the [npm](https://www.npmjs.com/) p
 dependencies. In this case, the plugin creates a `package-lock.json` file instead of a `yarn.lock`. To use npm as your
 package manager, in your `gradle.properties` file, set the following property:
 
-```none
+```properties
 kotlin.js.yarn=false
 ```
 
@@ -463,7 +463,7 @@ kotlin {
 
 Alternatively, you can add test targets for browsers in the `gradle.properties` file:
 
-```text
+```properties
 kotlin.js.browser.karma.browsers=firefox,safari
 ```
 
