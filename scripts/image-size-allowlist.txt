@@ -1,0 +1,2 @@
+# needs high resolution
+blocks/kotlin-effect/postcard-block/images/postcard.png 3223KB

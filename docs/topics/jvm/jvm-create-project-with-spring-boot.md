@@ -77,7 +77,7 @@ Create a new Spring Boot project with Kotlin by using the Project Wizard in Inte
 
 Open the `build.gradle.kts` file: it is the Gradle Kotlin build script, which contains a list of the dependencies required for the application.
 
-The Gradle file is standard for Spring Boot, but it also contains necessary Kotlin dependencies, including the kotlin-spring Gradle plugin – `kotlin("plugin.spring")`.
+The Gradle file is standard for Spring Boot, but it also contains necessary Kotlin dependencies, including the [`kotlin-spring` Gradle plugin](kotlin-spring-plugin.md) – `kotlin("plugin.spring")`.
 
 Here is the full script with the explanation of all parts and dependencies:
 
@@ -133,7 +133,7 @@ As you can see, there are a few Kotlin-related artifacts added to the Gradle bui
 
    * The `kotlin("jvm")` plugin defines the version of Kotlin to be used in the project.
    * The Kotlin Spring compiler plugin, `kotlin("plugin.spring")`, adds the `open` modifier to Kotlin classes to make
-     them compatible with Spring Framework features
+     them compatible with Spring Framework features.
 
 2. In the `dependencies` block, a few Kotlin-related modules are listed:
 

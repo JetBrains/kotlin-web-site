@@ -1,5 +1,5 @@
 [//]: # (title: Kotlin with AI)
-[//]: # (description: Build AI-powered applications with Kotlin. Discover how to integrate AI models, use AI tools and coding agents, and leverage Kotlin AI skills to develop, test, refactor, and maintain Kotlin applications.)
+<web-summary>Build AI-powered applications with Kotlin. Discover how to integrate AI models, use AI tools and coding agents, and leverage Kotlin AI skills to develop, test, refactor, and maintain Kotlin applications.</web-summary>
 
 You can use AI with Kotlin in two ways:
 
@@ -28,6 +28,11 @@ Kotlin supports AI-assisted development through IDE integrations, reusable AI sk
 and third-party AI tools like Claude Code, OpenAI Codex, and more.
 
 See [AI-powered Kotlin development](ai-for-development.md) for an overview of these tools and how to use them.
+
+> If you're not sure which AI agent to use, check the [Kotlin Benchmark](https://kotlinlang.org/benchmark/) to compare how
+> different agents perform on Kotlin development tasks.
+>
+{style="tip"}
 
 ### Kotlin AI skills
 

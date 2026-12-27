@@ -36,7 +36,7 @@ fun main() {
     // <b>hello</b>
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-extension-function"}
+{kotlin-runnable="true" id="kotlin-tour-extension-function"}
 
 In this example:
 
@@ -110,11 +110,11 @@ For more information about extension functions, see [Extensions](extensions.md).
 
 ## Practice {completion-point="true"}
 
-### Exercise 1 {initial-collapse-state="collapsed" collapsible="true" id="extension-functions-exercise-1"}
+<deflist appearance="clear" collapsible="true" numbered="true">
+<def title="Check whether an integer is positive" id="extension-functions-exercise-1">
 
 Write an extension function called `isPositive` that takes an integer and checks whether it is positive.
 
-|---|---|
 ```kotlin
 fun Int.// Write your code here
 
@@ -123,9 +123,8 @@ fun main() {
     // true
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-extension-functions-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-extension-functions/extension-functions-exercise-1.checks.yaml" id="kotlin-tour-extension-functions-exercise-1"}
 
-|---|---|
 ```kotlin
 fun Int.isPositive(): Boolean = this > 0
 
@@ -134,20 +133,13 @@ fun main() {
     // true
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-extension-functions-solution-1"}
+{solution="true" id="kotlin-tour-extension-functions-solution-1"}
 
-### Exercise 2 {initial-collapse-state="collapsed" collapsible="true" id="extension-functions-exercise-2"}
+</def>
+<def title="Convert a string to lowercase" id="extension-functions-exercise-2">
 
 Write an extension function called `toLowercaseString` that takes a string and returns a lowercase version.
 
-<deflist collapsible="true">
-    <def title="Hint">
-        Use the <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/lowercase.html"> <code>.lowercase()</code>
-        </a> function for the <code>String</code> type. 
-    </def>
-</deflist>
-
-|---|---|
 ```kotlin
 fun // Write your code here
 
@@ -156,9 +148,11 @@ fun main() {
     // hello world!
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-extension-functions-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-extension-functions/extension-functions-exercise-2.checks.yaml" id="kotlin-tour-extension-functions-exercise-2"}
 
-|---|---|
+> Use the [`.lowercase()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/lowercase.html) function for the `String` type.
+{style="hint"}
+
 ```kotlin
 fun String.toLowercaseString(): String = this.lowercase()
 
@@ -167,7 +161,10 @@ fun main() {
     // hello world!
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-extension-functions-solution-2"}
+{solution="true" id="kotlin-tour-extension-functions-solution-2"}
+
+</def>
+</deflist>
 
 <seealso></seealso>
 

@@ -1,0 +1,54 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    background: #fff;
+}
+
+.icon {
+    flex: none;
+    width: auto;
+    height: 48px;
+}
+
+.cardTitle {
+    margin: 0 0 8px;
+}
+
+.cardCopy {
+    width: 100%;
+    min-width: 0;
+}
+
+.cardText {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (--ktl-tl-down) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (--ktl-ml-down) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        margin-top: 32px;
+    }
+}

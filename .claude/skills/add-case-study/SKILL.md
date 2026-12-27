@@ -1,0 +1,37 @@
+---
+name: add-case-study
+description: Add one new case study to kotlinlang.org from a YouTrack issue. First a gate
+  checks the issue data (company name, id, type, description, SVG logo attachment, unique id);
+  if the gate passes, add the entry to data/case-studies/case-studies.yml, put the logo and
+  the optional card preview image into public/images/case-studies/, run lint, then
+  commit and open a PR. Use when asked to add, publish or wire in a new case study, or when
+  given a YouTrack issue that adds one.
+---
+
+# Add a new case study
+
+The full workflow lives in [`.ai/skills/add-case-study/add-case-study.md`](../../../.ai/skills/add-case-study/add-case-study.md).
+That file is the source of truth and is agent-agnostic, so every agent running this
+workflow behaves identically.
+
+**Read that file now and follow it exactly.** Do not paraphrase it from memory. Its
+binding references are:
+
+- `data/schemas/case-studies.json` — the schema the entry must satisfy;
+- `data/case-studies/_case-study.example.yaml` — the field example.
+
+Claude-specific notes:
+
+- Read the YouTrack issue with the YouTrack MCP tools: the issue, every comment, and the
+  attachments. Download the SVG logo (and the PNG card preview, when it is attached) from
+  the issue attachments. Do not create or redraw an image yourself — the workflow forbids it.
+- Apply the input rules from the workflow: `KMP` in the issue means the type `multiplatform`
+  and, without explicit platforms, `android` and `ios`; `CMP` means `compose-multiplatform`;
+  when the issue does not give the id, make it from the company name in kebab-case.
+- One issue can hold data for several case studies. Apply the gate and the build to each
+  of them, with one branch, one commit, and one PR for the issue.
+- The workflow says "Do not wait for interactive input": if a gate check fails, report the
+  problem and stop. Do not make a branch and do not change any file. When the issue does
+  not give the insert position, post a comment on the issue (YouTrack MCP) and ask for it.
+- At the commit step, follow the repository rules from `CLAUDE.md` for LLM-written commit
+  messages and PR text, and add the Claude co-author line the session rules require.

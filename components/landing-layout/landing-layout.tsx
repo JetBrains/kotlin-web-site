@@ -23,6 +23,8 @@ type NavigationProps = {
     topMenuHomeUrl?: string;
     currentUrl?: string;
     currentTitle?: string;
+    /** Top menu item to highlight, when the page's own path isn't one of the items (e.g. versioned subpages). */
+    activeTopMenuUrl?: string;
     mobileOverview?: boolean;
 }
 
@@ -34,8 +36,10 @@ export type LandingLayoutProps = {
     dataTestId?: string;
     canonical?: string;
     theme?: Theme;
+    footerTheme?: Theme;
     forceDarkTopMenu?: boolean;
     hideTopMenu?: boolean;
+    noindex?: boolean;
 } & NavigationProps;
 
 export const LandingLayout: FC<LandingLayoutProps> = ({
@@ -46,20 +50,25 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
     dataTestId,
     canonical,
     theme = 'dark',
+    footerTheme = 'dark',
     forceDarkTopMenu = false,
     hideTopMenu = false,
+    noindex = false,
     mobileOverview = true,
     ...navigationProps
 }) => {
     const router = useRouter();
     const siteUrl = getSiteUrl();
     const pathname = addTrailingSlash(router.pathname);
+    const topMenuTheme: Theme = forceDarkTopMenu ? 'dark' : theme;
 
     let items = navigationProps.topMenuItems || [];
 
+    const activeUrl = navigationProps.activeTopMenuUrl ?? pathname;
+
     let activeIndex = useMemo(
-        () => items.map((item) => item.url).indexOf(pathname),
-        [pathname, items]
+        () => items.map((item) => item.url).indexOf(activeUrl),
+        [activeUrl, items]
     );
 
     const linkHandler = useCallback(
@@ -92,9 +101,11 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
             <Head>
                 <title>{title}</title>
 
+                {noindex && <meta name="robots" content="noindex, nofollow" />}
+
                 <meta property="og:title" content={title} />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content={siteUrl + router.pathname} />
+                <meta property="og:url" content={canonicalUrl} />
 
                 {description && <meta name="description" content={description} />}
 
@@ -125,9 +136,10 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
                 {!hideTopMenu && (
                     <StickyHeader>
                         <div className={styles.sticky} data-testid="top-menu">
-                            <ThemeProvider theme={forceDarkTopMenu ? 'dark' : theme}>
+                            <ThemeProvider theme={topMenuTheme}>
                                 <TopMenu
-                                    className={styles.topMenu}
+                                    key={router.asPath}
+                                    className={cn(styles.topMenu, { [styles.topMenuLight]: topMenuTheme === 'light' })}
                                     homeUrl={navigationProps.topMenuHomeUrl}
                                     title={navigationProps.topMenuTitle}
                                     activeIndex={activeIndex}
@@ -148,8 +160,8 @@ export const LandingLayout: FC<LandingLayoutProps> = ({
                 </div>
             </ThemeProvider>
 
-            <ThemeProvider theme="dark">
-                <GlobalFooter />
+            <ThemeProvider theme={footerTheme}>
+                <GlobalFooter className={cn({ [styles.footerLight]: footerTheme === 'light' })} />
             </ThemeProvider>
         </>
     );

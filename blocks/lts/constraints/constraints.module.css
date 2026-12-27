@@ -1,0 +1,237 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.section {
+    border-bottom: 1px solid #e6e6e8;
+}
+
+.contact {
+    margin: 20px 0 0;
+}
+
+.comparison {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 8px;
+    width: 100%;
+    margin-top: 40px;
+    border-collapse: collapse;
+    color: #19191c;
+    text-align: left;
+}
+
+.rowGroup,
+.row {
+    display: contents;
+}
+
+.comparison th,
+.comparison td {
+    font-weight: 400;
+}
+
+.columnHeader,
+.corner {
+    padding: 0 24px 16px;
+    border-bottom: 1px solid #e6e6e8;
+}
+
+.corner {
+    padding-left: 0;
+}
+
+.rowHeader {
+    align-self: start;
+    padding: 24px 24px 24px 0;
+}
+
+.supportStatus {
+    display: block;
+    max-inline-size: 21ch;
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+.dateWithInfo {
+    white-space: nowrap;
+}
+
+.infoButton {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: -3px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #60606a;
+    cursor: pointer;
+}
+
+.infoButton:hover {
+    color: #19191c;
+}
+
+.infoButton:focus-visible {
+    border-radius: 50%;
+    outline: 2px solid #7f52ff;
+    outline-offset: 2px;
+}
+
+.tooltipContent {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+}
+
+.support {
+    display: grid;
+    align-content: start;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.publicSupport {
+    background: #e8e8e8;
+}
+
+.paidSupport {
+    grid-column: 2 / span 2;
+    background: #7f52ff;
+    color: #fff;
+}
+
+.supportTitle {
+    font-weight: 500;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.corner,
+.columnHeader {
+    position: relative;
+}
+
+.isPending .support {
+    clip-path: inset(0 100% 0 0);
+}
+
+.isPlaying .corner::after,
+.isPlaying .columnHeader::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: #7f52ff;
+    transform-origin: left center;
+    animation:
+        lts-timeline-line var(--line-duration) linear var(--line-delay) both,
+        lts-timeline-fade 400ms ease-out 1600ms forwards;
+    content: '';
+}
+
+.isPlaying .corner::after {
+    --line-delay: 0ms;
+    --line-duration: 350ms;
+}
+
+.isPlaying .columnHeader:nth-child(2)::after {
+    --line-delay: 350ms;
+    --line-duration: 500ms;
+}
+
+.isPlaying .columnHeader:nth-child(3)::after {
+    --line-delay: 850ms;
+    --line-duration: 500ms;
+}
+
+.isPlaying .paidSupport {
+    animation: lts-timeline-reveal 1000ms linear 350ms both;
+}
+
+.isPlaying .publicSupport {
+    animation: lts-timeline-reveal 500ms linear 850ms both;
+}
+
+@keyframes lts-timeline-line {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes lts-timeline-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes lts-timeline-reveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .isPending .support {
+        clip-path: none;
+    }
+
+    .isPlaying .corner::after,
+    .isPlaying .columnHeader::after,
+    .isPlaying .support {
+        animation: none;
+        content: none;
+    }
+}
+
+@media (--ktl-ml-down) {
+    .comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 32px;
+    }
+
+    .corner {
+        display: none;
+    }
+
+    .rowHeader {
+        grid-column: 1 / -1;
+        padding: 12px 0 0;
+        font-weight: 500;
+    }
+
+    .supportStatus {
+        max-inline-size: none;
+    }
+
+    .paidSupport {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (--ktl-ds-up) {
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: clamp(48px, 5vw, 72px);
+    }
+
+    .comparison {
+        margin-top: 0;
+    }
+}

@@ -81,7 +81,7 @@ fun main() {
     // Exception in thread "main" java.lang.StackOverflowError
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-stackoverflow"}
+{validate="false" kotlin-runnable="true" id="kotlin-tour-properties-stackoverflow"}
 
 To fix this, you can use the backing field in your `set()` function instead by referencing it with the `field` keyword:
 
@@ -100,7 +100,7 @@ fun main() {
     // Kodee
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-backingfield"}
+{kotlin-runnable="true" id="kotlin-tour-properties-backingfield"}
 
 Backing fields are also useful when you want to add logging, send notifications when a property value changes,
 or use additional logic that compares the old and new property values.
@@ -150,7 +150,7 @@ fun main() {
     // John Doe
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-extension"}
+{kotlin-runnable="true" id="kotlin-tour-properties-extension"}
 
 > Extension properties can't override existing properties of a class.
 > 
@@ -271,7 +271,7 @@ fun main() {
     // John Doe
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-delegated"}
+{kotlin-runnable="true" id="kotlin-tour-properties-delegated"}
 
 This example:
 
@@ -335,7 +335,7 @@ fun main() {
     // Data: [Data1, Data2, Data3]
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-lazy"}
+{kotlin-runnable="true" id="kotlin-tour-properties-lazy"}
 
 In this example:
 
@@ -393,7 +393,7 @@ fun main() {
     // Warning: Temperature is too high! (22.5°C -> 27.0°C)
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-observable"}
+{kotlin-runnable="true" id="kotlin-tour-properties-observable"}
 
 In this example:
 
@@ -417,27 +417,14 @@ For more information, see [Observable properties](delegated-properties.md#observ
 
 ## Practice {completion-point="true"}
 
-### Exercise 1 {initial-collapse-state="collapsed" collapsible="true" id="properties-exercise-1"}
+<deflist appearance="clear" collapsible="true" numbered="true">
+<def title="Find out-of-stock books" id="properties-exercise-1">
 
 You manage an inventory system at a bookstore. The inventory is stored in a list where each item represents the quantity
 of a specific book. For example, `listOf(3, 0, 7, 12)` means the store has 3 copies of the first book, 0 of the second,
 7 of the third, and 12 of the fourth.
 
 Write a function called `findOutOfStockBooks()` that returns a list of indices for all the books that are out of stock.
-
-<deflist collapsible="true">
-    <def title="Hint 1">
-        Use the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/indices.html"><code>indices</code></a> extension property from the standard library.
-    </def>
-</deflist>
-
-<deflist collapsible="true">
-    <def title="Hint 2">
-        You can use the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html"><code>buildList()</code></a> function to create and manage a list instead of manually creating and returning a mutable list. The <code>buildList()</code> function uses a lambda with a receiver, which you learned about in earlier chapters.
-    </def>
-</deflist>
-
-|--|--|
 
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> {
@@ -450,9 +437,14 @@ fun main() {
     // [1, 3]
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-1.checks.yaml" id="kotlin-tour-properties-exercise-1"}
 
-|---|---|
+> Use the [`indices`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/indices.html) extension property from the standard library.
+{style="hint"}
+
+> You can use the [`buildList()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html) function to create and manage a list instead of manually creating and returning a mutable list. The `buildList()` function uses a lambda with a receiver, which you learned about in earlier chapters.
+{style="hint"}
+
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> {
     val outOfStockIndices = mutableListOf<Int>()
@@ -470,9 +462,8 @@ fun main() {
     // [1, 3]
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution 1" id="kotlin-tour-properties-solution-1-1"}
+{solution="true" id="kotlin-tour-properties-solution-1-1"}
 
-|---|---|
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> = buildList {
     for (index in inventory.indices) {
@@ -488,9 +479,10 @@ fun main() {
     // [1, 3]
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution 2" id="kotlin-tour-properties-solution-1-2"}
+{solution="true" id="kotlin-tour-properties-solution-1-2"}
 
-### Exercise 2 {initial-collapse-state="collapsed" collapsible="true" id="properties-exercise-2"}
+</def>
+<def title="Convert kilometers to miles" id="properties-exercise-2">
 
 You have a travel app that needs to display distances in both kilometers and miles. Create an extension property for the
 `Double` type called `asMiles` to convert a distance in kilometers to miles:
@@ -498,14 +490,6 @@ You have a travel app that needs to display distances in both kilometers and mil
 > The formula to convert kilometers to miles is `miles = kilometers * 0.621371`.
 >
 {style="note"}
-
-<deflist collapsible="true">
-    <def title="Hint">
-        Remember that extension properties need a custom <code>get()</code> function.
-    </def>
-</deflist>
-
-|---|---|
 
 ```kotlin
 val // Write your code here
@@ -517,12 +501,14 @@ fun main() {
 
     val marathonDistance = 42.195
     println("$marathonDistance km is ${marathonDistance.asMiles} miles")
-    // 42.195 km is 26.218757 miles
+    // 42.195 km is 26.218749345 miles
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-2.checks.yaml" id="kotlin-tour-properties-exercise-2"}
 
-|---|---|
+> Remember that extension properties need a custom `get()` function.
+{style="hint"}
+
 ```kotlin
 val Double.asMiles: Double
     get() = this * 0.621371
@@ -534,18 +520,17 @@ fun main() {
 
     val marathonDistance = 42.195
     println("$marathonDistance km is ${marathonDistance.asMiles} miles")
-    // 42.195 km is 26.218757 miles
+    // 42.195 km is 26.218749345 miles
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-properties-solution-2"}
+{solution="true" id="kotlin-tour-properties-solution-2"}
 
-### Exercise 3 {initial-collapse-state="collapsed" collapsible="true" id="properties-exercise-3"}
+</def>
+<def title="Initialize health checks lazily" id="properties-exercise-3">
 
 You have a system health checker that can determine the state of a cloud system. However, the two functions it can run 
 to perform a health check are performance intensive. Use lazy properties to initialize the checks so that the expensive
 functions are only run when needed:
-
-|---|---|
 
 ```kotlin
 fun checkAppServer(): Boolean {
@@ -570,9 +555,8 @@ fun main() {
     // Application server is online and healthy
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-3.checks.yaml" id="kotlin-tour-properties-exercise-3"}
 
-|---|---|
 ```kotlin
 fun checkAppServer(): Boolean {
     println("Performing application server health check...")
@@ -597,9 +581,10 @@ fun main() {
    // Application server is online and healthy
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-properties-solution-3"}
+{solution="true" id="kotlin-tour-properties-solution-3"}
 
-### Exercise 4 {initial-collapse-state="collapsed" collapsible="true" id="properties-exercise-4"}
+</def>
+<def title="Track budget changes" id="properties-exercise-4">
 
 You're building a simple budget tracker app. The app needs to observe changes to the user's remaining budget and notify
 them whenever it goes below a certain threshold. You have a `Budget` class that is initialized with a `totalBudget` property
@@ -607,8 +592,6 @@ that contains the initial budget amount. Within the class, create an observable 
 
 * A warning when the value is lower than 20% of the initial budget.
 * An encouraging message when the budget is increased from the previous value.
-
-|---|---|
 
 ```kotlin
 import kotlin.properties.Delegates.observable
@@ -628,9 +611,8 @@ fun main() {
     // Good news: Your remaining budget increased to 300.
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-properties-exercise-4"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-4.checks.yaml" id="kotlin-tour-properties-exercise-4"}
 
-|---|---|
 ```kotlin
 import kotlin.properties.Delegates.observable
 
@@ -655,7 +637,10 @@ fun main() {
     // Good news: Your remaining budget increased to 300.
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-properties-solution-4"}
+{solution="true" id="kotlin-tour-properties-solution-4"}
+
+</def>
+</deflist>
 
 <seealso></seealso>
 

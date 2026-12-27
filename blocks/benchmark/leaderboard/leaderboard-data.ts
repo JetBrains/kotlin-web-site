@@ -1,66 +1,28 @@
-import leaderboardRaw from '../../../data/benchmark/leaderboard.yml';
-
-/**
- * A single leaderboard entry. The data is sourced from
- * data/benchmark/leaderboard.yml (rows only) — see that file to update
- * the numbers or wire up an automated integration.
- */
-export interface BenchRow {
+/** Any row the common table can render: a named setup ranked by resolution rate. */
+export interface BenchTableRow {
     setup: string;
-    submitted: number;
-    resolved: number;
     resolutionRate: number;
-    tokens: number;
-    latency: number;
-    date: string;
 }
 
-export const TOP_SCORE_COUNT = 3;
-
-export type BenchColumnKey = Exclude<keyof BenchRow, 'setup'>;
-
-export interface BenchColumn {
-    key: BenchColumnKey;
+/** One column of a leaderboard table. Each leaderboard version holds its own list. */
+export interface BenchColumn<Row extends BenchTableRow> {
+    key: Exclude<keyof Row, 'setup'> & string;
     label: string;
+    sublabel?: string;
     hint: string;
-    format?: (value: BenchRow[BenchColumnKey]) => string;
+    format?: (value: Row[keyof Row]) => string;
+    /** Rendered as the headline value of the row (bold, white). */
+    emphasis?: boolean;
+    /** Shown only when at least one row of the edition has a value for it. */
+    optional?: boolean;
 }
 
-export const SETUP_COLUMN_LABEL = 'Setup (Agent + LLM) proprietary' as const;
+export const SETUP_COLUMN_LABEL_V1 = 'Setup (Agent + LLM) proprietary' as const;
+export const SETUP_COLUMN_LABEL_V2 = 'Setup (Agent + LLM)' as const;
 
-/**
- * Show at least two decimal places without rounding: trailing zeros are kept
- * (81.9 -> "81.90", 8.4 -> "8.40") while any extra precision is preserved as-is.
- */
-export const twoDecimals = (value: BenchRow[BenchColumnKey]): string => {
-    const [whole, fraction = ''] = String(Number(value)).split('.');
-    return `${whole}.${fraction.padEnd(2, '0')}`;
-};
+/** Placeholder for an optional value a row doesn't have. */
+export const MISSING_VALUE = '—' as const;
 
-const formatDate = (value: BenchRow[BenchColumnKey]): string => {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
-    return match ? `${match[3]}.${match[2]}.${match[1]}` : String(value);
-};
-
-export const columns: BenchColumn[] = [
-    { key: 'submitted', label: 'Submitted', hint: 'Total tasks submitted for evaluation' },
-    { key: 'resolved', label: 'Resolved', hint: 'Tasks fully resolved across all runs' },
-    {
-        key: 'resolutionRate',
-        label: 'Resolution rate (%)',
-        hint: 'Percentage of submitted tasks that were resolved',
-    },
-    { key: 'tokens', label: 'Avg. tokens (M)', hint: 'Average token consumption for a full run', format: twoDecimals },
-    { key: 'latency', label: 'Avg. latency', hint: 'Average time to solve all tasks across runs' },
-    { key: 'date', label: 'Date', hint: 'Evaluation date', format: formatDate },
-];
-
-const raw = leaderboardRaw as { rows?: BenchRow[]; notice?: string };
-
-export const notice: string | undefined = raw.notice;
-
-const rawRows: BenchRow[] = raw.rows ?? [];
-
-export const rows: BenchRow[] = [...rawRows]
-    .map((row) => ({ ...row, date: String(row.date).slice(0, 10) }))
-    .sort((a, b) => b.resolutionRate - a.resolutionRate || a.tokens - b.tokens);
+/** The columns an edition actually has data for: older editions predate the optional ones. */
+export const columnsFor = <Row extends BenchTableRow>(columns: BenchColumn<Row>[], rows: Row[]): BenchColumn<Row>[] =>
+    columns.filter((column) => !column.optional || rows.some((row) => row[column.key] !== undefined));

@@ -87,6 +87,9 @@ test.describe('Server-Side landing page', async () => {
     });
 
     test('Server-side: check customer logos block', async ({ page }) => {
+        // Open every case study requires more time
+        test.setTimeout(120_000);
+
         const serverSidePage = new ServerSidePage(page);
         await serverSidePage.init();
 
@@ -107,7 +110,7 @@ test.describe('Server-Side landing page', async () => {
                     customerLink.click()
                 ]);
 
-                await newPage.waitForLoadState();
+                await newPage.waitForLoadState('domcontentloaded');
 
                 // Handle both relative and absolute URLs
                 const baseURL = 'https://kotlinlang.org';

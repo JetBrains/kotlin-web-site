@@ -1,0 +1,101 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    column-gap: 24px;
+    row-gap: 0;
+    margin-top: 32px;
+}
+
+.option {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.header {
+    margin: 0;
+    padding: 20px 24px;
+    color: #19191c;
+}
+
+.public .header {
+    background: #e4e4e8;
+}
+
+.paid .header {
+    background: #7f52ff;
+    color: #fff;
+}
+
+.row {
+    padding: 20px 24px;
+    border-top: 1px solid #e6e6e8;
+}
+
+.row p,
+.row ul {
+    margin: 0;
+}
+
+.row li + li {
+    margin-top: 4px;
+}
+
+.row .checklist {
+    padding-left: 0;
+    list-style: none;
+}
+
+.checklist > li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.row .subList {
+    margin-top: 4px;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.checkIcon {
+    flex: none;
+    margin-top: 2px;
+    color: #7f52ff;
+}
+
+.row strong {
+    font-weight: 600;
+}
+
+.policyLink {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+@media (--ktl-ml-down) {
+    .options {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        row-gap: 16px;
+        margin-top: 24px;
+    }
+
+    .option {
+        display: block;
+        grid-row: auto;
+    }
+
+    .header,
+    .row {
+        padding: 16px;
+    }
+}

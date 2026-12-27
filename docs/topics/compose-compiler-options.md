@@ -20,7 +20,7 @@ composeCompiler {
     includeSourceInformation = true
 
     featureFlags = setOf(
-        ComposeFeatureFlag.StrongSkipping.disabled(),
+        ComposeFeatureFlag.PausableComposition.disabled(),
         ComposeFeatureFlag.OptimizeNonSkippingGroups
     )
 }
@@ -45,7 +45,7 @@ featureFlags = setOf(ComposeFeatureFlag.OptimizeNonSkippingGroups)
 To disable a feature flag that is enabled by default, call the `disabled()` function on it, for example:
 
 ```kotlin
-featureFlags = setOf(ComposeFeatureFlag.StrongSkipping.disabled())
+featureFlags = setOf(ComposeFeatureFlag.PausableComposition.disabled())
 ```
 
 If you are configuring the Compose compiler directly, use the following syntax to pass feature flags to it:

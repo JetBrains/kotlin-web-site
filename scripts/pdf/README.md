@@ -2,15 +2,17 @@
 
 Generates a PDF version of the Kotlin documentation using Node.js and Vivliostyle CLI.
 
+After rendering, the PDF is compacted with the MuPDF JavaScript library already bundled as a Vivliostyle dependency. The output uses PDF 1.7 and compressed object streams; no additional CLI tool or dependency is required. The rendered PDF is replaced only after compaction succeeds.
+
 ## Quick Start
 
 ```bash
 # Full pipeline
-yarn generate-pdf
+npm run generate-pdf
 
 # Individual steps
-yarn generate-pdf:html     # Step 1: Generate combined HTML
-yarn generate-pdf:convert  # Step 2: Convert to PDF
+npm run generate-pdf:html     # Step 1: Generate combined HTML
+npm run generate-pdf:convert  # Step 2: Convert to PDF
 ```
 
 ### Fast Testing Mode
@@ -18,7 +20,7 @@ yarn generate-pdf:convert  # Step 2: Convert to PDF
 For quick iteration, you can generate PDF from a single page using the `TEST_FILE` environment variable:
 
 ```bash
-TEST_FILE=docs/your-page.html yarn generate-pdf
+TEST_FILE=docs/your-page.html npm run generate-pdf
 ```
 
 This reduces generation time from ~5 minutes to seconds.
@@ -28,7 +30,6 @@ This reduces generation time from ~5 minutes to seconds.
 ## How It Works
 
 1. **Step 1** (`scripts/dist/pdf/`): Combines all documentation pages into `dist/docs/pdf.html`
-2. **Step 2** (`scripts/pdf/generate-pdf.js`): Converts HTML to PDF with Vivliostyle
 
 Step 2 includes:
 - Server-side syntax highlighting (Prism.js)
@@ -58,6 +59,6 @@ pdf/
 
 ## Troubleshooting
 
-**"Source file not found"**: Run `yarn generate-pdf:html` first.
+**"Source file not found"**: Run `npm run generate-pdf:html` first.
 
-**Blank PDF**: Ensure `yarn build` completed and `dist/docs/` has content.
+**Blank PDF**: Ensure `npm run build` completed and `dist/docs/` has content.

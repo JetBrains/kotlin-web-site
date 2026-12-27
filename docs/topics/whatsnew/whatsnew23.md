@@ -521,7 +521,7 @@ For the `wasmWasi` target, the change is safe to introduce early because applica
 diverse runtime environment (often running on a single specific VM), which is typically controlled by the user, reducing
 the risk of compatibility issues.
 
-The new exception handling proposal remains off by default for the [`wasmJs` target](wasm-overview.md#kotlin-wasm-and-compose-multiplatform).
+The new exception handling proposal remains off by default for the [`wasmJs` target](wasm-overview.md#compose-multiplatform).
 You can enable it manually by using the `-Xwasm-use-new-exception-proposal` compiler option.
 
 ## Kotlin/JS
@@ -1022,7 +1022,7 @@ For a complete overview, see our [Compatibility guide](compatibility-guide-23.md
   [Google's plugin for Android targets](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html#migrate-to-google-s-plugin-for-android-targets).
 
 * AGP 9.0.0 includes [built-in support for Kotlin](https://developer.android.com/build/releases/agp-preview#android-gradle-plugin-built-in-kotlin).
-  Starting with Kotlin 2.3.0, you [see a configuration error if you use this version of AGP with the `kotlin-android` plugin](compatibility-guide-23.md#deprecate-kotlin-android-plugin-for-agp-versions-9-0-0-and-later),
+  Starting with Kotlin 2.3.0, you [see a configuration error if you use this version of AGP with the `kotlin-android` plugin](compatibility-guide-23.md#deprecate-kotlin-android-plugin),
   because the plugin is no longer necessary. New diagnostic messages are available to help you migrate.
   If you use older AGP versions, you see a deprecation warning.
 
@@ -1048,7 +1048,7 @@ Other notable changes since the last Kotlin release:
 * [Cancellation and timeouts](coroutines-cancellation.md) – learn how coroutine cancellation works and how to make
   coroutines respond to cancellation.
 * [Kotlin/Native libraries](native-libraries.md) – see how to produce `klib` library artifacts.
-* [Kotlin Notebook overview](kotlin-notebook-overview.md) – create interactive notebook documents with the Kotlin Notebook plugin.
+* Kotlin Notebook overview – create interactive notebook documents with the Kotlin Notebook plugin.
 * [Add Kotlin to a Java project](mixing-java-kotlin-intellij.md) – configure a Java project to use both Kotlin and Java.
 * [Test Java code with Kotlin](jvm-test-using-junit.md) – test a mixed Java-Kotlin project with JUnit.
 * [New case studies page](https://kotlinlang.org/case-studies/) – discover how different companies apply Kotlin.

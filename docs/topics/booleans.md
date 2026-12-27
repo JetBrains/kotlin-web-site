@@ -1,5 +1,5 @@
 [//]: # (title: Booleans)
-[//]: # (description: Learn how to use Boolean values in Kotlin, including declaration, logical operators, and conditions.)
+<web-summary>Learn how to use Boolean values in Kotlin, including declaration, logical operators, and conditions.</web-summary>
 
 <show-structure depth="1"/>
 
@@ -40,16 +40,18 @@ You can use comparison expressions and functions to produce `Boolean` values:
 fun main() {
 //sampleStart
     val number = 10
-    val isPositive = number > 0 
-    println(isPositive) // true
+    val isPositive = number > 0
+    println(isPositive)
+    // true
 
     val language = "Kotlin"
-    val isEmpty = language.isEmpty() 
-    println(isEmpty) // false
+    val isEmpty = language.isEmpty()
+    println(isEmpty)
+    // false
 //sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
+{kotlin-runnable="true"}
 
 You can use the results in conditions and other expressions as well:
 
@@ -62,10 +64,10 @@ fun main() {
     if (isPositive) {
         println("The number is positive.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
+{kotlin-runnable="true"}
 
 ## `Boolean` operations
 
@@ -158,11 +160,12 @@ In the following example, the compiler evaluates `&&` before `||`:
 fun main() {
 //sampleStart
     val result = true || false && false
-    println(result) // true
-//sampleEnd    
+    println(result)
+    // true
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false"}
+{kotlin-runnable="true" validate="false"}
 
 To make evaluation order explicit, use parentheses:
 
@@ -170,11 +173,12 @@ To make evaluation order explicit, use parentheses:
 fun main() {
 //sampleStart
     val result = (true || false) && false
-    println(result) // false
-//sampleEnd    
+    println(result)
+    // false
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" validate="false"}
+{kotlin-runnable="true" validate="false"}
 
 
 ## `Boolean` in conditions
@@ -192,15 +196,15 @@ fun main() {
 
     // Condition already has the `Boolean` type
     // You do not need to compare it to `true` or `false`
-    if (isEven) { 
+    if (isEven) {
         println("The number is even.")
     } else {
         println("The number is odd.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
+{kotlin-runnable="true"}
 
 
 ### `when` expressions
@@ -215,10 +219,10 @@ fun main() {
         number < 0 -> println("The number is negative.")
         else -> println("The number is zero.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
+{kotlin-runnable="true"}
 
 ### `while` loops
 
@@ -226,12 +230,12 @@ fun main() {
 fun main() {
 //sampleStart
     var isCalculating = true
-    
+
     while (isCalculating) {
         println("Calculating...")
         isCalculating = false
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
+{kotlin-runnable="true"}

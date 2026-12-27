@@ -1,6 +1,8 @@
 package documentation.builds
 
+import BuildParams.WRITERSIDE_BUILDER_IMAGE
 import common.extensions.isProjectPlayground
+import jetbrains.buildServer.configs.kotlin.BuildSteps
 import jetbrains.buildServer.configs.kotlin.BuildType
 import jetbrains.buildServer.configs.kotlin.buildSteps.ScriptBuildStep
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
@@ -12,8 +14,8 @@ abstract class WritersideBuilder(
     instance: String,
     customInit: BuildType.() -> Unit = {},
     postProcessAdditions: String = postProcessingScript(),
+    extraSteps: BuildSteps.() -> Unit = {},
 ) : BuildType({
-    val dockerImageTag = "ked-websites-stable"
     val frontend = "file:///opt/static/"
 
     name = "${instance.uppercase()} documentation build"
@@ -70,7 +72,7 @@ abstract class WritersideBuilder(
                 #!/bin/bash
                 bash -euo pipefail /usr/local/bin/script.sh
             """.trimIndent()
-            dockerImage = "registry.jetbrains.team/p/writerside/builder/writerside-builder:$dockerImageTag"
+            dockerImage = WRITERSIDE_BUILDER_IMAGE
             dockerPull = true
             dockerRunParameters = """
                 --rm -v %teamcity.build.checkoutDir%:/opt/sources
@@ -83,6 +85,7 @@ abstract class WritersideBuilder(
                 -e TIME=/opt/sources/timestamps.json
             """.trimIndent()
         }
+        extraSteps()
         script {
             val fileArchive = "webHelp${instance.uppercase()}2.zip"
             val buildAssetsNumber = "%dep.${BuildWebHelpFrontend.id ?: throw RuntimeException("BuildWebHelpFrontend.id must not be null")}.build.number%"

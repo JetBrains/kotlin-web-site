@@ -81,7 +81,7 @@ To debug a Kotlin/JS application targeting Node.js:
 1. Build the project by running the `build` Gradle task.
 2. Find the resulting `.js` file for Node.js in the `build/js/packages/your-module/kotlin/` directory inside
    your project's directory.
-3. Debug it in Node.js as described in the [Node.js Debugging Guide](https://nodejs.org/en/docs/guides/debugging-getting-started/#jetbrains-webstorm-2017-1-and-other-jetbrains-ides).
+3. Debug it in Node.js as described in the [Node.js Debugging Guide](https://nodejs.org/en/learn/getting-started/debugging/#jetbrains-webstorm-2017-1-and-other-jetbrains-ides).
 
 ## What's next?
 
@@ -89,7 +89,7 @@ Now that you know how to start debug sessions with your Kotlin/JS project, learn
 
 * Learn how to [debug JavaScript in Google Chrome](https://developer.chrome.com/docs/devtools/javascript/)
 * Get familiar with [IntelliJ IDEA JavaScript debugger](https://www.jetbrains.com/help/idea/debugging-javascript-in-chrome.html)
-* Learn how to [debug in Node.js](https://nodejs.org/en/docs/guides/debugging-getting-started/).
+* Learn how to [debug in Node.js](https://nodejs.org/en/learn/getting-started/debugging/).
 
 ## If you run into any problems
 

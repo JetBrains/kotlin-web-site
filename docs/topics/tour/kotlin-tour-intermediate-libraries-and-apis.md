@@ -167,7 +167,8 @@ This is the easiest way to opt in, but there are other ways. To learn more, see 
 
 ## Practice {completion-point="true"}
 
-### Exercise 1 {initial-collapse-state="collapsed" collapsible="true" id="libraries-exercise-1"}
+<deflist appearance="clear" collapsible="true" numbered="true">
+<def title="Calculate compound interest" id="libraries-exercise-1">
 
 You are developing a financial application that helps users calculate the future value of their investments. The formula
 to calculate compound interest is:
@@ -187,8 +188,6 @@ Update the code to:
 1. Import the necessary functions from the [`kotlin.math` package](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.math/).
 2. Add a body to the `calculateCompoundInterest()` function that calculates the final amount after applying compound interest.
 
-|--|--|
-
 ```kotlin
 // Write your code here
 
@@ -205,11 +204,9 @@ fun main() {
     println("The accumulated amount is: $amount")
     // The accumulated amount is: 1282.0372317085844
 }
-
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-libraries-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-libraries-and-apis/libraries-exercise-1.checks.yaml" id="kotlin-tour-libraries-exercise-1"}
 
-|---|---|
 ```kotlin
 import kotlin.math.*
 
@@ -227,20 +224,21 @@ fun main() {
     // The accumulated amount is: 1282.0372317085844
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-libraries-solution-1"}
+{solution="true" id="kotlin-tour-libraries-solution-1"}
 
-### Exercise 2 {initial-collapse-state="collapsed" collapsible="true" id="libraries-exercise-2"}
+</def>
+<def title="Measure the time taken by data processing" id="libraries-exercise-2">
 
 You want to measure the time it takes to perform multiple data processing tasks in your program. Update the code
 to add the correct import statements and functions from the [`kotlin.time`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/) package:
 
-|---|---|
-
 ```kotlin
+import kotlin.time.Duration
+
 // Write your code here
 
 fun main() {
-    val timeTaken = /* Write your code here */ {
+    val timeTaken: Duration = /* Write your code here */ {
         // Simulate some data processing
         val data = List(1000) { it * 2 }
         val filteredData = data.filter { it % 3 == 0 }
@@ -253,14 +251,14 @@ fun main() {
     println("Time taken: $timeTaken") // e.g. 16 ms
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-libraries-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-libraries-and-apis/libraries-exercise-2.checks.yaml" id="kotlin-tour-libraries-exercise-2"}
 
-|---|---|
 ```kotlin
+import kotlin.time.Duration
 import kotlin.time.measureTime
 
 fun main() {
-    val timeTaken = measureTime {
+    val timeTaken: Duration = measureTime {
         // Simulate some data processing
         val data = List(1000) { it * 2 }
         val filteredData = data.filter { it % 3 == 0 }
@@ -273,19 +271,22 @@ fun main() {
     println("Time taken: $timeTaken") // e.g. 16 ms
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-libraries-solution-2"}
+{solution="true" id="kotlin-tour-libraries-solution-2"}
 
-### Exercise 3 {initial-collapse-state="collapsed" collapsible="true" id="properties-exercise-3"}
+</def>
+<def title="Opt in to an experimental API" id="libraries-exercise-3">
 
 There's a new feature in the standard library available in the latest Kotlin release. You want to try it out, but it 
 requires opt-in. The feature falls under [`@ExperimentalStdlibApi`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-experimental-stdlib-api/).
 What should the opt-in look like in your code?
 
-|---|---|
 ```kotlin
 @OptIn(ExperimentalStdlibApi::class)
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-libraries-solution-3"}
+{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Possible solution" id="kotlin-tour-libraries-solution-3"}
+
+</def>
+</deflist>
 
 ## What's next?
 
@@ -303,7 +304,7 @@ As a next step, check out our tutorials for popular Kotlin applications:
     <panel>
         <title>Kotlin Multiplatform</title>
         <p>Create a cross-platform application from scratch and share business logic and UI.</p>
-        <a href="https://kotlinlang.org/docs/multiplatform/compose-multiplatform-create-first-app.html" as="button" icon="arrow-right" icon-position="right" id="kotlin-tour-cmp-tutorial">Start</a>
+        <a href="https://kotlinlang.org/docs/multiplatform/compose-multiplatform-new-project.html" as="button" icon="arrow-right" icon-position="right" id="kotlin-tour-cmp-tutorial">Start</a>
     </panel>
 </panels>
 

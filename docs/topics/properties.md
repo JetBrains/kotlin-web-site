@@ -103,7 +103,7 @@ fun main() {
 }
 //sampleEnd
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-access-properties"}
+{kotlin-runnable="true" id="kotlin-access-properties"}
 
 In Kotlin, we recommend initializing properties when you declare them to keep your code safe and easy to read. However, 
 you can [initialize them later](#late-initialized-properties-and-variables) in special cases.
@@ -135,7 +135,7 @@ fun main() {
     println("Width=${rectangle.width}, height=${rectangle.height}, area=${rectangle.area}")
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-custom-getter"}
+{kotlin-runnable="true" id="kotlin-custom-getter"}
 
 You can omit the type if the compiler can infer it from the getter:
 
@@ -167,7 +167,7 @@ fun main() {
     // 10, 20
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-custom-setter"}
+{kotlin-runnable="true" id="kotlin-custom-setter"}
 
 ### Changing visibility or adding annotations
 
@@ -208,7 +208,7 @@ fun main() {
     // Error: cannot assign because setter is private
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-private-setter"}
+{kotlin-runnable="true" id="kotlin-private-setter"}
 
 To annotate an accessor, use the annotation before the `get` or `set` keyword:
 
@@ -271,7 +271,7 @@ fun main() {
     // Score updated to 20
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-backing-field"}
+{kotlin-runnable="true" id="kotlin-backing-field"}
 
 Backing fields aren't created by default for all properties because they might not need them. For example, the `isEmpty`
 property doesn't have a backing field because the value is calculated from the `size` property each time you access it:
@@ -379,7 +379,7 @@ fun main() {
     // [alex, emma, mike, sarah]
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-backing-property-custom-getter"}
+{kotlin-runnable="true" id="kotlin-backing-property-custom-getter"}
 
 > Use a leading underscore when naming backing properties to follow Kotlin [coding conventions](coding-conventions.md#names-for-backing-properties).
 >
@@ -392,8 +392,8 @@ sorts the entries before returning them.
 ## Compile-time constants
 
 If the value of a read-only property is known at compile time, mark it as a _compile-time constant_ using the `const` modifier.
-Compile-time constants are inlined at compile time, so each reference is replaced with its actual value. They are accessed
-more efficiently because no getter is called:
+The compiler evaluates the property's initializer at compile time and inlines its value wherever the property is referenced,
+without calling a getter:
 
 ```kotlin
 // File: AppConfig.kt
@@ -406,8 +406,33 @@ const val MAX_LOGIN_ATTEMPTS = 3
 Compile-time constants must meet the following requirements:
 
 * They must be either a top-level property, or a member of an [`object` declaration](object-declarations.md#object-declarations-overview) or a [companion object](object-declarations.md#companion-objects).
-* They must be initialized with a value of type `String` or a [primitive type](types-overview.md).
+* Their type must be `String`, a [primitive type](types-overview.md), or an [unsigned integer type](unsigned-integer-types.md).
+* Their initializer must be an expression that the compiler can evaluate at compile time.
 * They can't have a custom getter.
+
+You can initialize compile-time constants using supported operations, such as arithmetic, comparisons, bitwise operations,
+and string concatenation.
+
+The compiler can also evaluate some standard library functions, including string functions such as `.trim()`, `.trimIndent()`,
+`.lowercase()`, and `.uppercase()`. You can also use the [`name` property of enum constants](enum-classes.md#access-enum-constants-and-their-properties) and [callable references](lambdas.md#callable-reference)
+in compile-time constant initializers. For example:
+
+```kotlin
+const val SECONDS_PER_DAY = 60u * 60u * 24u
+
+const val APP_NAME = "  Kotlin App  ".trim()
+
+fun main() {
+    println(SECONDS_PER_DAY)
+    // 86400
+    println(APP_NAME) 
+    // Kotlin App
+}
+```
+{kotlin-runnable="true" id="kotlin-compile-time-constants" validate="false"}
+
+Not all expressions support compile-time evaluation. For example, you can't call user-defined functions or use control-flow
+expressions such as `if` in a compile-time constant initializer.
 
 Compile-time constants still have a backing field, so you can interact with them using [reflection](reflection.md).
 
@@ -476,10 +501,10 @@ fun main() {
     // Exception in thread "main" kotlin.UninitializedPropertyAccessException: lateinit property report has not been initialized
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-lateinit-property" validate="false"}
+{kotlin-runnable="true" id="kotlin-lateinit-property" validate="false"}
 
 To check whether a `lateinit var` has already been initialized, use the [`isInitialized`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/is-initialized.html)
-property on the [reference to that property](reflection.md#property-references):
+property on the [reference to that property](lambdas.md#property-references):
 
 ```kotlin
 class WeatherStation {
@@ -505,7 +530,7 @@ fun main() {
     // Latest reading: 22°C, sunny
 }
 ```
-{kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-lateinit-property-check-initialization"}
+{kotlin-runnable="true" id="kotlin-lateinit-property-check-initialization"}
 
 You can only use `isInitialized` on a property if you can already access that property in your code. The property must be declared
 in the same class, in an outer class, or as a top-level property in the same file.

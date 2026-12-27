@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M64 64H0V0H64L31.34 31.53L64 64Z" fill="url(#paint0_radial_3609_4159)"/>
+<defs>
+<radialGradient id="paint0_radial_3609_4159" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(64 -1.5165e-06) rotate(180) scale(64)">
+<stop stop-color="#E44857"/>
+<stop offset="0.504494" stop-color="#C711E1"/>
+<stop offset="1" stop-color="#7F52FF"/>
+</radialGradient>
+</defs>
+</svg>

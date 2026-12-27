@@ -1,0 +1,36 @@
+@import '@jetbrains/kotlin-web-site-ui/out/components/breakpoints-v2/media.pcss';
+
+.section {
+    padding: 96px 0;
+    scroll-margin-top: 96px;
+}
+
+.light {
+    background-color: #fff;
+}
+
+.soft {
+    background-color: #f4f4f4;
+}
+
+.eyebrow {
+    margin: 0 0 20px;
+    color: #6b3dcc;
+}
+
+.title {
+    max-width: 800px;
+    margin: 0;
+    text-wrap: balance;
+}
+
+.lead {
+    max-width: 760px;
+    margin: 24px 0 0;
+}
+
+@media (--ktl-ml-down) {
+    .section {
+        padding: 56px 0;
+    }
+}

@@ -313,7 +313,7 @@ Many well-known frameworks and libraries are already available for the IR backen
 [doodle](https://github.com/nacular/doodle), and others. If you're using them in your project, you can already build it
 with the IR backend and see the benefits it brings.
 
-If you're writing your own library, compile it in the 'both' mode
+If you're writing your own library, compile it in the `both` mode
 so that your clients can also use it with the new compiler.
 
 
@@ -752,7 +752,7 @@ Along with Kotlin 1.5.0, we are releasing new versions of the kotlinx libraries:
 
 `kotlinx.coroutines` [1.5.0-RC](https://github.com/Kotlin/kotlinx.coroutines/releases/tag/1.5.0-RC) is here with:
 * [New channels API](channels.md)
-* Stable [reactive integrations](async-programming.md#reactive-extensions)
+* Stable reactive integrations
 * And more
 
 Starting with Kotlin 1.5.0, [experimental coroutines](whatsnew14.md#exclusion-of-the-deprecated-experimental-coroutines)

@@ -442,7 +442,8 @@ For more information, see [Delegation](delegation.md).
 
 ## Practice {completion-point="true"}
 
-### Exercise 1 {initial-collapse-state="collapsed" collapsible="true" id="classes-interfaces-exercise-1"}
+<deflist appearance="clear" collapsible="true" numbered="true">
+<def title="Implement smart devices with an abstract class" id="classes-interfaces-exercise-1">
 
 Imagine you're working on a smart home system. A smart home typically has different types of devices that all have some
 basic features but also unique behaviors. In the code sample below, complete the `abstract` class called `SmartDevice` 
@@ -452,15 +453,6 @@ Then, create another child class called `SmartThermostat` that inherits from the
 `turnOn()` and `turnOff()` functions that return print statements describing which thermostat is heating or turned off.
 Finally, add another function called `adjustTemperature()` that accepts a temperature measurement as an input and prints:
 `$name thermostat set to $temperature°C.`
-
-<deflist collapsible="true">
-    <def title="Hint">
-        In the <code>SmartDevice</code> class, add the <code>turnOn()</code> and <code>turnOff()</code> functions so that 
-        you can override their behavior later in the <code>SmartThermostat</code> class.
-    </def>
-</deflist>
-
-|--|--|
 
 ```kotlin
 abstract class // Write your code here
@@ -500,9 +492,11 @@ fun main() {
     // Bedroom Thermostat thermostat is now off.
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-classes-interfaces-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-1.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-1"}
 
-|---|---|
+> In the `SmartDevice` class, add the `turnOn()` and `turnOff()` functions so that you can override their behavior later in the `SmartThermostat` class.
+{style="hint"}
+
 ```kotlin
 abstract class SmartDevice(val name: String) {
     abstract fun turnOn()
@@ -557,9 +551,10 @@ fun main() {
     // Bedroom Thermostat thermostat is now off.
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-classes-interfaces-solution-1"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-1"}
 
-### Exercise 2 {initial-collapse-state="collapsed" collapsible="true" id="classes-interfaces-exercise-2"}
+</def>
+<def title="Implement a media interface" id="classes-interfaces-exercise-2">
 
 Create an interface called `Media` that you can use to implement specific media classes like `Audio`, `Video`, or 
 `Podcast`. Your interface must include:
@@ -571,13 +566,6 @@ Then, create a class called `Audio` that implements the `Media` interface. The `
 in its constructor as well as have an additional property called `composer` that has `String` type. In the class, implement
 the `play()` function to print the following: `"Playing audio: $title, composed by $composer"`.
 
-<deflist collapsible="true">
-    <def title="Hint">
-        You can use the <code>override</code> keyword in class headers to implement a property from an interface in the constructor.
-    </def>
-</deflist>
-
-|---|---|
 ```kotlin
 interface // Write your code here
 
@@ -589,9 +577,11 @@ fun main() {
    // Playing audio: Symphony No. 5, composed by Beethoven
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-classes-interfaces-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-2.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-2"}
 
-|---|---|
+> You can use the `override` keyword in class headers to implement a property from an interface in the constructor.
+{style="hint"}
+
 ```kotlin
 interface Media {
     val title: String
@@ -610,9 +600,10 @@ fun main() {
    // Playing audio: Symphony No. 5, composed by Beethoven
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-classes-interfaces-solution-2"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-2"}
 
-### Exercise 3 {initial-collapse-state="collapsed" collapsible="true" id="classes-interfaces-exercise-3"}
+</def>
+<def title="Combine an interface and an abstract class" id="classes-interfaces-exercise-3">
 
 You're building a payment processing system for an e-commerce application. Each payment method needs to be able to 
 authorize a payment and process a transaction. Some payments also need to be able to process refunds.
@@ -629,7 +620,6 @@ statements:
    * `"Refunding $amount to the credit card."`
    * `"Processing credit card payment of $amount."`
 
-|---|---|
 ```kotlin
 interface Refundable {
     // Write your code here
@@ -652,9 +642,8 @@ fun main() {
     // Refunding $50.0 to the credit card.
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-classes-interfaces-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-3.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-3"}
 
-|---|---|
 ```kotlin
 interface Refundable {
     fun refund(amount: Double)
@@ -689,9 +678,10 @@ fun main() {
     // Refunding $50.0 to the credit card.
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-classes-interfaces-solution-3"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-3"}
 
-### Exercise 4 {initial-collapse-state="collapsed" collapsible="true" id="classes-interfaces-exercise-4"}
+</def>
+<def title="Customize behavior with interface delegation" id="classes-interfaces-exercise-4">
 
 You have a simple messaging app that has some basic functionality, but you want to add some functionality for 
 _smart_ messages without significantly duplicating your code.
@@ -706,8 +696,6 @@ a `message` as an input and return a printed statement: `"Sending a smart messag
 > You don't need to rewrite the `receiveMessage()` function in the `SmartMessenger` class.
 > 
 {style="note"}
-
-|--|--|
 
 ```kotlin
 interface Messenger {
@@ -740,9 +728,8 @@ fun main() {
     // Sending message: [smart] Hello from SmartMessenger!
 }
 ```
-{validate="false" kotlin-runnable="true" kotlin-min-compiler-version="1.3" id="kotlin-tour-classes-interfaces-exercise-4"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-4.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-4"}
 
-|---|---|
 ```kotlin
 interface Messenger {
     fun sendMessage(message: String)
@@ -779,7 +766,10 @@ fun main() {
     // Sending message: [smart] Hello from SmartMessenger!
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="Example solution" id="kotlin-tour-classes-interfaces-solution-4"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-4"}
+
+</def>
+</deflist>
 
 <seealso></seealso>
 
