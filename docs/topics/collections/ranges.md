@@ -1,4 +1,5 @@
 [//]: # (title: Ranges)
+<web-summary>Learn how to create and iterate ranges and progressions in Kotlin, including custom steps, reversed ranges, and arithmetic progressions.</web-summary>
 
 Ranges and progressions define sequences of values in Kotlin, supporting range operators, iteration, custom step values, and arithmetic progressions.
 

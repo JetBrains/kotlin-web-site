@@ -1,4 +1,5 @@
 [//]: # (title: Order collections)
+<web-summary>Learn how to sort Kotlin collections in different orders, and how to check if a collection is sorted.</web-summary>
 
 The order of elements is an important aspect of certain collection types.
 For example, two lists of the same elements are not equal if their elements are ordered differently. 

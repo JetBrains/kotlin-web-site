@@ -1,4 +1,5 @@
 [//]: # (title: Collections overview)
+<web-summary>Learn about Kotlin collections, their interfaces, and the difference between read-only and mutable collections.</web-summary>
 
 The Kotlin standard library provides a comprehensive set of tools for working with collections. A collection is a group
 of items that relate to the problem you're solving and that you commonly process together. Collections usually contain

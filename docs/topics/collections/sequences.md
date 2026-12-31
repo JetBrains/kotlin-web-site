@@ -1,4 +1,5 @@
 [//]: # (title: Sequences)
+<web-summary>Learn how Kotlin sequences process elements lazily, how they differ from collections, and when to use them for multistep processing.</web-summary>
 
 Along with collections, the Kotlin standard library contains another type – _sequences_ ([`Sequence<T>`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/-sequence/index.html)).
 Unlike collections, sequences don't contain elements, they produce them while iterating. 

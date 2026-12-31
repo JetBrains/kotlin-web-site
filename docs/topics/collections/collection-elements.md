@@ -1,4 +1,5 @@
 [//]: # (title: Retrieve single elements)
+<web-summary>Learn how to retrieve single elements from Kotlin lists and sets, and how to check if elements exist.</web-summary>
 
 Kotlin collections provide a set of functions for retrieving single elements from collections.
 Functions described on this page apply to both lists and sets.
