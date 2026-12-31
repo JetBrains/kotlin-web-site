@@ -96,12 +96,13 @@ package to find the current time in New York:
 
 ```kotlin
 import kotlinx.datetime.*
+import kotlin.time.Clock
 
 fun main() {
     val now = Clock.System.now() // Get current instant
     println("Current instant: $now")
 
-    val zone = TimeZone.of("America/New_York")
+    val zone = TimeZoneContext.System.get("America/New_York")
     val localDateTime = now.toLocalDateTime(zone)
     println("Local date-time in NY: $localDateTime")
 }
@@ -113,7 +114,7 @@ This example:
 * Imports the `kotlinx.datetime` package.
 * Uses the `Clock.System.now()` function to create an instance of the `Instant` class that contains the current time and assigns the result to the `now` variable.
 * Prints the current time.
-* Uses the `TimeZone.of()` function to find the time zone for New York and assigns the result to the `zone` variable.
+* Uses the `get()` method of `TimeZoneContext.System` to find the time zone for New York and assigns the result to the `zone` variable.
 * Calls the `.toLocalDateTime()` function on the instance containing the current time, with the New York time zone as an argument.
 * Assigns the result to the `localDateTime` variable.
 * Prints the time adjusted for the time zone in New York.
