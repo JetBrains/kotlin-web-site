@@ -45,22 +45,6 @@ guided by pragmatic design.
 <!-- KEEP DISCUSSION BLOCK -->
 
 <tr filter="keep">
-<td width="200">
-
-**KEEP discussion**
-
-</td>
-<td>
-
-**`CoroutineContext` as context parameter**
-
-* KEEP proposal: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
-* YouTrack issue: [KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
-
-</td>
-</tr>
-
-<tr filter="keep">
 <td>
 
 **KEEP discussion**
@@ -616,6 +600,22 @@ guided by pragmatic design.
 
 * KEEP proposal: [references-to-java-synthetic-properties.md](https://github.com/Kotlin/KEEP/blob/master/proposals/references-to-java-synthetic-properties.md)
 * YouTrack issue: [KT-8575](https://youtrack.jetbrains.com/issue/KT-8575)
+
+</td>
+</tr>
+
+<tr filter="revoked">
+<td width="200">
+
+**Revoked**
+
+</td>
+<td>
+
+**`CoroutineContext` as context parameter**
+
+* KEEP proposal: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
+* YouTrack issue: [KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
 
 </td>
 </tr>
