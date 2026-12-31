@@ -73,7 +73,7 @@ class Student(
 }
 ```
 
-If you override a member of a base class, the overriding member
+If you override a member of a base class, the overriding member in the subclass
 is also open by default. If you want to change this and forbid the subclasses of your
 class from overriding your implementation, you can explicitly mark the overriding
 member as `final`:
