@@ -20,7 +20,7 @@ interface MyInterface {
 A class or object can implement one or more interfaces:
 
 ```kotlin
-class Child : MyInterface {
+class Child : MyInterface, AnotherInterface {
     override fun bar() {
         // body
     }
