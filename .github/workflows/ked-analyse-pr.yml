@@ -1,0 +1,43 @@
+name: KED PR analysis
+
+on:
+  pull_request_target:
+    types: [opened]
+    paths-ignore:
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ked-pr-analysis-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  send-pr-number:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send PR number
+        env:
+          ANALYSE_PR_URL: ${{ secrets.KED_WEB_SITE_ANALYSE_PR }}
+          ANALYSE_PR_API_KEY: ${{ secrets.KED_WEB_SITE_ANALYSE_PR_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+
+          status="$(curl \
+            --silent \
+            --show-error \
+            --output "$RUNNER_TEMP/ked-pr-analysis-response" \
+            --write-out '%{http_code}' \
+            --request POST \
+            --header 'Content-Type: application/json' \
+            --header "ApiKey: $ANALYSE_PR_API_KEY" \
+            --data "{\"pr\":\"$PR_NUMBER\"}" \
+            "$ANALYSE_PR_URL")"
+
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            cat "$RUNNER_TEMP/ked-pr-analysis-response" >&2
+            exit 1
+          fi
