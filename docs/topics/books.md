@@ -6,6 +6,14 @@ appreciate all their efforts in helping us increase a number of professional Kot
 Here are just a few books we've reviewed and recommend you for learning Kotlin. You can find more books on [our 
 community website](https://kotlin.link/).
 
+## Compose counter test
+
+**Kotlin/Wasm**
+
+<inline-frame src="/assets/compose-embeds/index.html?demo=greeting" width="100%" height="112px"/>
+
+<inline-frame src="/assets/compose-embeds/index.html?demo=greeting-modifier" width="100%" height="112px"/>
+
 <table style="none">
 <tr>
 <td>
