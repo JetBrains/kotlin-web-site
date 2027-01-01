@@ -192,7 +192,7 @@ Ordinarily, the "in-process" strategy (which runs the compiler in the Gradle dae
 With the BTA, the "in-process" strategy now supports incremental compilation. To enable it, add the following property to
 your `gradle.properties` file:
 
-```kotlin
+```properties
 kotlin.compiler.execution.strategy=in-process
 ```
 
