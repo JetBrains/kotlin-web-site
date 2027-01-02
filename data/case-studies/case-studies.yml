@@ -803,6 +803,30 @@ items:
       type: image
       path: /images/case-studies/balary-card-preview.png
   #------------------------------------------------------------------------
+  - id: dingo
+    type: multiplatform
+    description: >-
+      **Dingo** is a peer-to-peer vehicle rental app for Tunisia, where people rent cars, scooters and motorbikes
+      from their neighbours. Every screen is built with Compose Multiplatform, and around 95% of the Kotlin code is
+      shared between Android and iOS, from maps and booking to chat and live updates. The same codebase serves
+      French, English and Arabic with a full right-to-left layout. Native code is kept for what is truly
+      platform-specific, such as camera previews and in-app calls with CallKit.
+    logo:
+      - /images/case-studies/dingo-logo.png
+    signature:
+      name: Rami Lajmi
+      position: Co-founder and CTO, Dingo
+    platforms:
+      - android
+      - ios
+      - compose-multiplatform
+    isExternal: true
+    link: https://www.dingo.tn/
+    linkText: Company website
+    media:
+      type: image
+      path: /images/case-studies/dingo-card-preview.png
+  #------------------------------------------------------------------------
   - id: quizlet
     type: multiplatform
     description: >-
